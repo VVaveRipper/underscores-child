@@ -1,0 +1,51 @@
+@use 'points-de-rupture' as rupture;
+
+/* Polices de caractères */
+:root {
+  /* Tout le texte courant, les boutons, les légendes */
+  --police-texte: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  /* Titres de page et de section */
+  --police-titre: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  /* Liens du menu */
+  --police-nav: var(--police-texte);
+  /* Regular */
+  --graisse-normale: 400;
+  /* Bold */
+  --graisse-grasse: 700;
+  /* Extra Bold */
+  --graisse-extra-grasse: 800;
+}
+
+/* Tailles de texte et interlignes — format mobile (base) */
+:root {
+  /* Tailles de texte (1rem = 16 px) */
+  --taille-titre-page: 2.25rem; /* 36 px - Poppins Bold - un seul par page, dans le HERO */
+  --taille-titre-section: 1.5rem; /* 24 px - Poppins Bold */
+  --taille-sous-titre: 1rem; /* 16 px - Inter Extra Bold */
+  --taille-paragraphe: 0.875rem; /* 14 px - Inter Regular */
+  --taille-bouton: 0.875rem; /* 14 px - Inter Bold - même taille partout */
+  --taille-legende: 0.75rem; /* 12 px - Inter Regular - même taille partout */
+
+  /* Interlignes (sans unité : proportionnels à la taille du texte) */
+  --interligne-titre: 1.2;
+  --interligne-texte: 1.5;
+}
+
+/* Format tablette — maquettes à 834 px */
+@media (min-width: rupture.$tablette) {
+  :root {
+    --taille-titre-page: 2.625rem; /* 42 px */
+    --taille-titre-section: 1.75rem; /* 28 px */
+    --taille-sous-titre: 1.125rem; /* 18 px */
+    --taille-paragraphe: 1rem; /* 16 px */
+  }
+}
+
+/* Format desktop — maquettes à 1440 px. Le paragraphe reste à 16 px : déjà défini en tablette. */
+@media (min-width: rupture.$desktop) {
+  :root {
+    --taille-titre-page: 3.5rem; /* 56 px */
+    --taille-titre-section: 2.25rem; /* 36 px */
+    --taille-sous-titre: 1.25rem; /* 20 px */
+  }
+}

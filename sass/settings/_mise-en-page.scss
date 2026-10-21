@@ -1,0 +1,57 @@
+@use 'points-de-rupture' as rupture;
+
+/* Mise en page — format mobile (base) */
+:root {
+  /* Grille */
+  --grille-colonnes: 6;
+  --grille-marge: 30px;
+  --grille-gouttiere: 20px; /* Identique dans les trois formats */
+  --largeur-ligne-max: none; /* Le texte peut occuper toute la zone utile */
+
+  /* Échelle d'espacement (base 8) */
+  --espace-8: 8px;
+  --espace-16: 16px;
+  --espace-24: 24px;
+  --espace-32: 32px;
+  --espace-40: 40px;
+  --espace-48: 48px;
+  --espace-64: 64px;
+  --espace-96: 96px;
+
+  /* Espacements selon leur usage */
+  --espace-liste: var(--espace-8); /* Entre deux lignes de liste */
+  --espace-interne: var(--espace-16); /* Entre le texte et le bord d'un bloc */
+  --espace-titre-bloc: var(--espace-24); /* Entre un titre de section et son premier bloc */
+  --espace-bloc-titre: var(--espace-32); /* Entre un bloc et le titre de section suivant */
+  --espace-tuiles: var(--espace-48); /* Entre deux tuiles ou deux cartes */
+  --espace-sections: var(--espace-64); /* Entre deux sections de contenu */
+  --espace-avant-pied: var(--espace-96); /* Avant le pied de page */
+
+  /* Rayons */
+  --rayon-tuile: 12px; /* Coins du haut de la carte blanche, coins du bas du bloc gris */
+  --rayon-liste: 6px; /* Sommaire, archives, instances : les quatre coins */
+  --rayon-onglet: 6px; /* Coins du haut de l'onglet actif */
+  --rayon-pilule: 999px; /* Boutons texte et boutons à icône : toujours une pilule */
+
+  /* Boutons */
+  --hauteur-bouton: 44px;
+}
+
+/* Format tablette — la grille (6 colonnes, marge 30) et les espacements ne changent pas */
+@media (min-width: rupture.$tablette) {
+  :root {
+    --rayon-tuile: 14px;
+  }
+}
+
+/* Format desktop — la page est deux fois plus large : les blocs ont besoin de plus d'espace */
+@media (min-width: rupture.$desktop) {
+  :root {
+    --grille-colonnes: 12;
+    --grille-marge: 75px;
+    --largeur-ligne-max: 635px; /* 6 colonnes : au-delà, plus de 75 caractères par ligne */
+    --espace-tuiles: var(--espace-64);
+    --espace-sections: var(--espace-96);
+    --rayon-tuile: 16px;
+  }
+}

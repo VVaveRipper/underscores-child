@@ -1,0 +1,6 @@
+// Points de rupture (mobile first)
+// Largeurs à partir desquelles le format tablette et le format desktop s'appliquent.
+// Les maquettes sont dessinées à 834 px et à 1440 px ; les points de rupture sont plus
+// bas pour que tous les écrans de cette catégorie reçoivent le bon format.
+$tablette: 768px;
+$desktop: 1200px;

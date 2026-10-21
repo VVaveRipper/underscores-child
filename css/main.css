@@ -22,8 +22,89 @@
  * Tout fichier .scss créé mais jamais importé ici (directement ou via un autre partiel
  * déjà importé) ne sera PAS compilé et n'aura aucun effet sur le site.
  */
+/* Couleurs */
+:root {
+  /* Les 5 couleurs de base */
+  --couleur-blanc-fond-principal: #ffffff;
+  --couleur-rouge-primaire: #ff3d2e;
+  --couleur-jaune-interactif: #ffc02d;
+  --couleur-bordeaux-fond-secondaire: #691414;
+  --couleur-noir-texte: #000000;
+  /* Autres couleurs */
+  --couleur-orange-clair: #ffaf40;
+  --couleur-orange-vif: #ff7b1d;
+  --couleur-orange-doux: #ff8940;
+  --couleur-creme: #ffecd0;
+  --couleur-bordeaux-fonce: #450000;
+  /* Variantes de la couleur interactive */
+  --couleur-jaune-survol: #e6ac28;
+  --couleur-jaune-appuye: #cc9a24;
+  --couleur-jaune-desactive: #ffe6ab;
+}
 
- /* Polices de caractères */
+/* Couleurs globales */
+:root {
+  /* Fond de la page et des sections */
+  --couleur-fond: var(--couleur-blanc-fond-principal);
+  /* Couleur par défaut du texte */
+  --couleur-texte: var(--couleur-noir-texte);
+  /* Titres et sous-titres */
+  --couleur-titre: var(--couleur-texte);
+  /* Fond des blocs dans une section : tuiles, cartes */
+  --couleur-surface: var(--couleur-blanc-fond-principal);
+  /* Primaire et fond dominant */
+  --couleur-fond-dominant: var(--couleur-rouge-primaire);
+  /* Fond foncé */
+  --couleur-fond-fonce: var(--couleur-bordeaux-fond-secondaire);
+  /* Texte lisible sur un fond foncé */
+  --couleur-contraste: var(--couleur-blanc-fond-principal);
+  /* Éléments interactifs : boutons, liens d'action */
+  --couleur-accent: var(--couleur-jaune-interactif);
+  /* Survol du bouton */
+  --couleur-accent-survol: var(--couleur-jaune-survol);
+  /* Appui sur le bouton */
+  --couleur-accent-appuye: var(--couleur-jaune-appuye);
+  /* Désactivation du bouton */
+  --couleur-accent-desactive: var(--couleur-jaune-desactive);
+  /* Texte sur un bouton jaune */
+  --couleur-texte-accent: var(--couleur-noir-texte);
+  /* Contour quand on navigue au clavier */
+  --couleur-focus: var(--couleur-bordeaux-fond-secondaire);
+  /* Épaisseur du contour */
+  --epaisseur-focus: 3px;
+}
+
+/* Couleurs du menu */
+:root {
+  /* Liens du menu principal */
+  --couleur-nav: var(--couleur-texte);
+  /* Lien survolé ou page active */
+  --couleur-nav-survol: var(--couleur-accent-appuye);
+  /* Fond du menu ouvert en mobile */
+  --couleur-nav-fond-mobile: var(--couleur-surface);
+}
+
+/* Préréglages */
+/* Ces classes redéfinissent les couleurs quand elles sont placées sur une section.
+Tout ce qui est dans la section suit. Exemple : <section class="fond-fonce"> ... </section>.
+Attention : une variable qui en utilise une autre (--couleur-titre: var(--couleur-texte))
+est calculée là où elle est déclarée, donc sur :root. Si un préréglage change
+--couleur-texte, il doit redéclarer --couleur-titre, sinon les titres gardent la couleur
+calculée sur :root. On doit donc redéclarer les variables qui en dépendent. */
+.fond-dominant {
+  --couleur-fond: var(--couleur-fond-dominant);
+  --couleur-texte: var(--couleur-noir-texte);
+  --couleur-titre: var(--couleur-texte);
+}
+
+.fond-fonce {
+  --couleur-fond: var(--couleur-fond-fonce);
+  --couleur-texte: var(--couleur-contraste);
+  --couleur-titre: var(--couleur-texte);
+  --couleur-nav: var(--couleur-texte);
+}
+
+/* Polices de caractères */
 :root {
   /* Tout le texte courant, les boutons, les légendes */
   --police-texte: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
@@ -39,92 +120,7 @@
   --graisse-extra-grasse: 800;
 }
 
-/* Couleurs */
-:root {
-  /* Les 5 couleurs de base */
-  --couleur-blanc-fond-principal: #ffffff;
-  --couleur-rouge-primaire: #ff3d2e;
-  --couleur-jaune-interactif: #ffc02d;
-  --couleur-bordeaux-fond-secondaire: #691414;
-  --couleur-noir-texte: #000000;
-  
-  /* Autres couleurs */
-  --couleur-orange-clair: #ffaf40;
-  --couleur-orange-vif: #ff7b1d;
-  --couleur-orange-doux: #ff8940;
-  --couleur-creme: #ffecd0;
-  --couleur-bordeaux-fonce: #450000;
-  
-  /* Variantes de la couleur interactive */
-   --couleur-jaune-survol: #e6ac28;
-  --couleur-jaune-appuye: #cc9a24;
-  --couleur-jaune-desactive: #ffe6ab;
-}
-
-/* Couleurs globales */
-:root {
-  /* Fond de la page et des sections */
-  --couleur-fond: var (--couleur-blanc); 
-  /* Couleur par défaut du texte */
-  --couleur-texte: var (--couleur-noir); 
-  /* Titres et sous-titres */
-  --couleur-titre: var (--couleur-texte); 
-  /* Fond des blocs dans une section : tuiles, cartes */
-  --couleur-surface: var (--couleur-blanc); 
-  /* Primaire et fond dominant */
-  --couleur-fond-dominant: var (--couleur-rouge); 
-  /* Fond foncé */
-  --couleur-fond-fonce: var (--couleur-bordeaux); 
-  /* Texte lisible sur un fond foncé */
-  --couleur-contraste: var (--couleur-blanc); 
-  /* Éléments interactifs : boutons, liens d'action */
-  --couleur-accent: var (--couleur-jaune);
-  /* Survol du bouton */
-  --couleur-accent-survol: var (--couleur-jaune-survol);
-  /* Appui sur le bouton */
-  --couleur-accent-appuye: var (--couleur-jaune-appuye);
-  /* Désactivation du bouton */
-  --couleur-accent-desactive: var (--couleur-jaune-desactive);
-  /* Texte sur un bouton jaune */
-  --couleur-texte-accent: var (--couleur-noir); 
-  /* Contour quand on navigue au clavier */
-  --couleur-focus: var (--couleur-bordeaux); 
-  /* Épaisseur du contour */
-  --epaisseur-focus: 3px;
-}
-
-/* Couleurs du menu */
-:root {
-  /* Liens du menu principal */
-  --couleur-nav: var (--couleur-texte); 
-  /* Lien survolé ou page active */
-  --couleur-nav-survol: var (--couleur-accent-appuye); 
-  /* Fond du menu ouvert en mobile */
-  --couleur-nav-fond-mobile: var (--couleur-surface); 
-}
-
-/* Préalables */
-/* Ces classes redéfinissent les couleurs quand elles sont 
-placées sur une section. Tout ce qui est dans la section suit. Exemple : 
-<section class="fond-fonce"> ... </section>. Attention : une variable qui en utilise une autre 
-(--couleur-titre: var(--couleur-texte)) est calculée là où elle est déclarée, donc sur :root. Si un préréglage change 
---couleur-texte, il doit redéclarer --couleur-titre, sinon les titres gardent la couleur calculée sur :root. 
-On doit donc redéclarer les variables qui en dépendent. */
-
-.fond-dominant {
-  --couleur-fond: var (--couleur-fond-dominant);
-  --couleur-texte: var (--couleur-noir);
-  --couleur-titre: var (--couleur-texte);
-}
- 
-.fond-fonce {
-  --couleur-fond: var (--couleur-fond-fonce);
-  --couleur-texte: var (--couleur-contraste);
-  --couleur-titre: var (--couleur-texte);
-  --couleur-nav: var (--couleur-texte);
-}
-
-/* format mobile (base) */
+/* Tailles de texte et interlignes — format mobile (base) */
 :root {
   /* Tailles de texte (1rem = 16 px) */
   --taille-titre-page: 2.25rem; /* 36 px - Poppins Bold - un seul par page, dans le HERO */
@@ -133,74 +129,130 @@ On doit donc redéclarer les variables qui en dépendent. */
   --taille-paragraphe: 0.875rem; /* 14 px - Inter Regular */
   --taille-bouton: 0.875rem; /* 14 px - Inter Bold - même taille partout */
   --taille-legende: 0.75rem; /* 12 px - Inter Regular - même taille partout */
-  
-  /* Interlignes (sans unité : proportionnels à la taille du texte */
+  /* Interlignes (sans unité : proportionnels à la taille du texte) */
   --interligne-titre: 1.2;
   --interligne-texte: 1.5;
-  
-  /* Grille */
-  --grille-colonnes: 6;
-  --grille-marge: 30px;
-  --grille-gouttiere: 20px; /* Identique dans les trois formats */
-  --largeur-ligne-max: none; /* Le texte peut occuper toute la zone utile */
-  
-  /* Échelle d'espacement (base 8) */
-  --espace-8: 8px;
-  --espace-16: 16px;
-  --espace-24: 24px;
-  --espace-32: 32px;
-  --espace-40: 40px; /* 48 px */
-  --espace-48: 48px; /* 64 px */
-  --espace-64: 64px; /* 96 px */
-  --espace-96: 96px; /* 128 px */
-  
-  /* Espacements selon leur usage */
-  --espace-liste: var (--espace-8); /* Entre deux lignes de liste */
-  --espace-interne: var (--espace-16); /* Entre le texte et le bord d'un bloc */
-  --espace-titre-bloc: var (--espace-24); /* Entre un titre de section et son premier bloc */
-  --espace-bloc-titre: var (--espace-32); /* Entre un bloc et le titre de section suivant */
-  --espace-tuiles: var (--espace-48); /* Entre deux tuiles ou deux cartes */
-  --espace-sections: var (--espace-64); /* Entre deux sections de contenu */
-  --espace-avant-pied: var (--espace-96); /* Avant le pied de page */
-    
-  /* Rayons */
-  --rayon-tuile: 12px; /* Coins du haut de la carte blanche, coins du bas du bloc gris */
-  --rayon-liste: 6px; /* Sommaire, archives, instances : les quatre coins */
-  --rayon-onglet: 6px; /* Coins du haut de l'onglet actif */
-  --rayon-pilule: 999px; /* Boutons texte et boutons à icône : toujours une pilule */
-  
-  /* Boutons */
-  --hauteur-bouton: 44px; /* 44 px */
 }
 
-/* Formats — Tablette */
-/* Maquettes à 834 px. La grille (6 colonnes, marge 30) et les espacements ne changent pas. */
+/* Format tablette — maquettes à 834 px */
 @media (min-width: 768px) {
   :root {
     --taille-titre-page: 2.625rem; /* 42 px */
     --taille-titre-section: 1.75rem; /* 28 px */
     --taille-sous-titre: 1.125rem; /* 18 px */
     --taille-paragraphe: 1rem; /* 16 px */
-    --rayon-tuile: 14px; /* 14 px */
   }
 }
-
-/* Formats — Desktop */
-/* Maquettes à 1440 px. Le paragraphe reste à 16 px : déjà défini en tablette, rien à répéter. */
-
+/* Format desktop — maquettes à 1440 px. Le paragraphe reste à 16 px : déjà défini en tablette. */
 @media (min-width: 1200px) {
   :root {
     --taille-titre-page: 3.5rem; /* 56 px */
     --taille-titre-section: 2.25rem; /* 36 px */
     --taille-sous-titre: 1.25rem; /* 20 px */
+  }
+}
+/* Mise en page — format mobile (base) */
+:root {
+  /* Grille */
+  --grille-colonnes: 6;
+  --grille-marge: 30px;
+  --grille-gouttiere: 20px; /* Identique dans les trois formats */
+  --largeur-ligne-max: none; /* Le texte peut occuper toute la zone utile */
+  /* Échelle d'espacement (base 8) */
+  --espace-8: 8px;
+  --espace-16: 16px;
+  --espace-24: 24px;
+  --espace-32: 32px;
+  --espace-40: 40px;
+  --espace-48: 48px;
+  --espace-64: 64px;
+  --espace-96: 96px;
+  /* Espacements selon leur usage */
+  --espace-liste: var(--espace-8); /* Entre deux lignes de liste */
+  --espace-interne: var(--espace-16); /* Entre le texte et le bord d'un bloc */
+  --espace-titre-bloc: var(--espace-24); /* Entre un titre de section et son premier bloc */
+  --espace-bloc-titre: var(--espace-32); /* Entre un bloc et le titre de section suivant */
+  --espace-tuiles: var(--espace-48); /* Entre deux tuiles ou deux cartes */
+  --espace-sections: var(--espace-64); /* Entre deux sections de contenu */
+  --espace-avant-pied: var(--espace-96); /* Avant le pied de page */
+  /* Rayons */
+  --rayon-tuile: 12px; /* Coins du haut de la carte blanche, coins du bas du bloc gris */
+  --rayon-liste: 6px; /* Sommaire, archives, instances : les quatre coins */
+  --rayon-onglet: 6px; /* Coins du haut de l'onglet actif */
+  --rayon-pilule: 999px; /* Boutons texte et boutons à icône : toujours une pilule */
+  /* Boutons */
+  --hauteur-bouton: 44px;
+}
+
+/* Format tablette — la grille (6 colonnes, marge 30) et les espacements ne changent pas */
+@media (min-width: 768px) {
+  :root {
+    --rayon-tuile: 14px;
+  }
+}
+/* Format desktop — la page est deux fois plus large : les blocs ont besoin de plus d'espace */
+@media (min-width: 1200px) {
+  :root {
     --grille-colonnes: 12;
-    --grille-marge: 75px; /* 75 px */
+    --grille-marge: 75px;
     --largeur-ligne-max: 635px; /* 6 colonnes : au-delà, plus de 75 caractères par ligne */
-    /* La page est deux fois plus large : les blocs ont besoin de plus d’espace */
-    --espace-tuiles: var (--espace-64);
-    --espace-sections: var (--espace-96);
+    --espace-tuiles: var(--espace-64);
+    --espace-sections: var(--espace-96);
     --rayon-tuile: 16px;
   }
+}
+/**
+ * main.scss — Point d'entrée principal de la compilation Sass.
+ *
+ * C'est ici que les partiels .scss doivent être importés — jamais directement dans un
+ * template PHP ou ailleurs. Ce fichier ne doit contenir aucun style lui-même,
+ * uniquement des imports.
+ *
+ * Utiliser @use (pas @import, qui est déprécié) :
+ *   @use 'chemin/vers/nom-du-fichier';
+ *   → le fichier réel doit s'appeler _nom-du-fichier.scss (underscore au début, sans
+ *     l'extension ni le underscore dans l'import)
+ *
+ * Organisez votre dossier sass/ selon une structure qui répond aux besoins de votre
+ * projet. L'objectif est d'avoir une organisation claire et cohérente plutôt que 
+ * d'accumuler tous les fichiers .scss dans un seul dossier.
+ *
+ * L'ordre des imports ci-dessous a de l'importance : Sass (comme le CSS) applique les
+ * styles dans l'ordre où ils sont déclarés. En cas de conflit de spécificité égale,
+ * le dernier import gagne. Respecter l'ordre base → layout → components → pages.
+ *
+ * Tout fichier .scss créé mais jamais importé ici (directement ou via un autre partiel
+ * déjà importé) ne sera PAS compilé et n'aura aucun effet sur le site.
+ */
+header {
+  background-color: white;
+}
+
+/**
+ * main.scss — Point d'entrée principal de la compilation Sass.
+ *
+ * C'est ici que les partiels .scss doivent être importés — jamais directement dans un
+ * template PHP ou ailleurs. Ce fichier ne doit contenir aucun style lui-même,
+ * uniquement des imports.
+ *
+ * Utiliser @use (pas @import, qui est déprécié) :
+ *   @use 'chemin/vers/nom-du-fichier';
+ *   → le fichier réel doit s'appeler _nom-du-fichier.scss (underscore au début, sans
+ *     l'extension ni le underscore dans l'import)
+ *
+ * Organisez votre dossier sass/ selon une structure qui répond aux besoins de votre
+ * projet. L'objectif est d'avoir une organisation claire et cohérente plutôt que 
+ * d'accumuler tous les fichiers .scss dans un seul dossier.
+ *
+ * L'ordre des imports ci-dessous a de l'importance : Sass (comme le CSS) applique les
+ * styles dans l'ordre où ils sont déclarés. En cas de conflit de spécificité égale,
+ * le dernier import gagne. Respecter l'ordre base → layout → components → pages.
+ *
+ * Tout fichier .scss créé mais jamais importé ici (directement ou via un autre partiel
+ * déjà importé) ne sera PAS compilé et n'aura aucun effet sur le site.
+ */
+footer {
+  background-color: white;
 }
 
 /*# sourceMappingURL=main.css.map */

@@ -1,1 +1,87 @@
+// Variable Sass de l'exemple de départ, utilisée par _header.scss et _footer.scss
 $color__primary: white;
+
+/* Couleurs */
+:root {
+  /* Les 5 couleurs de base */
+  --couleur-blanc-fond-principal: #ffffff;
+  --couleur-rouge-primaire: #ff3d2e;
+  --couleur-jaune-interactif: #ffc02d;
+  --couleur-bordeaux-fond-secondaire: #691414;
+  --couleur-noir-texte: #000000;
+
+  /* Autres couleurs */
+  --couleur-orange-clair: #ffaf40;
+  --couleur-orange-vif: #ff7b1d;
+  --couleur-orange-doux: #ff8940;
+  --couleur-creme: #ffecd0;
+  --couleur-bordeaux-fonce: #450000;
+
+  /* Variantes de la couleur interactive */
+  --couleur-jaune-survol: #e6ac28;
+  --couleur-jaune-appuye: #cc9a24;
+  --couleur-jaune-desactive: #ffe6ab;
+}
+
+/* Couleurs globales */
+:root {
+  /* Fond de la page et des sections */
+  --couleur-fond: var(--couleur-blanc-fond-principal);
+  /* Couleur par défaut du texte */
+  --couleur-texte: var(--couleur-noir-texte);
+  /* Titres et sous-titres */
+  --couleur-titre: var(--couleur-texte);
+  /* Fond des blocs dans une section : tuiles, cartes */
+  --couleur-surface: var(--couleur-blanc-fond-principal);
+  /* Primaire et fond dominant */
+  --couleur-fond-dominant: var(--couleur-rouge-primaire);
+  /* Fond foncé */
+  --couleur-fond-fonce: var(--couleur-bordeaux-fond-secondaire);
+  /* Texte lisible sur un fond foncé */
+  --couleur-contraste: var(--couleur-blanc-fond-principal);
+  /* Éléments interactifs : boutons, liens d'action */
+  --couleur-accent: var(--couleur-jaune-interactif);
+  /* Survol du bouton */
+  --couleur-accent-survol: var(--couleur-jaune-survol);
+  /* Appui sur le bouton */
+  --couleur-accent-appuye: var(--couleur-jaune-appuye);
+  /* Désactivation du bouton */
+  --couleur-accent-desactive: var(--couleur-jaune-desactive);
+  /* Texte sur un bouton jaune */
+  --couleur-texte-accent: var(--couleur-noir-texte);
+  /* Contour quand on navigue au clavier */
+  --couleur-focus: var(--couleur-bordeaux-fond-secondaire);
+  /* Épaisseur du contour */
+  --epaisseur-focus: 3px;
+}
+
+/* Couleurs du menu */
+:root {
+  /* Liens du menu principal */
+  --couleur-nav: var(--couleur-texte);
+  /* Lien survolé ou page active */
+  --couleur-nav-survol: var(--couleur-accent-appuye);
+  /* Fond du menu ouvert en mobile */
+  --couleur-nav-fond-mobile: var(--couleur-surface);
+}
+
+/* Préréglages */
+/* Ces classes redéfinissent les couleurs quand elles sont placées sur une section.
+Tout ce qui est dans la section suit. Exemple : <section class="fond-fonce"> ... </section>.
+Attention : une variable qui en utilise une autre (--couleur-titre: var(--couleur-texte))
+est calculée là où elle est déclarée, donc sur :root. Si un préréglage change
+--couleur-texte, il doit redéclarer --couleur-titre, sinon les titres gardent la couleur
+calculée sur :root. On doit donc redéclarer les variables qui en dépendent. */
+
+.fond-dominant {
+  --couleur-fond: var(--couleur-fond-dominant);
+  --couleur-texte: var(--couleur-noir-texte);
+  --couleur-titre: var(--couleur-texte);
+}
+
+.fond-fonce {
+  --couleur-fond: var(--couleur-fond-fonce);
+  --couleur-texte: var(--couleur-contraste);
+  --couleur-titre: var(--couleur-texte);
+  --couleur-nav: var(--couleur-texte);
+}
