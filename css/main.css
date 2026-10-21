@@ -225,7 +225,7 @@ calculée sur :root. On doit donc redéclarer les variables qui en dépendent. *
  * déjà importé) ne sera PAS compilé et n'aura aucun effet sur le site.
  */
 header {
-  background-color: white;
+  background-color: green;
 }
 
 /**
