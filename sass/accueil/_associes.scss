@@ -1,0 +1,14 @@
+@use '../settings/points-de-rupture' as rupture;
+
+// Accueil · Nos associés — mobile d'abord, puis tablette et desktop.
+// Gabarit : template-parts/accueil/associes.php
+
+/* Accueil — Nos associés */
+.accueil-associes {
+}
+
+@media (min-width: rupture.$tablette) {
+}
+
+@media (min-width: rupture.$desktop) {
+}

@@ -1,0 +1,14 @@
+@use '../settings/points-de-rupture' as rupture;
+
+// Accueil · Héro — mobile d'abord, puis tablette et desktop.
+// Gabarit : template-parts/accueil/hero.php
+
+/* Accueil — Héro */
+.accueil-hero {
+}
+
+@media (min-width: rupture.$tablette) {
+}
+
+@media (min-width: rupture.$desktop) {
+}

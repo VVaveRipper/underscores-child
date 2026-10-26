@@ -1,0 +1,21 @@
+/* Base — styles globaux de la page */
+body {
+  font-family: var(--police-texte);
+  font-size: var(--taille-paragraphe);
+  line-height: var(--interligne-texte);
+  color: var(--couleur-texte);
+  background-color: var(--couleur-fond);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--police-titre);
+  line-height: var(--interligne-titre);
+  color: var(--couleur-titre);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}

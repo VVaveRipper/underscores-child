@@ -1,0 +1,10 @@
+@use '../settings/points-de-rupture' as rupture;
+
+// Composants · Boutons, utilisés par toutes les sections.
+// Variantes du système de design : bouton plein en pilule (« Contact », « À propos »),
+// bouton « Voir la page » avec flèche, bouton à icône avec libellé.
+// États : survol, appui, désactivé, focus clavier (variables --couleur-accent-*).
+
+/* Composants — Boutons */
+.bouton {
+}

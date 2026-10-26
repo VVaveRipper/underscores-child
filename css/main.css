@@ -201,6 +201,28 @@ calculée sur :root. On doit donc redéclarer les variables qui en dépendent. *
     --rayon-tuile: 16px;
   }
 }
+/* Base — styles globaux de la page */
+body {
+  font-family: var(--police-texte);
+  font-size: var(--taille-paragraphe);
+  line-height: var(--interligne-texte);
+  color: var(--couleur-texte);
+  background-color: var(--couleur-fond);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--police-titre);
+  line-height: var(--interligne-titre);
+  color: var(--couleur-titre);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
 /**
  * main.scss — Point d'entrée principal de la compilation Sass.
  *
@@ -225,7 +247,7 @@ calculée sur :root. On doit donc redéclarer les variables qui en dépendent. *
  * déjà importé) ne sera PAS compilé et n'aura aucun effet sur le site.
  */
 header {
-  background-color: green;
+  background-color: white;
 }
 
 /**
@@ -254,5 +276,14 @@ header {
 footer {
   background-color: white;
 }
+
+/* Composants — Boutons */
+/* Composants — Cartes */
+/* Accueil — Héro */
+/* Accueil — Actualités */
+/* Accueil — Infolettres */
+/* Accueil — Conditions de travail */
+/* Accueil — Qui nous représentons */
+/* Accueil — Nos associés */
 
 /*# sourceMappingURL=main.css.map */

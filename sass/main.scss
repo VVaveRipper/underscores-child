@@ -28,5 +28,17 @@
 @use "settings/typographie";
 @use "settings/mise-en-page";
 
+@use "base/base";
+
 @use "header";
 @use "footer";
+
+@use "composants/boutons";
+@use "composants/cartes";
+
+@use "accueil/hero";
+@use "accueil/actualites";
+@use "accueil/infolettres";
+@use "accueil/conditions-travail";
+@use "accueil/qui-nous-representons";
+@use "accueil/associes";

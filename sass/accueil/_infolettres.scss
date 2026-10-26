@@ -1,0 +1,14 @@
+@use '../settings/points-de-rupture' as rupture;
+
+// Accueil · Infolettres — mobile d'abord, puis tablette et desktop.
+// Gabarit : template-parts/accueil/infolettres.php
+
+/* Accueil — Infolettres */
+.accueil-infolettres {
+}
+
+@media (min-width: rupture.$tablette) {
+}
+
+@media (min-width: rupture.$desktop) {
+}
