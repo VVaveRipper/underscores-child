@@ -1,0 +1,14 @@
+@use '../settings/points-de-rupture' as rupture;
+
+// Accueil · Conditions de travail — mobile d'abord, puis tablette et desktop.
+// Gabarit : template-parts/accueil/conditions-travail.php
+
+/* Accueil — Conditions de travail */
+.accueil-conditions-travail {
+}
+
+@media (min-width: rupture.$tablette) {
+}
+
+@media (min-width: rupture.$desktop) {
+}

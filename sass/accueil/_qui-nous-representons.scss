@@ -1,0 +1,14 @@
+@use '../settings/points-de-rupture' as rupture;
+
+// Accueil · Qui nous représentons — mobile d'abord, puis tablette et desktop.
+// Gabarit : template-parts/accueil/qui-nous-representons.php
+
+/* Accueil — Qui nous représentons */
+.accueil-qui-nous-representons {
+}
+
+@media (min-width: rupture.$tablette) {
+}
+
+@media (min-width: rupture.$desktop) {
+}

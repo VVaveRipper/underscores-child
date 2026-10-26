@@ -1,0 +1,14 @@
+@use '../settings/points-de-rupture' as rupture;
+
+// Accueil · Actualités — mobile d'abord, puis tablette et desktop.
+// Gabarit : template-parts/accueil/actualites.php
+
+/* Accueil — Actualités */
+.accueil-actualites {
+}
+
+@media (min-width: rupture.$tablette) {
+}
+
+@media (min-width: rupture.$desktop) {
+}
