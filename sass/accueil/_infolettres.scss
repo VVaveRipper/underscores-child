@@ -1,11 +1,12 @@
 @use '../settings/points-de-rupture' as rupture;
-
 // Accueil · Infolettres — mobile d'abord, puis tablette et desktop.
 // Gabarit : template-parts/accueil/infolettres.php
 
 /* Accueil — Infolettres */
 .accueil-infolettres {
+    background-color: var(--couleur-rouge-primaire);
 }
+
 
 @media (min-width: rupture.$tablette) {
 }
