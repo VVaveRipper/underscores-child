@@ -22,9 +22,9 @@ function underscores_child_assets() {
     wp_enqueue_style(
         'underscores-child-main',
         get_stylesheet_directory_uri() . '/css/main.css',
-        array( 'underscores-child-style' )
-        // Version dynamique recommandée en production :
-        // , filemtime( get_stylesheet_directory() . '/css/main.css' )
+        array( 'underscores-child-style' ),
+        // Version = date de la dernière compilation : le navigateur recharge le CSS à chaque changement
+        filemtime( get_stylesheet_directory() . '/css/main.css' )
     );
 }
 add_action( 'wp_enqueue_scripts', 'underscores_child_assets' );
