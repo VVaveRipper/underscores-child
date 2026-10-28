@@ -10,6 +10,8 @@
  */
 
 ?>
+
+
 <!doctype html>
 <html <?php language_attributes(); ?>>
 <head>
@@ -20,11 +22,14 @@
 	<?php wp_head(); ?>
 </head>
 
+		<svg width="100%" height="200" viewBox="0 0 402 101" fill="none" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M0 0H402V101L201.5 78.5L0 101V0Z" fill="#691414"/>
+</svg>
+
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
 <div id="page" class="site">
 	<a class="skip-link screen-reader-text" href="#primary"><?php esc_html_e( 'Skip to content', 'underscores' ); ?></a>
-
 	<header id="masthead" class="site-header">
 		<div class="site-branding">
 			<?php
@@ -57,3 +62,5 @@
 			?>
 		</nav><!-- #site-navigation -->
 	</header><!-- #masthead -->
+
+
