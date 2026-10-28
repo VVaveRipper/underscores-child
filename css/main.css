@@ -201,6 +201,36 @@ calculée sur :root. On doit donc redéclarer les variables qui en dépendent. *
     --rayon-tuile: 16px;
   }
 }
+/* Polices hébergées dans le thème (licence SIL Open Font License, voir fonts/LICENCE-*.txt) */
+/* Aucune requête vers un service externe : les adresses IP des visiteurs restent sur le site. */
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-latin-800-normal.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Poppins";
+  src: url("../fonts/poppins-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
 /* Base — styles globaux de la page */
 body {
   font-family: var(--police-texte);
