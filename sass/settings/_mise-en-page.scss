@@ -35,6 +35,9 @@
 
   /* Boutons */
   --hauteur-bouton: 44px;
+
+  /* Pied de page : hauteur de la pointe en V au-dessus du contenu (les trois formats) */
+  --hauteur-pointe-pied: 92px;
 }
 
 /* Format tablette — la grille (6 colonnes, marge 30) et les espacements ne changent pas */
@@ -53,5 +56,8 @@
     --espace-tuiles: var(--espace-64);
     --espace-sections: var(--espace-96);
     --rayon-tuile: 16px;
+    /* La pointe grandit avec la largeur de l'écran (12 % de la largeur, au plus 200 px) :
+       à 92 px fixes, le V serait presque plat sur un écran de 1440 px. */
+    --hauteur-pointe-pied: min(12vw, 200px);
   }
 }
