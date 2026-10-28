@@ -26,14 +26,15 @@
 <?php wp_body_open(); ?>
 <div id="page" class="site">
 	<a class="skip-link screen-reader-text" href="#primary"><?php esc_html_e( 'Skip to content', 'underscores' ); ?></a>
+	<div class="header-background"></div>
 	<header id="masthead" class="site-header">
-		<svg width="100%" height="200" overflow="visible" xmlns="http://www.w3.org/2000/svg">
-			<svg viewBox="0 0 402 101" width="100%" height="100%" preserveAspectRatio="none" aria-hidden="true" focusable="false" pointer-events="none">
-				<path d="M0 0H402V101L201.5 78.5L0 101V0Z" fill="#691414"/>
-			</svg>
-			<foreignObject x="0" y="0" width="100%" height="100%" overflow="visible">
+	
 				<div xmlns="http://www.w3.org/1999/xhtml">
 					<div class="site-branding">
+						<img class="site-logo" src="<?php echo esc_url( get_stylesheet_directory_uri() . '/images/cropped-sppcm_logo_rgb.png' ); ?>" alt="">
+						<button class="menu-toggle" aria-controls="primary-menu" aria-expanded="false" aria-label="<?php esc_attr_e( 'Primary Menu', 'underscores' ); ?>">
+						<img class="burger-menu" src="<?php echo esc_url( get_stylesheet_directory_uri() . '/images/burger-menu-right-svgrepo-com.svg' ); ?>" alt="" width="32" height="32">
+						</button>
 						<?php
 						the_custom_logo();
 						if ( is_front_page() && is_home() ) :
@@ -52,8 +53,8 @@
 						<?php endif; ?>
 					</div><!-- .site-branding -->
 
+
 					<nav id="site-navigation" class="main-navigation">
-						<button class="menu-toggle" aria-controls="primary-menu" aria-expanded="false"><?php esc_html_e( 'Primary Menu', 'underscores' ); ?></button>
 						<?php
 						wp_nav_menu(
 							array(
@@ -64,8 +65,7 @@
 						?>
 					</nav><!-- #site-navigation -->
 				</div>
-			</foreignObject>
-		</svg>
+
 	</header><!-- #masthead -->
 
 
