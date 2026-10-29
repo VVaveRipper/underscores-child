@@ -1,30 +1,130 @@
 <?php
 /**
- * The template for displaying the footer
+ * Pied de page du thème enfant.
  *
- * Contains the closing of the #content div and all content after.
+ * Remplace footer.php du thème parent (même nom, même niveau de dossier).
+ * Ferme la div#page ouverte dans header.php, affiche le pied de page,
+ * puis appelle wp_footer() : WordPress y ajoute ses scripts. Ne jamais l'enlever.
  *
- * @link https://developer.wordpress.org/themes/basics/template-files/#template-partials
- *
- * @package Underscores
+ * @package underscores-child
  */
 
+// Coordonnées du SPPCM (source : page Contact du site). Un seul endroit à modifier si elles changent.
+$pied_de_page_coordonnees = array(
+	'telephone_affiche' => '(514) 254-7131, poste 4555',
+	'telephone_lien'    => 'tel:+15142547131,4555', // La virgule fait une pause, puis compose le poste.
+	'courriel'          => 'sppcm@cmaisonneuve.qc.ca',
+	'adresse_affichee'  => '3800, rue Sherbrooke Est, Montréal', // Le local A-4452 est indiqué sur la page Contact.
+	'adresse_carte'     => '3800 rue Sherbrooke Est, Montréal, QC H1X 2A2', // Sans le local : Google Maps ne le connaît pas.
+);
+
+// Logos en liens. Le texte « nom » devient l'alt de l'image : c'est ce que le lecteur d'écran
+// annonce, donc il décrit la destination du lien. « classe » est facultative.
+$pied_de_page_filiales = array(
+	array(
+		'url'     => 'https://fneeq.qc.ca/fr/',
+		'image'   => 'logo-fneeq.png',
+		'nom'     => 'FNEEQ, Fédération nationale des enseignantes et des enseignants du Québec',
+		'largeur' => 75,
+	),
+	array(
+		'url'     => 'https://www.csn.qc.ca/',
+		'image'   => 'logo-csn.png',
+		'nom'     => 'CSN, Confédération des syndicats nationaux',
+		'largeur' => 30,
+		'classe'  => 'pied-de-page__lien-logo--rond', // Le logo est carré sur fond blanc : on le découpe en cercle.
+	),
+);
+
+$pied_de_page_reseaux = array(
+	array(
+		'url'     => 'https://www.facebook.com/SPPCM-Syndicat-des-profs-du-Coll%C3%A8ge-de-Maisonneuve-269189569775065/',
+		'image'   => 'icone-facebook.png',
+		'nom'     => 'Page Facebook du SPPCM',
+		'largeur' => 30,
+		'classe'  => 'pied-de-page__lien-logo--agrandir', // Le logo grossit un peu au survol.
+	),
+);
+
+$pied_de_page_college = array(
+	'url'     => 'https://www.cmaisonneuve.qc.ca/',
+	'image'   => 'logo-college-maisonneuve.png',
+	'nom'     => 'Site du Collège de Maisonneuve',
+	'largeur' => 30,
+	'classe'  => 'pied-de-page__lien-logo--agrandir',
+);
+
+// Adresse web du dossier d'images du pied de page, dans le thème enfant.
+$pied_de_page_images = get_stylesheet_directory_uri() . '/images/pied-de-page/';
+
+/**
+ * Affiche un logo cliquable du pied de page.
+ * Une fonction évite de répéter le même balisage pour les filiales, les réseaux et le Collège.
+ *
+ * @param array  $lien    Un élément des tableaux ci-dessus (url, image, nom, largeur, classe).
+ * @param string $dossier Adresse web du dossier d'images.
+ */
+if ( ! function_exists( 'pied_de_page_afficher_logo' ) ) : // Évite une erreur si footer.php est chargé deux fois.
+function pied_de_page_afficher_logo( $lien, $dossier ) {
+	?>
+	<a class="pied-de-page__lien-logo <?php echo esc_attr( $lien['classe'] ?? '' ); ?>" href="<?php echo esc_url( $lien['url'] ); ?>">
+		<img src="<?php echo esc_url( $dossier . $lien['image'] ); ?>" alt="<?php echo esc_attr( $lien['nom'] ); ?>" width="<?php echo esc_attr( $lien['largeur'] ); ?>" height="30" loading="lazy" decoding="async">
+	</a>
+	<?php
+}
+endif;
 ?>
 
-	<footer id="colophon" class="site-footer">
-		<div class="site-info">
-			<a href="<?php echo esc_url( __( 'https://wordpress.org/', 'underscores' ) ); ?>">
-				<?php
-				/* translators: %s: CMS name, i.e. WordPress. */
-				printf( esc_html__( 'Proudly powered by %s', 'underscores' ), 'WordPress' );
-				?>
-			</a>
-			<span class="sep"> | </span>
-				<?php
-				/* translators: 1: Theme name, 2: Theme author. */
-				printf( esc_html__( 'Theme: %1$s by %2$s.', 'underscores' ), 'underscores', '<a href="http://underscores.me/">Underscores.me</a>' );
-				?>
-		</div><!-- .site-info -->
+	<!-- .fond-fonce : préréglage de couleurs (fond bordeaux, texte blanc) défini dans _colors.scss -->
+	<footer id="colophon" class="site-footer pied-de-page fond-fonce">
+		<div class="pied-de-page__contenu">
+
+			<div class="pied-de-page__identite">
+				<a class="pied-de-page__logo" href="<?php echo esc_url( home_url( '/' ) ); ?>">
+					<img src="<?php echo esc_url( $pied_de_page_images . 'logo-sppcm.png' ); ?>" alt="SPPCM, retour à l'accueil" width="114" height="30" loading="lazy" decoding="async">
+				</a>
+				<p class="pied-de-page__nom">Syndicat des professeures et professeurs du Collège de Maisonneuve</p>
+			</div>
+
+			<section class="pied-de-page__contact" aria-labelledby="pied-de-page-titre-contact">
+				<h2 id="pied-de-page-titre-contact" class="pied-de-page__titre">Contact</h2>
+				<!-- <address> : coordonnées du propriétaire du site. Chaque ligne est un lien. -->
+				<address class="pied-de-page__coordonnees">
+					<a href="<?php echo esc_url( $pied_de_page_coordonnees['telephone_lien'], array( 'tel' ) ); ?>"><?php echo esc_html( $pied_de_page_coordonnees['telephone_affiche'] ); ?></a>
+					<a href="<?php echo esc_url( 'mailto:' . $pied_de_page_coordonnees['courriel'] ); ?>"><?php echo esc_html( $pied_de_page_coordonnees['courriel'] ); ?></a>
+					<a href="<?php echo esc_url( 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode( $pied_de_page_coordonnees['adresse_carte'] ) ); ?>"><?php echo esc_html( $pied_de_page_coordonnees['adresse_affichee'] ); ?></a>
+				</address>
+			</section>
+
+			<section class="pied-de-page__filiales" aria-labelledby="pied-de-page-titre-filiales">
+				<h2 id="pied-de-page-titre-filiales" class="pied-de-page__titre">Filiale</h2>
+				<ul class="pied-de-page__liste-logos">
+					<?php foreach ( $pied_de_page_filiales as $pied_de_page_lien ) : ?>
+						<li><?php pied_de_page_afficher_logo( $pied_de_page_lien, $pied_de_page_images ); ?></li>
+					<?php endforeach; ?>
+				</ul>
+			</section>
+
+			<section class="pied-de-page__reseaux" aria-labelledby="pied-de-page-titre-reseaux">
+				<h2 id="pied-de-page-titre-reseaux" class="pied-de-page__titre">Réseaux sociaux</h2>
+				<ul class="pied-de-page__liste-logos">
+					<?php foreach ( $pied_de_page_reseaux as $pied_de_page_lien ) : ?>
+						<li><?php pied_de_page_afficher_logo( $pied_de_page_lien, $pied_de_page_images ); ?></li>
+					<?php endforeach; ?>
+				</ul>
+			</section>
+
+			<div class="pied-de-page__bas">
+				<?php pied_de_page_afficher_logo( $pied_de_page_college, $pied_de_page_images ); ?>
+				<p class="pied-de-page__droits">
+					<?php
+					// wp_date( 'Y' ) : l'année courante, selon le fuseau horaire réglé dans WordPress.
+					echo esc_html( '© ' . wp_date( 'Y' ) . ' SPPCM, le Syndicat des professeures et professeurs du Collège de Maisonneuve. Tous droits réservés.' );
+					?>
+				</p>
+			</div>
+
+		</div><!-- .pied-de-page__contenu -->
 	</footer><!-- #colophon -->
 </div><!-- #page -->
 

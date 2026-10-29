@@ -1,6 +1,275 @@
-@use './settings/colors' as *;
+@use 'settings/points-de-rupture' as rupture;
 
+// Pied de page — mobile d'abord, puis tablette et desktop.
+// Gabarit : footer.php. Couleurs : préréglage .fond-fonce (fond bordeaux, texte blanc).
 
-footer {
-    background-color: $color__primary;
+// Le pied de page remonte de la hauteur de la pointe : le V en haut est transparent et laisse
+// voir la section du dessus. Le contenu principal garde donc cet espace en plus de l'espace normal.
+.site-main {
+  padding-bottom: calc(var(--espace-avant-pied) + var(--hauteur-pointe-pied));
+}
+
+.pied-de-page {
+  // Le contour de focus bordeaux serait invisible sur le fond bordeaux : on prend le jaune.
+  --couleur-focus: var(--couleur-accent);
+  // Contenu des sections plus pâle que les titres (blanc à 75 % sur le bordeaux, contraste 7,4:1).
+  // Les titres restent en blanc plein (--couleur-titre du préréglage .fond-fonce).
+  --opacite-contenu: 0.75;
+  --couleur-contenu: color-mix(in srgb, var(--couleur-texte) 75%, var(--couleur-fond));
+
+  position: relative;
+  margin-top: calc(-1 * var(--hauteur-pointe-pied));
+  padding: calc(var(--hauteur-pointe-pied) + var(--espace-24)) var(--grille-marge) var(--espace-48);
+  background-color: var(--couleur-fond);
+  color: var(--couleur-texte);
+  // Découpe le V transparent en haut : coin gauche, pointe au centre, coin droit, puis le bas.
+  clip-path: polygon(0 0, 50% var(--hauteur-pointe-pied), 100% 0, 100% 100%, 0 100%);
+
+  // Bandes bordeaux foncé de chaque côté du V (épaisses sur les bords, nulles à la pointe).
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--hauteur-pointe-pied);
+    background-color: var(--couleur-bordeaux-fonce);
+    clip-path: polygon(0 0, 100% 0, 100% 73%, 50% 100%, 0 73%);
+    pointer-events: none;
+    z-index: 1; // Au-dessus de la photo du desktop (::after)
+  }
+
+  // Liens : sans soulignement au repos ; il apparaît au survol et au focus clavier.
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  a:hover,
+  a:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  a:focus-visible {
+    outline: var(--epaisseur-focus) solid var(--couleur-focus);
+    outline-offset: 2px;
+  }
+}
+
+// Le contenu passe au-dessus de la pointe et de la photo décoratives.
+.pied-de-page__contenu {
+  position: relative;
+  z-index: 2;
+}
+
+// Traits blancs de séparation : une bordure du haut de 1 px, de la couleur du texte (blanc).
+// La bordure suit la largeur du bloc, donc elle s'arrête aux marges du pied de page.
+.pied-de-page__contact,
+.pied-de-page__filiales,
+.pied-de-page__reseaux,
+.pied-de-page__bas {
+  border-top: 1px solid var(--couleur-texte);
+}
+
+// Mobile : les sections s'empilent, chacune avec un peu d'air sous son trait.
+.pied-de-page__contact,
+.pied-de-page__filiales,
+.pied-de-page__reseaux {
+  padding: var(--espace-16) 0;
+}
+
+.pied-de-page__logo {
+  display: inline-block;
+
+  img {
+    display: block;
+    width: 114px;
+    height: auto;
+  }
+}
+
+.pied-de-page__nom {
+  margin: 0 0 var(--espace-8);
+}
+
+.pied-de-page__titre {
+  margin: 0 0 var(--espace-8);
+  font-size: var(--taille-titre-section);
+}
+
+// <address> est en italique par défaut dans les navigateurs.
+.pied-de-page__coordonnees {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--espace-8);
+  font-style: normal;
+  color: var(--couleur-contenu);
+
+  // Au survol, le lien passe en blanc plein en plus du soulignement.
+  a:hover,
+  a:focus-visible {
+    color: var(--couleur-texte);
+  }
+}
+
+.pied-de-page__liste-logos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-24);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+// La zone cliquable fait 44 px de haut (taille tactile), même si le logo en fait 30.
+.pied-de-page__lien-logo {
+  display: flex;
+  align-items: center;
+  min-height: var(--hauteur-bouton);
+
+  img {
+    display: block;
+    width: auto;
+    height: 30px;
+    opacity: var(--opacite-contenu); // Même pâleur que le texte du contenu
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+
+  // Au survol ou au focus clavier, le logo reprend son opacité complète.
+  &:hover img,
+  &:focus-visible img {
+    opacity: 1;
+  }
+}
+
+// Le logo du Collège n'est pas dans une section : il garde son opacité complète.
+.pied-de-page__bas .pied-de-page__lien-logo img {
+  opacity: 1;
+}
+
+.pied-de-page__lien-logo--rond img {
+  border-radius: 50%;
+}
+
+// Collège et réseaux sociaux : le logo grossit un peu au survol et au focus clavier.
+// transform: scale() agrandit le dessin sans pousser les éléments voisins.
+.pied-de-page__lien-logo--agrandir:hover img,
+.pied-de-page__lien-logo--agrandir:focus-visible img {
+  transform: scale(1.15);
+}
+
+// Si la personne a demandé moins d'animations dans son système, on enlève la transition.
+@media (prefers-reduced-motion: reduce) {
+  .pied-de-page__lien-logo img {
+    transition: none;
+  }
+}
+
+// Logo du Collège à gauche et droits d'auteur à sa droite, sur la même rangée (tous les formats).
+.pied-de-page__bas {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-16);
+  padding-top: var(--espace-8);
+
+  .pied-de-page__lien-logo {
+    flex-shrink: 0; // Le logo garde sa taille : c'est le texte qui passe à la ligne
+  }
+}
+
+.pied-de-page__droits {
+  flex: 1; // Le texte prend toute la place qui reste à droite du logo
+  margin: 0;
+  font-size: var(--taille-legende);
+}
+
+// Tablette : même empilement que le mobile, logo SPPCM un peu plus grand.
+@media (min-width: rupture.$tablette) {
+  .pied-de-page__logo img {
+    width: 131px;
+  }
+}
+
+// Desktop : identité en haut, puis trois colonnes (Contact, Filiale, Réseaux sociaux),
+// puis le logo du Collège à gauche et les droits à droite, sous un trait de 2 px.
+@media (min-width: rupture.$desktop) {
+  // Photo décorative à droite, seulement en desktop. En image de fond CSS (et non en <img>) :
+  // elle ne transmet pas d'information, et les écrans plus petits ne la téléchargent pas.
+  .pied-de-page::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 62%; // 894 px sur 1440 dans la maquette
+    // Un voile bordeaux à 65 % par-dessus la photo : elle paraît à 35 %, comme dans la maquette,
+    // et le texte blanc reste lisible par-dessus.
+    background:
+      linear-gradient(
+        color-mix(in srgb, var(--couleur-fond) 65%, transparent),
+        color-mix(in srgb, var(--couleur-fond) 65%, transparent)
+      ),
+      url("../images/pied-de-page/photo-pied-de-page.jpg") center / cover no-repeat;
+    // Bord gauche en diagonale : il commence à 28 % de la largeur en haut et à 0 en bas.
+    clip-path: polygon(28% 0, 100% 0, 100% 100%, 0 100%);
+    pointer-events: none;
+  }
+
+  .pied-de-page__contenu {
+    display: grid;
+    grid-template-columns: 350px 290px 1fr; // Largeurs des colonnes de la maquette 1440 px
+    grid-template-areas:
+      "identite identite identite"
+      "contact filiales reseaux"
+      "bas bas bas";
+  }
+
+  .pied-de-page__identite {
+    grid-area: identite;
+    margin-bottom: var(--espace-24);
+  }
+
+  .pied-de-page__logo img {
+    width: 219px;
+  }
+
+  // Pas de trait entre les colonnes ni d'espace au-dessus des titres.
+  .pied-de-page__contact,
+  .pied-de-page__filiales,
+  .pied-de-page__reseaux {
+    padding: 0;
+    border-top: none;
+  }
+
+  .pied-de-page__contact {
+    grid-area: contact;
+  }
+
+  .pied-de-page__filiales {
+    grid-area: filiales;
+  }
+
+  .pied-de-page__reseaux {
+    grid-area: reseaux;
+  }
+
+  // Filiales : une sous l'autre, comme dans la maquette.
+  .pied-de-page__filiales .pied-de-page__liste-logos {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+
+  .pied-de-page__bas {
+    grid-area: bas;
+    margin-top: var(--espace-48);
+    border-top-width: 2px;
+  }
+
+  .pied-de-page__droits {
+    text-align: right;
+  }
 }

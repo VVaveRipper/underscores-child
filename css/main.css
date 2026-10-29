@@ -182,6 +182,8 @@ calculée sur :root. On doit donc redéclarer les variables qui en dépendent. *
   --rayon-pilule: 999px; /* Boutons texte et boutons à icône : toujours une pilule */
   /* Boutons */
   --hauteur-bouton: 44px;
+  /* Pied de page : hauteur de la pointe en V au-dessus du contenu (les trois formats) */
+  --hauteur-pointe-pied: 92px;
 }
 
 /* Format tablette — la grille (6 colonnes, marge 30) et les espacements ne changent pas */
@@ -199,7 +201,40 @@ calculée sur :root. On doit donc redéclarer les variables qui en dépendent. *
     --espace-tuiles: var(--espace-64);
     --espace-sections: var(--espace-96);
     --rayon-tuile: 16px;
+    /* La pointe grandit avec la largeur de l'écran (12 % de la largeur, au plus 200 px) :
+       à 92 px fixes, le V serait presque plat sur un écran de 1440 px. */
+    --hauteur-pointe-pied: min(12vw, 200px);
   }
+}
+/* Polices hébergées dans le thème (licence SIL Open Font License, voir fonts/LICENCE-*.txt) */
+/* Aucune requête vers un service externe : les adresses IP des visiteurs restent sur le site. */
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-latin-800-normal.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Poppins";
+  src: url("../fonts/poppins-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
 }
 /* Base — styles globaux de la page */
 body {
@@ -297,33 +332,214 @@ img {
   display: none;
 }
 
-/**
- * main.scss — Point d'entrée principal de la compilation Sass.
- *
- * C'est ici que les partiels .scss doivent être importés — jamais directement dans un
- * template PHP ou ailleurs. Ce fichier ne doit contenir aucun style lui-même,
- * uniquement des imports.
- *
- * Utiliser @use (pas @import, qui est déprécié) :
- *   @use 'chemin/vers/nom-du-fichier';
- *   → le fichier réel doit s'appeler _nom-du-fichier.scss (underscore au début, sans
- *     l'extension ni le underscore dans l'import)
- *
- * Organisez votre dossier sass/ selon une structure qui répond aux besoins de votre
- * projet. L'objectif est d'avoir une organisation claire et cohérente plutôt que 
- * d'accumuler tous les fichiers .scss dans un seul dossier.
- *
- * L'ordre des imports ci-dessous a de l'importance : Sass (comme le CSS) applique les
- * styles dans l'ordre où ils sont déclarés. En cas de conflit de spécificité égale,
- * le dernier import gagne. Respecter l'ordre base → layout → components → pages.
- *
- * Tout fichier .scss créé mais jamais importé ici (directement ou via un autre partiel
- * déjà importé) ne sera PAS compilé et n'aura aucun effet sur le site.
- */
-footer {
-  background-color: #450000;
+.site-main {
+  padding-bottom: calc(var(--espace-avant-pied) + var(--hauteur-pointe-pied));
 }
 
+.pied-de-page {
+  --couleur-focus: var(--couleur-accent);
+  --opacite-contenu: 0.75;
+  --couleur-contenu: color-mix(in srgb, var(--couleur-texte) 75%, var(--couleur-fond));
+  position: relative;
+  margin-top: calc(-1 * var(--hauteur-pointe-pied));
+  padding: calc(var(--hauteur-pointe-pied) + var(--espace-24)) var(--grille-marge) var(--espace-48);
+  background-color: var(--couleur-fond);
+  color: var(--couleur-texte);
+  clip-path: polygon(0 0, 50% var(--hauteur-pointe-pied), 100% 0, 100% 100%, 0 100%);
+}
+.pied-de-page::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--hauteur-pointe-pied);
+  background-color: var(--couleur-bordeaux-fonce);
+  clip-path: polygon(0 0, 100% 0, 100% 73%, 50% 100%, 0 73%);
+  pointer-events: none;
+  z-index: 1;
+}
+.pied-de-page a {
+  color: inherit;
+  text-decoration: none;
+}
+.pied-de-page a:hover,
+.pied-de-page a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.pied-de-page a:focus-visible {
+  outline: var(--epaisseur-focus) solid var(--couleur-focus);
+  outline-offset: 2px;
+}
+
+.pied-de-page__contenu {
+  position: relative;
+  z-index: 2;
+}
+
+.pied-de-page__contact,
+.pied-de-page__filiales,
+.pied-de-page__reseaux,
+.pied-de-page__bas {
+  border-top: 1px solid var(--couleur-texte);
+}
+
+.pied-de-page__contact,
+.pied-de-page__filiales,
+.pied-de-page__reseaux {
+  padding: var(--espace-16) 0;
+}
+
+.pied-de-page__logo {
+  display: inline-block;
+}
+.pied-de-page__logo img {
+  display: block;
+  width: 114px;
+  height: auto;
+}
+
+.pied-de-page__nom {
+  margin: 0 0 var(--espace-8);
+}
+
+.pied-de-page__titre {
+  margin: 0 0 var(--espace-8);
+  font-size: var(--taille-titre-section);
+}
+
+.pied-de-page__coordonnees {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--espace-8);
+  font-style: normal;
+  color: var(--couleur-contenu);
+}
+.pied-de-page__coordonnees a:hover,
+.pied-de-page__coordonnees a:focus-visible {
+  color: var(--couleur-texte);
+}
+
+.pied-de-page__liste-logos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-24);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pied-de-page__lien-logo {
+  display: flex;
+  align-items: center;
+  min-height: var(--hauteur-bouton);
+}
+.pied-de-page__lien-logo img {
+  display: block;
+  width: auto;
+  height: 30px;
+  opacity: var(--opacite-contenu);
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+.pied-de-page__lien-logo:hover img, .pied-de-page__lien-logo:focus-visible img {
+  opacity: 1;
+}
+
+.pied-de-page__bas .pied-de-page__lien-logo img {
+  opacity: 1;
+}
+
+.pied-de-page__lien-logo--rond img {
+  border-radius: 50%;
+}
+
+.pied-de-page__lien-logo--agrandir:hover img,
+.pied-de-page__lien-logo--agrandir:focus-visible img {
+  transform: scale(1.15);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pied-de-page__lien-logo img {
+    transition: none;
+  }
+}
+.pied-de-page__bas {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-16);
+  padding-top: var(--espace-8);
+}
+.pied-de-page__bas .pied-de-page__lien-logo {
+  flex-shrink: 0;
+}
+
+.pied-de-page__droits {
+  flex: 1;
+  margin: 0;
+  font-size: var(--taille-legende);
+}
+
+@media (min-width: 768px) {
+  .pied-de-page__logo img {
+    width: 131px;
+  }
+}
+@media (min-width: 1200px) {
+  .pied-de-page::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 62%;
+    background: linear-gradient(color-mix(in srgb, var(--couleur-fond) 65%, transparent), color-mix(in srgb, var(--couleur-fond) 65%, transparent)), url("../images/pied-de-page/photo-pied-de-page.jpg") center/cover no-repeat;
+    clip-path: polygon(28% 0, 100% 0, 100% 100%, 0 100%);
+    pointer-events: none;
+  }
+  .pied-de-page__contenu {
+    display: grid;
+    grid-template-columns: 350px 290px 1fr;
+    grid-template-areas: "identite identite identite" "contact filiales reseaux" "bas bas bas";
+  }
+  .pied-de-page__identite {
+    grid-area: identite;
+    margin-bottom: var(--espace-24);
+  }
+  .pied-de-page__logo img {
+    width: 219px;
+  }
+  .pied-de-page__contact,
+  .pied-de-page__filiales,
+  .pied-de-page__reseaux {
+    padding: 0;
+    border-top: none;
+  }
+  .pied-de-page__contact {
+    grid-area: contact;
+  }
+  .pied-de-page__filiales {
+    grid-area: filiales;
+  }
+  .pied-de-page__reseaux {
+    grid-area: reseaux;
+  }
+  .pied-de-page__filiales .pied-de-page__liste-logos {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+  .pied-de-page__bas {
+    grid-area: bas;
+    margin-top: var(--espace-48);
+    border-top-width: 2px;
+  }
+  .pied-de-page__droits {
+    text-align: right;
+  }
+}
 /* Composants — Boutons */
 /* Composants — Cartes */
 /* Accueil — Héro */
