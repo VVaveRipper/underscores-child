@@ -3,11 +3,10 @@
 // Gabarit : template-parts/accueil/infolettres.php
 
 /* Accueil — Infolettres */
-* {
-    margin: -0.3px; 
-    padding: 0;
-}
 .accueil-infolettres {
+ // Chevauche la section précédente de 1px pour cacher la ligne fine
+ // que le navigateur dessine entre deux formes en clip-path.
+ margin-top: -1px;
  background-color: var(--couleur-rouge-primaire);
 clip-path: polygon(0 0, 100% 0, 100% 70%, 0% 100%);
 
@@ -25,14 +24,14 @@ clip-path: polygon(0 0, 100% 0, 100% 70%, 0% 100%);
     position: relative;
     bottom: -124px;
     clip-path: polygon(0 0, 0% 100%, 100% 25%);
-    background-color: #FF8940;
+    background-color: var(--couleur-orange-doux);
     width: 25%;
     height: 40px;
 }
 
 #vec-jaune{
 
-    background-color: #FFAF40;
+    background-color: var(--couleur-orange-clair);
 clip-path: polygon(0 90%, 100% 0, 100% 100%, 0 100%);
     height: 12vh;
 
