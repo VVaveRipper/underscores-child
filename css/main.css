@@ -280,6 +280,101 @@ footer {
 /* Composants — Boutons */
 /* Composants — Cartes */
 /* Accueil — Héro */
+.accueil-hero {
+  background-image: linear-gradient(rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.2)), url("../images/images-SPPCM/greve-4.jpg");
+  background-position: center;
+  width: 100%;
+  height: 650px;
+  display: flex;
+  position: relative;
+}
+
+.accueil-hero__titre {
+  font-size: 36px;
+  z-index: 1;
+  margin-bottom: 15px;
+}
+
+.accueil-hero__sous-titre {
+  z-index: 1;
+  margin-bottom: 15px;
+  margin-top: 0;
+}
+
+.accueil-hero__carrousel {
+  display: flex;
+  justify-content: flex-end;
+  flex-direction: column;
+  padding: 10%;
+  padding-bottom: 20%;
+}
+
+.vec-1 {
+  position: absolute;
+  background-color: rgba(255, 121, 12, 0.6862745098);
+  width: 100%;
+  height: 100%;
+  clip-path: polygon(100% 78%, 100% 100%, 0 100%, 0 0);
+}
+
+.vec-2 {
+  position: absolute;
+  background-color: rgba(255, 200, 0, 0.388);
+  width: 100%;
+  height: 100%;
+  clip-path: polygon(73% 47%, 100% 57%, 100% 100%, 0 100%, 0 55%);
+}
+
+.vec-3 {
+  position: absolute;
+  background-color: rgba(255, 0, 0, 0.397);
+  width: 100%;
+  height: 100%;
+  clip-path: polygon(28% 0, 19% 59%, 100% 0);
+}
+
+.accueil-hero__boutons {
+  width: 100px;
+  height: 36px;
+  background-color: var(--couleur-jaune-interactif);
+  font-size: 14px;
+  border-radius: 22px;
+  border: none;
+  font-weight: 700;
+  text-align: center;
+}
+
+.accueil-hero__boutons:hover {
+  background-color: var(--couleur-jaune-survol);
+}
+
+.accueil-hero__boutons:active {
+  background-color: var(--couleur-jaune-appuye);
+}
+
+.les-boutons {
+  width: 210px;
+  display: flex;
+  justify-content: space-between;
+  z-index: 1;
+  margin-bottom: 15px;
+}
+
+.dot {
+  cursor: pointer;
+  height: 15px;
+  width: 15px;
+  margin: 0 2px;
+  background-color: var(--couleur-blanc-fond-principal);
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.slide-dots {
+  text-align: center;
+  z-index: 1;
+}
+
 /* Accueil — Actualités */
 /* Accueil — Infolettres */
 /* Accueil — Conditions de travail */
