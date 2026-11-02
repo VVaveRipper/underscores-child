@@ -562,6 +562,14 @@ img {
   top: 12.5%;
 }
 
+.accueil-actualites .accueil-actualites article {
+  background-color: white;
+  position: relative;
+  bottom: -100px;
+  border: green solid 3px;
+  width: 30%;
+}
+
 /* Accueil — Infolettres */
 .accueil-infolettres {
   margin-top: -1px;
@@ -579,7 +587,7 @@ img {
 
 #vec-orange {
   position: relative;
-  bottom: -124px;
+  bottom: -132px;
   clip-path: polygon(0 0, 0% 100%, 100% 25%);
   background-color: var(--couleur-orange-doux);
   width: 25%;

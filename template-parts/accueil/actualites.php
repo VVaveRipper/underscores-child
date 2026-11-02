@@ -14,8 +14,25 @@
     <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt </p>
     <div class="line"></div>
     <div class="accueil-actualites__liste" data-js-component="Carrousel"></div>
+
 <!-- insertion dynamique des actualités récentes dans wp_posts, 10 max -->
  <!-- https://youtu.be/7l0WOJBfsv4?si=KE-2Gohwk_zknF5T -->
+
+
+<?php
+$requete_actualites = new WP_Query( [
+    'category_name'  => 'actualite',
+    'posts_per_page' => 4,
+] );
+
+if ( $requete_actualites->have_posts() ) : ?>
+    <ul class="accueil-actualites__liste">
+        <?php while ( $requete_actualites->have_posts() ) : $requete_actualites->the_post(); ?>
+            <?php get_template_part( 'template-parts/content', 'carte' ); ?>
+        <?php endwhile; ?>
+    </ul>
+    <?php wp_reset_postdata();
+endif; ?>
 </section>
 
    
