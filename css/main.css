@@ -547,7 +547,6 @@ img {
 .accueil-actualites {
   background-color: var(--couleur-rouge-primaire);
   clip-path: polygon(50% 0, 100% 10%, 100% 100%, 0 100%, 0 10%);
-  height: 100vh;
 }
 
 .accueil-actualites h2 {
@@ -562,10 +561,23 @@ img {
   top: 12.5%;
 }
 
+.accueil-actualites__liste {
+  display: flex;
+  flex-direction: row;
+  margin: 0;
+  padding: 0;
+  gap: 40px;
+}
+
+.accueil-actualites__liste article {
+  border-radius: 0 25px;
+  background: var(--primaire, #FFF);
+  width: 262px;
+}
+
 /* Accueil — Infolettres */
 .accueil-infolettres {
-  margin-top: -1px;
-  background-color: var(--couleur-rouge-primaire);
+  background-color: purple;
   clip-path: polygon(0 0, 100% 0, 100% 70%, 0% 100%);
 }
 
@@ -589,7 +601,7 @@ img {
 #vec-jaune {
   background-color: var(--couleur-orange-clair);
   clip-path: polygon(0 90%, 100% 0, 100% 100%, 0 100%);
-  height: 12vh;
+  height: 140px;
 }
 
 /* Accueil — Conditions de travail */

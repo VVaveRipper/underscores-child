@@ -10,16 +10,32 @@
  */
 ?>
 <section class="accueil-actualites" aria-labelledby="accueil-actualites-titre">
-    <h2 id="accueil-actualites-titre" class="accueil-actualites__titre">Actualités</h2>
-    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt </p>
+    <!-- <h2 id="accueil-actualites-titre" class="accueil-actualites__titre">Actualités</h2> -->
+    <!-- <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt </p> -->
     <div class="line"></div>
     <div class="accueil-actualites__liste" data-js-component="Carrousel"></div>
 
-<!-- insertion dynamique des actualités récentes dans wp_posts, 10 max -->
- <!-- https://youtu.be/7l0WOJBfsv4?si=KE-2Gohwk_zknF5T -->
-
-
-
+<?php
+// Les 10 dernières nouvelles (catégorie « Nouvelles locales », slug nouvelles).
+$requete_actualites = new WP_Query( [
+    'category_name'  => 'nouvelles',
+    'posts_per_page' => 10,
+    'no_found_rows'  => true,
+] );
+?>
+<section class="accueil-actualites" aria-labelledby="accueil-actualites-titre">
+<h2 id="accueil-actualites-titre" class="accueil-actualites__titre">Actualités</h2>
+<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt </p>
+<div class="line"></div>
+ 
+    <?php if ( $requete_actualites->have_posts() ) : ?>
+<ul class="accueil-actualites__liste" data-js-component="Carrousel">
+<?php while ( $requete_actualites->have_posts() ) : $requete_actualites->the_post(); ?>
+<?php get_template_part( 'template-parts/content', 'carte' ); ?>
+<?php endwhile; ?>
+</ul>
+<?php wp_reset_postdata(); ?>
+<?php endif; ?>
 </section>
 
    

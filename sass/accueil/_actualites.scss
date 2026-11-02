@@ -7,8 +7,6 @@
 .accueil-actualites {
     background-color: var(--couleur-rouge-primaire);
 clip-path: polygon(50% 0, 100% 10%, 100% 100%, 0 100%, 0 10%);
-height: 100vh;
-
 }
 .accueil-actualites h2{
     margin: auto 30px;
@@ -20,6 +18,22 @@ height: 100vh;
      margin: auto 30px;
     position: relative;
     top: 12.5%;
+}
+
+.accueil-actualites__liste{
+    display: flex;
+    flex-direction: row;
+    margin: 0;
+    padding: 0;
+    gap: 40px;
+}
+
+.accueil-actualites__liste article {
+    border-radius: 0 25px;
+background: var(--primaire, #FFF);
+width: 262px;
+
+
 }
 
 @media (min-width: rupture.$tablette) {
