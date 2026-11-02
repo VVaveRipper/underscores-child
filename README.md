@@ -40,7 +40,7 @@ Le thème parent Underscores affiche le contenu WordPress des autres pages avec 
 
 - Ils fonctionnent déjà par héritage : **on ne les copie dans le thème enfant (`template-parts/`, même nom) qu'au moment de les modifier**. La copie remplace alors celle du parent.
 - Un nouveau modèle partiel suit la même convention de nom : `template-parts/content-{nom}.php`, appelé avec `get_template_part( 'template-parts/content', '{nom}' )`.
-- Exemple : la carte d'un article est `template-parts/content-carte.php`. Elle sert dans la section Actualités de l'accueil et resservira sur la page de la catégorie Actualités.
+- Exemple : la carte d'un article est `template-parts/content-carte.php`. Elle sert dans la section Actualités de l'accueil et resservira sur la page de la catégorie « Nouvelles locales ».
 
 ## Méthode pour intégrer une section
 
@@ -71,8 +71,10 @@ Tout ce que le SPPCM doit pouvoir modifier lui-même passe par l'admin WordPress
 | 3 | Conditions de travail | B | `Accueil · Conditions de travail` | `conditions_texte` : Zone de texte, `conditions_image` : Image, `conditions_page` : Lien vers la page |
 | 3 | Qui nous représentons | B | `Accueil · Qui nous représentons` | `representons_texte` : Zone de texte, `representons_image` : Image, `representons_page` : Lien vers la page |
 | 4 | Infolettres | A | `infolettre` | `infolettre_sujets` : Zone de texte (un sujet par ligne), `infolettre_lien` : URL |
-| 4 | Actualités | aucun | Articles existants, catégorie « Actualités » | Rien à créer dans ACF |
+| 4 | Actualités | aucun | Articles existants, catégorie « Nouvelles locales » (`nouvelles`) | Rien à créer dans ACF |
 | 2 | Menu de l'en-tête | aucun | **Apparence > Menus** | Rien à créer dans ACF |
+
+**Attention aux noms du site actuel :** son menu « Actualités » mène à la catégorie « Actualités », qui contient en fait d'anciennes infolettres (jusqu'en mai 2024). Les vraies nouvelles sont dans la catégorie **« Nouvelles locales »** : ce sont elles que le site actuel affiche sur sa page d'accueil. Dans la refonte : section Actualités = articles « Nouvelles locales », section Infolettres = type de contenu `infolettre`.
 
 Règles : **un groupe de champs = un seul responsable**, et **chaque Nom du champ commence par le nom de l'élément** (`infolettre_…`, `conditions_…`).
 
@@ -213,7 +215,7 @@ Exemple de boucle (derniers articles d'une catégorie) :
 ```php
 <?php
 $requete_actualites = new WP_Query( [
-    'category_name'  => 'actualite',
+    'category_name'  => 'nouvelles', // Catégorie « Nouvelles locales » (voir « Contenu géré avec ACF »).
     'posts_per_page' => 4,
 ] );
 
