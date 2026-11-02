@@ -64,13 +64,13 @@ Tout ce que le SPPCM doit pouvoir modifier lui-même passe par l'admin WordPress
 
 ### Ce que chaque lot crée
 
-| Lot | Élément | Cas | Clé du type ou titre du groupe | Champs (Nom du champ : Type de champ) |
+| Lot | Élément | Cas | Clé du type ou titre du groupe | Champs : « Libellé du champ » `Nom du champ` : Type de champ |
 |---|---|---|---|---|
-| 1 | Nos associés (fait) | A | `associe` | `associe_logo` : Image, `associe_lien` : URL |
-| 3 | Photos du héro | A | `diapositive` | `diapositive_image` : Image |
-| 3 | Conditions de travail | B | `Accueil · Conditions de travail` | `conditions_texte` : Zone de texte, `conditions_image` : Image, `conditions_page` : Lien vers la page |
-| 3 | Qui nous représentons | B | `Accueil · Qui nous représentons` | `representons_texte` : Zone de texte, `representons_image` : Image, `representons_page` : Lien vers la page |
-| 4 | Infolettres | A | `infolettre` | `infolettre_sujets` : Zone de texte (un sujet par ligne), `infolettre_lien` : URL |
+| 1 | Nos associés (fait) | A | `associe` | « Logo » `associe_logo` : Image, « Lien du site » `associe_lien` : URL |
+| 3 | Photos du héro | A | `diapositive` | « Photo » `diapositive_image` : Image |
+| 3 | Conditions de travail | B | `Accueil · Conditions de travail` | « Texte » `conditions_texte` : Zone de texte, « Image » `conditions_image` : Image, « Page du bouton » `conditions_page` : Lien vers la page |
+| 3 | Qui nous représentons | B | `Accueil · Qui nous représentons` | « Texte » `representons_texte` : Zone de texte, « Image » `representons_image` : Image, « Page du bouton » `representons_page` : Lien vers la page |
+| 4 | Infolettres | A | `infolettre` | « Sujets » `infolettre_sujets` : Zone de texte (un sujet par ligne), « Lien Sway » `infolettre_lien` : URL |
 | 4 | Actualités | aucun | Articles existants, catégorie « Nouvelles locales » (`nouvelles`) | Rien à créer dans ACF |
 | 2 | Menu de l'en-tête | aucun | **Apparence > Menus** | Rien à créer dans ACF |
 
@@ -106,12 +106,25 @@ Les types de contenu se créent dans **ACF**, pas dans Custom Post Type UI : seu
 
 1. Dans le message vert : **Ajouter des champs**. Le groupe est déjà relié au type.
 2. Titre du groupe : le libellé au singulier (ex. `Infolettre`).
-3. Pour chaque champ du tableau :
-   - **Type de champ**, **Libellé du champ**, **Nom du champ** (exactement celui du tableau).
-   - Onglet **Validation** : activer **Obligatoire**.
-   - Champ **Image** : **Format de retour** → **Tableau de l'image**.
-   - Champ **Zone de texte** où une ligne = un élément : onglet **Présentation**, **Nouvelles lignes** → **Aucun formatage**.
-   - **Fermer et Ajouter un Champ** pour passer au suivant.
+3. Créer les champs, **un champ par information du tableau**. Un champ vide est déjà ouvert à l'écran. Son formulaire a des onglets en haut : **Général**, **Validation**, **Présentation**. Pour chaque champ :
+   1. Onglet **Général** :
+      - **Type de champ** : le type écrit dans le tableau (après les deux-points).
+      - **Libellé du champ** : le nom entre « » dans le tableau. C'est ce que le SPPCM lira dans l'admin.
+      - **Nom du champ** : ACF le remplit tout seul à partir du libellé (ex. `sujets`). **Le remplacer** par le nom du tableau (ex. `infolettre_sujets`) : c'est ce nom que le code PHP utilise.
+      - Si le champ est une **Image** : **Format de retour** → **Tableau de l'image** (déjà choisi par défaut).
+   2. Onglet **Validation** : activer **Obligatoire**. Le SPPCM ne pourra pas publier sans remplir ce champ.
+   3. Seulement pour une **Zone de texte** où chaque ligne est un élément (les sujets d'une infolettre) : onglet **Présentation**, **Nouvelles lignes** → **Aucun formatage**. Sinon, ACF ajoute des balises dans le texte et le code ne peut plus le couper en lignes.
+   4. En bas du champ : **Fermer et Ajouter un Champ** pour ouvrir le champ suivant. Après le dernier champ, cliquer plutôt **Fermer le champ**.
+
+   Exemple, la ligne Infolettres du tableau donne deux champs :
+
+   | | Champ 1 | Champ 2 |
+   |---|---|---|
+   | Type de champ | Zone de texte | URL |
+   | Libellé du champ | Sujets | Lien Sway |
+   | Nom du champ | `infolettre_sujets` | `infolettre_lien` |
+   | Validation | Obligatoire | Obligatoire |
+   | Présentation | Nouvelles lignes : Aucun formatage | rien à changer |
 4. **Règles de localisation** : vérifier « Type de publication **est égal à** {votre type} ».
 5. **Enregistrer les modifications**.
 6. Vérifier que deux fichiers sont apparus dans `acf-json/`.
