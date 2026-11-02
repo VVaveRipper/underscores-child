@@ -21,6 +21,7 @@ sass/base/                  Styles globaux (police, couleurs, titres)
 sass/composants/            Éléments réutilisés partout (boutons, cartes)
 sass/accueil/               Un partiel Sass par section, même nom que son gabarit PHP
 js/                         Composants JavaScript (une classe par composant)
+acf-json/                   Types de contenu et groupes de champs ACF (écrits par ACF, ne pas modifier à la main)
 css/main.css                Fichier COMPILÉ : ne jamais le modifier à la main
 ```
 
@@ -47,12 +48,29 @@ Le thème parent Underscores affiche le contenu WordPress des autres pages avec 
 2. **Lire la maquette** (Figma) : découper la section en éléments (titre, texte, image, liste, bouton) et repérer les valeurs utilisées (couleurs, tailles, espacements).
 3. **Écrire le HTML dans le gabarit PHP** de la section (`template-parts/accueil/…php`) : balises sémantiques (`section`, `h2`, `p`, `ul`/`li`, `a`, `img`), classes BEM. Texte écrit directement dans le gabarit au début.
 4. **Rendre dynamique si nécessaire** :
-   - contenu fixe répété (ex. associés) : un tableau PHP et une boucle `foreach` ;
+   - contenu que le SPPCM doit pouvoir modifier (ex. associés) : un type de contenu et des champs ACF (voir « Contenu géré avec ACF ») ;
    - contenu WordPress (ex. actualités) : une requête `WP_Query` et la boucle WordPress (voir plus bas).
 5. **Styler en mobile d'abord** dans le partiel Sass de la section, puis la tablette et le desktop dans les media queries (`rupture.$tablette`, `rupture.$desktop`).
 6. **Ajouter le JavaScript si besoin** : une classe dans `js/`, l'attribut `data-js-component="NomDeLaClasse"` sur l'élément HTML, et une entrée dans `js/classMapping.js` (`main.js` n'a jamais besoin d'être modifié).
 7. **Vérifier** : les trois largeurs (outil responsive du navigateur), la console sans erreur, un seul `h1` par page, un `alt` sur chaque image, la navigation au clavier.
 8. **Livrer** : petits commits clairs sur sa branche, `git push`, pull request vers `main`, **relecture par un coéquipier avant la fusion**, puis prévenir l'équipe.
+
+## Contenu géré avec ACF
+
+Extensions à installer et activer : **Advanced Custom Fields**, **Custom Post Type UI**, **Simple Custom Post Order**. Les types de contenu se créent dans **ACF** (pas dans CPT UI) : seul ACF les enregistre dans `acf-json/`, donc sur Git ; CPT UI les garde dans la base de données de chacun.
+
+**Récupérer la structure des autres** (après chaque `git merge origin/main` qui touche `acf-json/`) : **ACF > Groupes de champs**, puis l'onglet **« Synchronisation disponible »** : tout cocher, **Synchroniser**. Même chose dans **ACF > Types de publication**.
+
+**Créer un nouveau type de contenu** (exemple : « Associés ») :
+
+1. **ACF > Types de publication > Ajouter** : libellé au pluriel (`Associés`), au singulier (`Associé`) ; la clé (`associe`) se remplit seule. **Configuration avancée** : dans « Prend en charge », ne garder que **Titre** et **Champs personnalisés**. Enregistrer.
+2. Dans le message vert, **Ajouter des champs** : le groupe est déjà lié au type (règle « Type de publication est égal à Associé »). Titre du groupe : `Associé`.
+3. Un champ par information, avec un **nom préfixé par le type** pour éviter les doublons : `associe_logo` (Image, format de retour « Tableau de l'image »), `associe_lien` (URL). Onglet **Validation** : Obligatoire. Enregistrer.
+4. ACF écrit un fichier `.json` dans `acf-json/` à chaque enregistrement : **ce fichier part sur Git avec le reste**. Un seul propriétaire par groupe de champs (deux personnes sur le même JSON = conflit).
+5. **Réglages > SCPOrder** : cocher le nouveau type, enregistrer. L'ordre se règle en glissant la poignée ⠿ dans la liste.
+6. **Afficher** : `WP_Query` sur le type, puis `get_fields()` dans la boucle. Exemple complet : `template-parts/accueil/associes.php`.
+
+Les entrées elles-mêmes (les 4 associés, leurs logos) sont dans la base de données : elles suivent la règle de la base plus bas.
 
 ## Règles de code
 
@@ -74,6 +92,8 @@ Le thème parent Underscores affiche le contenu WordPress des autres pages avec 
 | `get_the_date()`, `the_excerpt()` | Date et résumé de l'article en cours |
 | `the_post_thumbnail( 'medium' )` | Image mise en avant de l'article |
 | `wp_reset_postdata()` | À appeler après une boucle `WP_Query` |
+| `get_fields()` | Tous les champs ACF de l'article en cours (tableau) |
+| `wp_get_attachment_image( $id, 'medium' )` | Balise `img` complète (srcset, largeur, hauteur) |
 | `home_url( '/contact/' )` | Adresse d'une page du site |
 
 Exemple de boucle (derniers articles d'une catégorie) :
