@@ -35,9 +35,14 @@
 						<a class="site-logo-lien" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
 							<img class="site-logo" src="<?php echo esc_url( get_stylesheet_directory_uri() . '/images/cropped-sppcm_logo_rgb.png' ); ?>" alt="SPPCM, retour à l'accueil">
 						</a>
-						<button class="menu-toggle" aria-controls="primary-menu" aria-expanded="false" aria-label="Menu principal">
-						<img class="burger-menu" src="<?php echo esc_url( get_stylesheet_directory_uri() . '/images/burger-menu-right-svgrepo-com.svg' ); ?>" alt="" width="32" height="32">
-						</button>
+						<div class="header-actions">
+							<button type="button" class="search-toggle" aria-label="Rechercher">
+								<img class="search-icon" src="<?php echo esc_url( get_stylesheet_directory_uri() . '/images/loupe.svg' ); ?>" alt="" width="29" height="30">
+							</button>
+							<button class="menu-toggle" aria-controls="primary-menu" aria-expanded="false" aria-label="Menu principal">
+								<img class="burger-menu" src="<?php echo esc_url( get_stylesheet_directory_uri() . '/images/burger-menu-right-svgrepo-com.svg' ); ?>" alt="" width="32" height="32">
+							</button>
+						</div>
 						<?php
 						the_custom_logo();
 						// Le nom du site est toujours un <p> : le seul h1 de la page est dans le contenu (le héro sur l'accueil).
