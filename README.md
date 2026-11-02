@@ -83,19 +83,28 @@ Les captures d'écran ci-dessous prennent l'infolettre comme exemple : remplacez
 
 ### Une fois par personne
 
-**1. Activer les extensions**
+**1. Vérifier le dossier `acf-json/`** (rien à créer)
+
+Le dossier existe déjà dans le dépôt : il arrive chez vous avec `git merge origin/main`. ACF y écrit tout seul un fichier `.json` chaque fois qu'on clique **Enregistrer les modifications** sur un type ou un groupe de champs. Si le dossier manque, ACF n'écrit rien et n'affiche aucune erreur.
+
+1. Dans VS Code (ou le Finder), ouvrir le dossier du thème `underscores-child`.
+2. Vérifier qu'il contient un dossier `acf-json/` avec au moins le fichier `index.php`.
+3. S'il manque : sur votre branche, `git fetch` puis `git merge origin/main`. Ne pas le créer ailleurs ni sous un autre nom.
+4. Ne jamais créer ni modifier les fichiers `.json` à la main : seul ACF les écrit.
+
+**2. Activer les extensions**
 
 1. Menu de gauche : **Extensions** > **Extensions installées**.
 2. Cliquer **Activer** sous **Advanced Custom Fields**, **Custom Post Type UI** et **Simple Custom Post Order**.
 
-**2. Récupérer ce que les autres ont créé** (après chaque `git merge origin/main`)
+**3. Récupérer ce que les autres ont créé** (après chaque `git merge origin/main`)
 
 1. Menu de gauche : **ACF** > **Types de publication**.
 2. Au-dessus de la liste, cliquer le lien **Synchronisation disponible**. Il apparaît seulement quand un coéquipier a ajouté ou modifié un type.
 3. Sur chaque ligne de la liste, cliquer **Synchroniser**.
 4. Refaire la même chose dans **ACF** > **Groupes de champs**.
 
-**3. Page d'accueil statique** (seulement pour le cas B)
+**4. Page d'accueil statique** (seulement pour le cas B)
 
 1. Menu de gauche : **Pages** > **Ajouter une page**. Titre : `Accueil`. Cliquer **Publier**.
 2. Menu de gauche : **Réglages** > **Lecture** (1).
@@ -176,7 +185,7 @@ Exemple : la ligne Infolettres du tableau donne deux champs.
 **3. Vérifier**
 
 1. Menu de gauche : **ACF** > **Types de publication**. Dans la liste, la colonne **JSON Local** doit afficher **Enregistré** à côté de votre type (3 sur la première capture). Même vérification dans **ACF** > **Groupes de champs**.
-   - Si elle n'affiche pas **Enregistré** : ouvrir le type (ou le groupe) et cliquer **Enregistrer les modifications** une fois, même sans rien changer. ACF écrit le fichier seulement au moment où on enregistre.
+   - Si elle n'affiche pas **Enregistré** : vérifier d'abord que le dossier `acf-json/` existe (étape 1 de « Une fois par personne »), puis ouvrir le type (ou le groupe) et cliquer **Enregistrer les modifications** une fois, même sans rien changer. ACF écrit le fichier seulement au moment où on enregistre.
 2. **Clé du type** : cliquer le nom du type dans la liste. La case **Clé du type de publication** doit être identique à la clé du tableau.
 3. **Noms des champs** : menu **ACF** > **Groupes de champs**, cliquer le nom du groupe. Dans la liste des champs, la colonne **Nom** (1) doit afficher exactement les noms du tableau. La règle de localisation est en dessous (2).
    - Un nom est différent : cliquer le champ pour l'ouvrir, onglet **Général**, corriger la case **Nom du champ**, puis **Enregistrer les modifications**.
@@ -241,7 +250,7 @@ Exemple complet : `template-parts/accueil/associes.php`.
 
 ### Cas B : une section de l'accueil
 
-Faire d'abord l'étape 3 de « Une fois par personne » (page d'accueil statique).
+Faire d'abord l'étape 4 de « Une fois par personne » (page d'accueil statique).
 
 **1. Créer le groupe de champs**
 
