@@ -24,18 +24,22 @@
 
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
+
+
 <div id="page" class="site">
 	<a class="skip-link screen-reader-text" href="#primary"><?php esc_html_e( 'Skip to content', 'underscores' ); ?></a>
 	<div class="header-background"></div>
 	<header id="masthead" class="site-header">
-
-				<div>
+	
+				<div class="header-contenu">
 					<div class="site-branding">
+						
 						<!-- Le logo est le lien vers l'accueil : son alt est le nom du lien (le .site-title est caché en CSS). -->
 						<a class="site-logo-lien" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
 							<img class="site-logo" src="<?php echo esc_url( get_stylesheet_directory_uri() . '/images/cropped-sppcm_logo_rgb.png' ); ?>" alt="SPPCM, retour à l'accueil">
 						</a>
 						<div class="header-actions">
+							
 							<button type="button" class="search-toggle" aria-label="Rechercher">
 								<img class="search-icon" src="<?php echo esc_url( get_stylesheet_directory_uri() . '/images/loupe.svg' ); ?>" alt="" width="29" height="30">
 							</button>
@@ -43,6 +47,19 @@
 								<img class="burger-menu" src="<?php echo esc_url( get_stylesheet_directory_uri() . '/images/burger-menu-right-svgrepo-com.svg' ); ?>" alt="" width="32" height="32">
 							</button>
 						</div>
+
+						<!-- menu navigation visible seulement au format mobile lorsqu'on clique sur le bouton burger. -->
+					<!-- <nav class="header-navigation-menu" aria-label="Navigation secondaire">					
+						<ul>
+							<li><a href="#">Actualités</a></li>
+							<li><a href="#">Infolettres</a></li>
+							<li><a href="#">Vie Syndicale</a></li>
+							<li><a class="a-sous-menu" href="#">Conditions de travail</a></li>
+							<li><a class="a-sous-menu" href="#">À propos</a></li>
+							<li><a href="#">Contact</a></li>
+						</ul>
+					</nav> -->
+
 						<?php
 						the_custom_logo();
 						// Le nom du site est toujours un <p> : le seul h1 de la page est dans le contenu (le héro sur l'accueil).
@@ -67,6 +84,21 @@
 						);
 						?>
 					</nav><!-- #site-navigation -->
+
+
+					</nav>
+
+					<!-- Navigation visible seulement au format desktop. -->
+					<nav class="header-navigation-right" aria-label="Navigation secondaire">
+						<ul>
+							<li><a href="#">Actualités</a></li>
+							<li><a href="#">Infolettres</a></li>
+							<li><a href="#">Vie Syndicale</a></li>
+							<li><a class="a-sous-menu" href="#">Conditions de travail</a></li>
+							<li><a class="a-sous-menu" href="#">À propos</a></li>
+							<li><a href="#">Contact</a></li>
+						</ul>
+					</nav>
 				</div>
 
 	</header><!-- #masthead -->

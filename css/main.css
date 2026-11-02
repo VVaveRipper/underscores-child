@@ -332,11 +332,10 @@ img {
   display: flex;
   align-items: center;
   justify-content: space-around;
-  gap: 6rem;
+  gap: 10%;
   min-height: 8rem;
   background-repeat: no-repeat;
   background-position: left center;
-  z-index: 0;
 }
 
 .site-branding .site-logo {
@@ -351,6 +350,56 @@ img {
   display: none;
 }
 
+.header-navigation-right {
+  display: none;
+}
+
+.header-navigation-menu {
+  position: absolute;
+  background-color: var(--couleur-bordeaux-fonce);
+  height: 12rem;
+  top: 8rem;
+  clip-path: polygon(0% 0%, 100% 0, 100% 35%, 50% 50%, 0 35%);
+  z-index: 1;
+}
+
+@media (min-width: 1200px) {
+  .header-contenu {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 4rem;
+    padding: 0 4rem;
+  }
+  .header-navigation-menu {
+    display: none;
+  }
+  .site-branding {
+    flex: 0 0 auto;
+    justify-content: flex-start;
+    gap: 3rem;
+  .site-header .menu-toggle,
+  .main-navigation {
+    display: none;
+  }
+  .header-navigation-right {
+    display: flex;
+    margin-left: auto;
+  }
+  .header-navigation-right ul {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .header-navigation-right a {
+    color: #fff;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+}
 .site-main {
   padding-bottom: calc(var(--espace-avant-pied) + var(--hauteur-pointe-pied));
 }

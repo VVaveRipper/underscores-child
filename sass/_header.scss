@@ -1,4 +1,5 @@
 @use './settings/colors' as *;
+@use './settings/points-de-rupture' as *;
 
 
 .site-header {
@@ -65,13 +66,13 @@
     display: flex;  
     align-items: center;
     justify-content: space-around;
-    gap: 6rem;
+    gap: 10%;
     min-height: 8rem;
     // background-image: url('../images/cropped-sppcm_logo_rgb.png');
     // background-size: 8rem;
     background-repeat: no-repeat;
     background-position: left center;
-    z-index: 0;
+    // padding: 10%;
 }
 
 .site-branding .site-logo {
@@ -84,6 +85,67 @@
 
 .menu-menu-principal-container {
 display: none;
+}
+
+// Navigation de droite : cachée en mobile (et tablette), visible à partir du format desktop.
+.header-navigation-right {
+    display: none;
+}
+
+.header-navigation-menu {
+    position: absolute;
+    background-color: var(--couleur-bordeaux-fonce);
+    height: 12rem;
+    top: 8rem;
+    clip-path: polygon(0% 0%, 100% 0, 100% 35%, 50% 50%, 0 35%);
+    z-index: 1;
+}
+
+@media (min-width: $desktop) {
+    // Une seule rangée : logo + loupe à gauche, navigation à droite.
+    .header-contenu {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 4rem;
+        padding: 0 4rem;
+    }
+
+    .header-navigation-menu {
+        display: none;
+    }
+
+    .site-branding {
+        flex: 0 0 auto;
+        justify-content: flex-start;
+        gap: 3rem;
+    }
+
+    // Le menu mobile (burger) n'est pas utilisé au format desktop, seule la loupe reste.
+    .site-header .menu-toggle,
+    .main-navigation {
+        display: none;
+    }
+
+    .header-navigation-right {
+        display: flex;
+        margin-left: auto;
+
+        ul {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        a {
+            color: #fff;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+    }
 }
 
 // .header-background {
