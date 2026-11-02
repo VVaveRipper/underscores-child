@@ -11,5 +11,11 @@
 ?>
 <section class="accueil-actualites" aria-labelledby="accueil-actualites-titre">
     <h2 id="accueil-actualites-titre" class="accueil-actualites__titre">Actualités</h2>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt </p>
+    <div class="line"></div>
     <div class="accueil-actualites__liste" data-js-component="Carrousel"></div>
+<!-- insertion dynamique des actualités récentes dans wp_posts, 10 max -->
+ <!-- https://youtu.be/7l0WOJBfsv4?si=KE-2Gohwk_zknF5T -->
 </section>
+
+   

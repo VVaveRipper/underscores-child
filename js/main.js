@@ -7,13 +7,16 @@
  * Voir le bloc alternatif plus bas pour un pattern qui automatise cette étape via un
  * mapping HTML → classe JS.
  */
+// Désactivée par l'équipe : on utilise l'instanciation automatique ci-dessous.
+/*
 import { Test } from './Test.js';
 
 new Test();
+*/
 
 
 /**
- * [ALTERNATIVE — désactivée] Instanciation automatique des composants via data-attribute.
+ * [ACTIVE] Instanciation automatique des composants via data-attribute.
  *
  * Plutôt que d'importer et instancier chaque classe manuellement, ce pattern scanne le DOM
  * à la recherche de tout élément portant un attribut data-js-component (ex.
@@ -28,7 +31,6 @@ new Test();
  * IIFE (fonction auto-invoquée) : isole ce bloc de code dans son propre scope, pour éviter
  * de polluer le scope global avec les variables temporaires.
  */
-/*
 import { classesMapping } from './classMapping.js';
 
 
@@ -47,7 +49,6 @@ import { classesMapping } from './classMapping.js';
     }
     
 })();
-*/
 
 
 /**
