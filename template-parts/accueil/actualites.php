@@ -19,20 +19,7 @@
  <!-- https://youtu.be/7l0WOJBfsv4?si=KE-2Gohwk_zknF5T -->
 
 
-<?php
-$requete_actualites = new WP_Query( [
-    'category_name'  => 'actualite',
-    'posts_per_page' => 4,
-] );
 
-if ( $requete_actualites->have_posts() ) : ?>
-    <ul class="accueil-actualites__liste">
-        <?php while ( $requete_actualites->have_posts() ) : $requete_actualites->the_post(); ?>
-            <?php get_template_part( 'template-parts/content', 'carte' ); ?>
-        <?php endwhile; ?>
-    </ul>
-    <?php wp_reset_postdata();
-endif; ?>
 </section>
 
    
