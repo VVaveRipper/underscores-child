@@ -21,6 +21,7 @@ sass/base/                  Styles globaux (police, couleurs, titres)
 sass/composants/            Éléments réutilisés partout (boutons, cartes)
 sass/accueil/               Un partiel Sass par section, même nom que son gabarit PHP
 js/                         Composants JavaScript (une classe par composant)
+acf-json/                   Types de contenu et groupes de champs ACF (écrits par ACF, ne pas modifier à la main)
 css/main.css                Fichier COMPILÉ : ne jamais le modifier à la main
 ```
 
@@ -47,12 +48,141 @@ Le thème parent Underscores affiche le contenu WordPress des autres pages avec 
 2. **Lire la maquette** (Figma) : découper la section en éléments (titre, texte, image, liste, bouton) et repérer les valeurs utilisées (couleurs, tailles, espacements).
 3. **Écrire le HTML dans le gabarit PHP** de la section (`template-parts/accueil/…php`) : balises sémantiques (`section`, `h2`, `p`, `ul`/`li`, `a`, `img`), classes BEM. Texte écrit directement dans le gabarit au début.
 4. **Rendre dynamique si nécessaire** :
-   - contenu fixe répété (ex. associés) : un tableau PHP et une boucle `foreach` ;
+   - contenu que le SPPCM doit pouvoir modifier (ex. associés) : un type de contenu et des champs ACF (voir « Contenu géré avec ACF ») ;
    - contenu WordPress (ex. actualités) : une requête `WP_Query` et la boucle WordPress (voir plus bas).
 5. **Styler en mobile d'abord** dans le partiel Sass de la section, puis la tablette et le desktop dans les media queries (`rupture.$tablette`, `rupture.$desktop`).
 6. **Ajouter le JavaScript si besoin** : une classe dans `js/`, l'attribut `data-js-component="NomDeLaClasse"` sur l'élément HTML, et une entrée dans `js/classMapping.js` (`main.js` n'a jamais besoin d'être modifié).
 7. **Vérifier** : les trois largeurs (outil responsive du navigateur), la console sans erreur, un seul `h1` par page, un `alt` sur chaque image, la navigation au clavier.
 8. **Livrer** : petits commits clairs sur sa branche, `git push`, pull request vers `main`, **relecture par un coéquipier avant la fusion**, puis prévenir l'équipe.
+
+## Contenu géré avec ACF
+
+Tout ce que le SPPCM doit pouvoir modifier lui-même passe par l'admin WordPress, avec **Advanced Custom Fields** (ACF). Deux cas :
+
+- **Cas A, une liste d'éléments** (associés, infolettres, photos du héro) : un **type de contenu** + un **groupe de champs**. Chaque élément se saisit comme un article.
+- **Cas B, les textes et images d'une section de l'accueil** (Conditions de travail, Qui nous représentons) : un **groupe de champs** accroché à la page d'accueil.
+
+### Ce que chaque lot crée
+
+| Lot | Élément | Cas | Clé du type ou titre du groupe | Champs (Nom du champ : Type de champ) |
+|---|---|---|---|---|
+| 1 | Nos associés (fait) | A | `associe` | `associe_logo` : Image, `associe_lien` : URL |
+| 3 | Photos du héro | A | `diapositive` | `diapositive_image` : Image |
+| 3 | Conditions de travail | B | `Accueil · Conditions de travail` | `conditions_texte` : Zone de texte, `conditions_image` : Image, `conditions_page` : Lien vers la page |
+| 3 | Qui nous représentons | B | `Accueil · Qui nous représentons` | `representons_texte` : Zone de texte, `representons_image` : Image, `representons_page` : Lien vers la page |
+| 4 | Infolettres | A | `infolettre` | `infolettre_sujets` : Zone de texte (un sujet par ligne), `infolettre_lien` : URL |
+| 4 | Actualités | aucun | Articles existants, catégorie « Actualités » | Rien à créer dans ACF |
+| 2 | Menu de l'en-tête | aucun | **Apparence > Menus** | Rien à créer dans ACF |
+
+Règles : **un groupe de champs = un seul responsable**, et **chaque Nom du champ commence par le nom de l'élément** (`infolettre_…`, `conditions_…`).
+
+### Une fois par personne
+
+1. **Extensions** : activer **Advanced Custom Fields**, **Custom Post Type UI** et **Simple Custom Post Order**.
+2. **Récupérer ce que les autres ont créé**, après chaque `git merge origin/main` :
+   - **ACF > Types de publication** : onglet **Synchronisation disponible**, tout cocher, **Synchroniser**.
+   - **ACF > Groupes de champs** : même chose.
+3. **Pour le cas B seulement**, créer la page d'accueil :
+   - **Pages > Ajouter une page** : titre `Accueil`, **Publier**.
+   - **Réglages > Lecture** : *La page d'accueil affiche* → **Une page statique**, *Page d'accueil* → **Accueil**, **Enregistrer les modifications**.
+
+Les types de contenu se créent dans **ACF**, pas dans Custom Post Type UI : seul ACF les écrit dans `acf-json/`, donc sur Git.
+
+### Cas A : une liste d'éléments
+
+**1. Créer le type de contenu**
+
+1. **ACF > Types de publication > + Ajouter**.
+2. **Libellé au pluriel** et **Libellé au singulier** (ex. `Infolettres`, `Infolettre`).
+3. Cliquer ailleurs : la **Clé du type de publication** se remplit seule. Vérifier qu'elle correspond au tableau (sans accent, sans majuscule).
+4. Tout en bas, activer **Configuration avancée**.
+5. **Réglages avancés**, onglet **Général**, section **Prend en charge** : décocher **Éditeur** et **Image mise en avant**. Garder **Titre** et **Champs personnalisés**.
+6. Seulement si un bouton doit mener à la liste complète (ex. « Infolettres précédentes ») : onglet **URL**, activer **Archive**.
+7. **Enregistrer les modifications** (en haut).
+
+**2. Créer le groupe de champs**
+
+1. Dans le message vert : **Ajouter des champs**. Le groupe est déjà relié au type.
+2. Titre du groupe : le libellé au singulier (ex. `Infolettre`).
+3. Pour chaque champ du tableau :
+   - **Type de champ**, **Libellé du champ**, **Nom du champ** (exactement celui du tableau).
+   - Onglet **Validation** : activer **Obligatoire**.
+   - Champ **Image** : **Format de retour** → **Tableau de l'image**.
+   - Champ **Zone de texte** où une ligne = un élément : onglet **Présentation**, **Nouvelles lignes** → **Aucun formatage**.
+   - **Fermer et Ajouter un Champ** pour passer au suivant.
+4. **Règles de localisation** : vérifier « Type de publication **est égal à** {votre type} ».
+5. **Enregistrer les modifications**.
+6. Vérifier que deux fichiers sont apparus dans `acf-json/`.
+
+**3. Choisir l'ordre**
+
+- Ordre choisi à la main (associés, photos du héro) : **Réglages > SCPOrder**, cocher le type, enregistrer. Ensuite, dans la liste, glisser la poignée ⠿ à gauche du titre.
+- Ordre par date (infolettres) : rien à faire. On règle la date dans la boîte **Publier** de chaque élément (**Modifier** à côté de « Publier tout de suite »).
+
+**4. Saisir les éléments**
+
+1. Dans le menu de gauche : **{Pluriel} > Ajouter {Singulier}** (ex. **Associés > Ajouter Associé**).
+2. **Titre**, puis chaque champ. Pour une image : **Ajouter image**, choisir dans la médiathèque ou téléverser, **Sélectionner**.
+3. **Publier**.
+
+**5. Afficher dans le gabarit de la section**
+
+```php
+<?php
+$requete = new WP_Query( [
+    'post_type'      => 'infolettre', // La clé du type.
+    'posts_per_page' => -1,           // -1 = tous ; 1 = seulement le plus récent.
+    'orderby'        => 'menu_order', // Ordre glissé dans l'admin. Retirer ces 2 lignes pour l'ordre par date.
+    'order'          => 'ASC',
+    'no_found_rows'  => true,
+] );
+
+while ( $requete->have_posts() ) :
+    $requete->the_post();
+    $champs = get_fields(); // Tous les champs de l'élément : $champs['infolettre_lien'], etc.
+    // HTML de l'élément ici.
+endwhile;
+wp_reset_postdata();
+```
+
+Exemple complet : `template-parts/accueil/associes.php`.
+
+### Cas B : une section de l'accueil
+
+**1. Créer le groupe de champs**
+
+1. **ACF > Groupes de champs > + Ajouter**.
+2. Titre du groupe : celui du tableau (ex. `Accueil · Conditions de travail`).
+3. Ajouter les champs du tableau, comme à l'étape 2 du cas A.
+4. **Règles de localisation** : **Type de page** / **est égal à** / **Page d'accueil**.
+5. **Enregistrer les modifications**, puis vérifier le nouveau fichier dans `acf-json/`.
+
+**2. Remplir les champs**
+
+1. **Pages > Toutes les pages** : ouvrir **Accueil**.
+2. Les champs du groupe apparaissent sous la zone de contenu : les remplir.
+3. **Mettre à jour**.
+
+**3. Afficher dans le gabarit de la section**
+
+```php
+<?php
+$champs = get_fields( get_option( 'page_on_front' ) ); // Les champs de la page Accueil.
+?>
+<p><?php echo esc_html( $champs['conditions_texte'] ?? '' ); ?></p>
+<?php echo wp_get_attachment_image( $champs['conditions_image']['ID'] ?? 0, 'large' ); ?>
+<a class="bouton" href="<?php echo esc_url( $champs['conditions_page'] ?? '' ); ?>">Voir la page</a>
+```
+
+### Utile pour l'affichage
+
+- **Texte** : `esc_html( $champs['…'] )`. **Adresse** : `esc_url( $champs['…'] )`.
+- **Image** : `wp_get_attachment_image( $champs['…_image']['ID'], 'medium' )` écrit la balise `img` complète.
+- **Zone de texte, une ligne = un élément** : `explode( "\n", $champs['…'] )`, puis une boucle `foreach`.
+- **Date de publication** : `get_the_date( 'j F Y' )` (ex. 13 mai 2026).
+- **Lien vers la liste complète** (Archive activée) : `get_post_type_archive_link( 'infolettre' )`. S'il mène à une page introuvable : **Réglages > Permaliens > Enregistrer les modifications**, une seule fois.
+
+Les éléments saisis (textes, images) restent dans la base de données de chacun : ils suivent la règle de la base de données plus bas.
 
 ## Règles de code
 
@@ -74,6 +204,8 @@ Le thème parent Underscores affiche le contenu WordPress des autres pages avec 
 | `get_the_date()`, `the_excerpt()` | Date et résumé de l'article en cours |
 | `the_post_thumbnail( 'medium' )` | Image mise en avant de l'article |
 | `wp_reset_postdata()` | À appeler après une boucle `WP_Query` |
+| `get_fields()` | Tous les champs ACF de l'article en cours (tableau) |
+| `wp_get_attachment_image( $id, 'medium' )` | Balise `img` complète (srcset, largeur, hauteur) |
 | `home_url( '/contact/' )` | Adresse d'une page du site |
 
 Exemple de boucle (derniers articles d'une catégorie) :
