@@ -11,4 +11,10 @@
 ?>
 <section class="accueil-infolettres" aria-labelledby="accueil-infolettres-titre">
     <h2 id="accueil-infolettres-titre" class="accueil-infolettres__titre">Infolettres</h2>
+
+<p>Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque faucibus ex sapien </p>
+
+<div id="vec-orange"></div>
+<div id="vec-jaune"></div>
+
 </section>

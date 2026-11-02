@@ -611,10 +611,247 @@ img {
 /* Composants — Boutons */
 /* Composants — Cartes */
 /* Accueil — Héro */
+.accueil-hero {
+  background-image: linear-gradient(rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.2)), url("../images/images-SPPCM/greve-4.jpg");
+  background-position: center;
+  width: 100%;
+  height: 650px;
+  display: flex;
+  position: relative;
+}
+
+.accueil-hero__titre {
+  font-size: 36px;
+  z-index: 1;
+  margin-bottom: 15px;
+}
+
+.accueil-hero__sous-titre {
+  z-index: 1;
+  margin-bottom: 15px;
+  margin-top: 0;
+}
+
+.accueil-hero__carrousel {
+  display: flex;
+  justify-content: flex-end;
+  flex-direction: column;
+  padding: 10%;
+  padding-bottom: 20%;
+  width: 100%;
+}
+
+.vec-1 {
+  position: absolute;
+  background-color: rgba(255, 121, 12, 0.6862745098);
+  width: 100%;
+  height: 100%;
+  clip-path: polygon(100% 78%, 100% 100%, 0 100%, 0 0);
+}
+
+.vec-2 {
+  position: absolute;
+  background-color: rgba(255, 200, 0, 0.388);
+  width: 100%;
+  height: 100%;
+  clip-path: polygon(73% 47%, 100% 57%, 100% 100%, 0 100%, 0 55%);
+}
+
+.vec-3 {
+  position: absolute;
+  background-color: rgba(255, 0, 0, 0.397);
+  width: 100%;
+  height: 100%;
+  clip-path: polygon(28% 0, 19% 59%, 100% 0);
+}
+
+.accueil-hero__boutons {
+  width: 100px;
+  height: 36px;
+  background-color: var(--couleur-jaune-interactif);
+  font-size: 14px;
+  border-radius: 22px;
+  border: none;
+  font-weight: 700;
+  text-align: center;
+}
+
+.accueil-hero__boutons:hover {
+  background-color: var(--couleur-jaune-survol);
+}
+
+.accueil-hero__boutons:active {
+  background-color: var(--couleur-jaune-appuye);
+}
+
+.les-boutons {
+  width: 210px;
+  display: flex;
+  justify-content: space-between;
+  z-index: 1;
+  margin-bottom: 15px;
+}
+
+.dot {
+  cursor: pointer;
+  height: 15px;
+  width: 15px;
+  margin: 0 2px;
+  background-color: var(--couleur-blanc-fond-principal);
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.slide-dots {
+  text-align: center;
+  z-index: 1;
+}
+
+@media (min-width: 768px) {
+  .accueil-hero__carrousel {
+    width: 100%;
+    padding: 5%;
+    padding-bottom: 20%;
+  }
+  .accueil-hero__titre {
+    width: 50%;
+  }
+  .accueil-hero__sous-titre {
+    width: 50%;
+  }
+}
+@media (min-width: 1200px) {
+  .accueil-hero {
+    height: 550px;
+  }
+  .accueil-hero__carrousel {
+    padding: 10%;
+  }
+  .vec-3 {
+    clip-path: polygon(40% 0, 31% 35%, 100% 0);
+  }
+}
 /* Accueil — Actualités */
+.accueil-actualites {
+  background-color: var(--couleur-rouge-primaire);
+  clip-path: polygon(50% 0, 100% 10%, 100% 100%, 0 100%, 0 10%);
+  height: 100vh;
+}
+
+.accueil-actualites h2 {
+  margin: auto 30px;
+  position: relative;
+  top: 12%;
+}
+
+.accueil-actualites p {
+  margin: auto 30px;
+  position: relative;
+  top: 12.5%;
+}
+
 /* Accueil — Infolettres */
+.accueil-infolettres {
+  margin-top: -1px;
+  background-color: var(--couleur-rouge-primaire);
+  clip-path: polygon(0 0, 100% 0, 100% 70%, 0% 100%);
+}
+
+.accueil-infolettres h2 {
+  margin: auto 30px;
+}
+
+.accueil-infolettres p {
+  margin: auto 30px;
+}
+
+#vec-orange {
+  position: relative;
+  bottom: -124px;
+  clip-path: polygon(0 0, 0% 100%, 100% 25%);
+  background-color: var(--couleur-orange-doux);
+  width: 25%;
+  height: 40px;
+}
+
+#vec-jaune {
+  background-color: var(--couleur-orange-clair);
+  clip-path: polygon(0 90%, 100% 0, 100% 100%, 0 100%);
+  height: 12vh;
+}
+
 /* Accueil — Conditions de travail */
 /* Accueil — Qui nous représentons */
 /* Accueil — Nos associés */
+.accueil-associes {
+  padding: var(--espace-sections) var(--grille-marge) 0;
+}
+
+.accueil-associes__titre {
+  margin: 0;
+  padding-bottom: var(--espace-8);
+  border-bottom: 1px solid var(--couleur-texte);
+  font-size: var(--taille-titre-section);
+}
+
+.accueil-associes__liste {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--espace-tuiles) var(--grille-gouttiere);
+  margin: var(--espace-titre-bloc) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.accueil-associes__lien {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-8);
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+.accueil-associes__lien:hover .accueil-associes__nom, .accueil-associes__lien:focus-visible .accueil-associes__nom {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.accueil-associes__lien:focus-visible {
+  outline: var(--epaisseur-focus) solid var(--couleur-focus);
+  outline-offset: 4px;
+  border-radius: var(--rayon-liste);
+}
+
+.accueil-associes__nom {
+  flex-grow: 1;
+  font-size: var(--taille-paragraphe);
+  line-height: var(--interligne-texte);
+}
+
+.accueil-associes__logo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 300/111;
+  object-fit: cover;
+  border-radius: var(--rayon-liste);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s ease;
+}
+
+.accueil-associes__lien:hover .accueil-associes__logo,
+.accueil-associes__lien:focus-visible .accueil-associes__logo {
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .accueil-associes__logo {
+    transition: none;
+  }
+}
+@media (min-width: 1200px) {
+  .accueil-associes__liste {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
 
 /*# sourceMappingURL=main.css.map */
