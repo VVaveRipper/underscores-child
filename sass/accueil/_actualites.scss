@@ -5,7 +5,23 @@
 
 /* Accueil — Actualités */
 .accueil-actualites {
+    background-color: var(--couleur-rouge-primaire);
+clip-path: polygon(50% 0, 100% 10%, 100% 100%, 0 100%, 0 10%);
+height: 100vh;
+
 }
+.accueil-actualites h2{
+    margin: auto 30px;
+    position: relative;
+    top: 12%;
+}
+
+.accueil-actualites p {
+     margin: auto 30px;
+    position: relative;
+    top: 12.5%;
+}
+
 
 @media (min-width: rupture.$tablette) {
 }

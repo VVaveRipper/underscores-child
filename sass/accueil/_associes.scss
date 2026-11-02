@@ -8,13 +8,13 @@
   padding: var(--espace-sections) var(--grille-marge) 0;
 }
 
-// Titre à droite, avec le trait de la maquette en dessous.
+// Titre à gauche, comme les autres sections (la maquette le place à droite par erreur),
+// avec le trait de la maquette en dessous.
 .accueil-associes__titre {
   margin: 0;
   padding-bottom: var(--espace-8);
   border-bottom: 1px solid var(--couleur-texte);
   font-size: var(--taille-titre-section);
-  text-align: right;
 }
 
 // Grille de 2 colonnes, écart identique à la gouttière de la grille.
