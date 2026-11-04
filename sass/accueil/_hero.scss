@@ -1,7 +1,7 @@
 @use '../settings/points-de-rupture' as rupture;
 
 // Accueil · Héro — mobile d'abord, puis tablette et desktop.
-// Gabarit : template-parts/accueil/hero.php
+// À compléter : suivre les étapes numérotées.
 
 /* Accueil — Héro */
 .accueil-hero {
@@ -11,10 +11,19 @@
     height: 650px;
     display: flex;
     position: relative;
+    // 1. Couper ce qui dépasse du héro (overflow).
 }
 
-.slide-1 {
-    
+// 2. Photos empilées derrière le texte : la liste couvre tout le héro (position absolute, inset 0, sans puces).
+.accueil-hero__diapositives {
+}
+
+// 3. Chaque photo couvre aussi le héro et reste invisible ; .est-active la rend visible avec un fondu (transition sur opacity).
+.accueil-hero__diapositive {
+}
+
+// 4. L'image remplit sa diapositive sans être déformée (object-fit).
+.accueil-hero__photo {
 }
 
 .accueil-hero__titre {
@@ -62,6 +71,7 @@
     clip-path: polygon(28% 0, 19% 59%, 100% 0);
 }
 
+// 5. Ces boutons deviennent des liens : centrer le texte (inline-flex), texte noir, sans soulignement.
 .accueil-hero__boutons {
     width: 100px;
     height: 36px;
@@ -89,6 +99,7 @@
     margin-bottom: 15px;
 }
 
+// 6. Les points ne se cliquent plus (retirer le curseur) ; pâles par défaut, et .dot.est-active en blanc plein.
 .dot {
   cursor: pointer;
   height: 15px;
@@ -104,11 +115,32 @@
     z-index: 1;
 }
 
+// 7. Flèches au milieu des bords (position absolute, top 50 % et translateY) : boutons ronds de 36 px, fond noir à 40 % (color-mix), icône blanche.
+.accueil-hero__fleche {
+}
+
+.accueil-hero__fleche--precedente {
+}
+
+.accueil-hero__fleche--suivante {
+}
+
+// 8. Icône : un chevron en trait (fill none, stroke currentColor).
+.accueil-hero__icone {
+}
+
+// 9. Avec une souris (@media (hover: hover)) : flèches cachées, visibles au survol du héro ou au focus clavier (:focus-within).
+
+// 10. Focus clavier visible (:focus-visible) sur les flèches et les boutons, avec --epaisseur-focus et --couleur-focus.
+
+// 11. prefers-reduced-motion : aucune transition sur les photos et les flèches.
+
 @media (min-width: rupture.$tablette) {
     .accueil-hero__carrousel {
         width: 100%;
         padding: 5%;
         padding-bottom: 20%;
+        // 12. Au moins 60 px à gauche, pour que le titre ne passe pas sous la flèche (max()).
     }
 
     .accueil-hero__titre {
