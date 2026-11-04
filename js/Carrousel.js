@@ -12,6 +12,11 @@ export class Carrousel {
     /**
      * Initialise les comportements
      */
+    
     init() {
+        let background = document.querySelector(".accueil-hero");
+        //console.log(background);
+        
+        background
     }
 }

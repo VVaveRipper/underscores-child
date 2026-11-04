@@ -10,6 +10,7 @@
  * Styles : sass/accueil/_hero.scss
  */
 ?>
+<script defer src="../../js/Carrousel.js"></script>
 <section class="accueil-hero">
     <div class="vec-1"></div>
     <div class="vec-2"></div>
@@ -29,5 +30,4 @@
             <span class="dot"></span>
         </div>
     </div>
-
 </section>
