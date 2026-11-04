@@ -5,10 +5,86 @@
 
 /* Accueil — Nos associés */
 .accueil-associes {
+  padding: var(--espace-sections) var(--grille-marge) 0;
+}
+
+// Titre à gauche, comme les autres sections (la maquette le place à droite par erreur),
+// avec le trait de la maquette en dessous.
+.accueil-associes__titre {
+  margin: 0;
+  padding-bottom: var(--espace-8);
+  border-bottom: 1px solid var(--couleur-texte);
+  font-size: var(--taille-titre-section);
+}
+
+// Grille de 2 colonnes, écart identique à la gouttière de la grille.
+.accueil-associes__liste {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--espace-tuiles) var(--grille-gouttiere);
+  margin: var(--espace-titre-bloc) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+// Le nom et le bandeau forment un seul lien : une seule cible, un seul arrêt au clavier.
+.accueil-associes__lien {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-8);
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+
+  &:hover .accueil-associes__nom,
+  &:focus-visible .accueil-associes__nom {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  &:focus-visible {
+    outline: var(--epaisseur-focus) solid var(--couleur-focus);
+    outline-offset: 4px;
+    border-radius: var(--rayon-liste);
+  }
+}
+
+// Nom au-dessus : le bandeau descend toujours au bas de la case, même si le nom tient sur une ligne.
+.accueil-associes__nom {
+  flex-grow: 1;
+  font-size: var(--taille-paragraphe);
+  line-height: var(--interligne-texte);
+}
+
+// Bandeaux de tailles différentes sur le site actuel : on les force au même format.
+.accueil-associes__logo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 300 / 111; // Format des bandeaux du site actuel (2,7 : 1).
+  object-fit: cover;
+  border-radius: var(--rayon-liste);
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.2);
+  transition: transform 0.2s ease;
+}
+
+.accueil-associes__lien:hover .accueil-associes__logo,
+.accueil-associes__lien:focus-visible .accueil-associes__logo {
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .accueil-associes__logo {
+    transition: none;
+  }
 }
 
 @media (min-width: rupture.$tablette) {
 }
 
+// Desktop : les 4 associés sur une seule ligne.
 @media (min-width: rupture.$desktop) {
+  .accueil-associes__liste {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
