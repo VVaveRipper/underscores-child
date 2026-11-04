@@ -22,6 +22,7 @@ sass/composants/            Éléments réutilisés partout (boutons, cartes)
 sass/accueil/               Un partiel Sass par section, même nom que son gabarit PHP
 js/                         Composants JavaScript (une classe par composant)
 acf-json/                   Types de contenu et groupes de champs ACF (écrits par ACF, ne pas modifier à la main)
+docs/captures-acf/          Captures d'écran des étapes ACF de ce README
 css/main.css                Fichier COMPILÉ : ne jamais le modifier à la main
 ```
 
@@ -40,7 +41,7 @@ Le thème parent Underscores affiche le contenu WordPress des autres pages avec 
 
 - Ils fonctionnent déjà par héritage : **on ne les copie dans le thème enfant (`template-parts/`, même nom) qu'au moment de les modifier**. La copie remplace alors celle du parent.
 - Un nouveau modèle partiel suit la même convention de nom : `template-parts/content-{nom}.php`, appelé avec `get_template_part( 'template-parts/content', '{nom}' )`.
-- Exemple : la carte d'un article est `template-parts/content-carte.php`. Elle sert dans la section Actualités de l'accueil et resservira sur la page de la catégorie Actualités.
+- Exemple : la carte d'un article est `template-parts/content-carte.php`. Elle sert dans la section Actualités de l'accueil et resservira sur la page de la catégorie « Nouvelles locales ».
 
 ## Méthode pour intégrer une section
 
@@ -64,68 +65,168 @@ Tout ce que le SPPCM doit pouvoir modifier lui-même passe par l'admin WordPress
 
 ### Ce que chaque lot crée
 
-| Lot | Élément | Cas | Clé du type ou titre du groupe | Champs (Nom du champ : Type de champ) |
+| Lot | Élément | Cas | Clé du type ou titre du groupe | Champs : « Libellé du champ » `Nom du champ` : Type de champ |
 |---|---|---|---|---|
-| 1 | Nos associés (fait) | A | `associe` | `associe_logo` : Image, `associe_lien` : URL |
-| 3 | Photos du héro | A | `diapositive` | `diapositive_image` : Image |
-| 3 | Conditions de travail | B | `Accueil · Conditions de travail` | `conditions_texte` : Zone de texte, `conditions_image` : Image, `conditions_page` : Lien vers la page |
-| 3 | Qui nous représentons | B | `Accueil · Qui nous représentons` | `representons_texte` : Zone de texte, `representons_image` : Image, `representons_page` : Lien vers la page |
-| 4 | Infolettres | A | `infolettre` | `infolettre_sujets` : Zone de texte (un sujet par ligne), `infolettre_lien` : URL |
-| 4 | Actualités | aucun | Articles existants, catégorie « Actualités » | Rien à créer dans ACF |
+| 1 | Nos associés (fait) | A | `associe` | « Logo » `associe_logo` : Image, « Lien du site » `associe_lien` : URL |
+| 3 | Photos du héro | A | `diapositive` | « Photo » `diapositive_image` : Image |
+| 3 | Conditions de travail | B | `Accueil · Conditions de travail` | « Texte » `conditions_texte` : Zone de texte, « Image » `conditions_image` : Image, « Page du bouton » `conditions_page` : Lien vers la page |
+| 3 | Qui nous représentons | B | `Accueil · Qui nous représentons` | « Texte » `representons_texte` : Zone de texte, « Image » `representons_image` : Image, « Page du bouton » `representons_page` : Lien vers la page |
+| 4 | Infolettres | A | `infolettre` | « Sujets » `infolettre_sujets` : Zone de texte (un sujet par ligne), « Lien Sway » `infolettre_lien` : URL |
+| 4 | Actualités | aucun | Articles existants, catégorie « Nouvelles locales » (`nouvelles`) | Rien à créer dans ACF |
 | 2 | Menu de l'en-tête | aucun | **Apparence > Menus** | Rien à créer dans ACF |
+
+**Attention aux noms du site actuel :** son menu « Actualités » mène à la catégorie « Actualités », qui contient en fait d'anciennes infolettres (jusqu'en mai 2024). Les vraies nouvelles sont dans la catégorie **« Nouvelles locales »** : ce sont elles que le site actuel affiche sur sa page d'accueil. Dans la refonte : section Actualités = articles « Nouvelles locales », section Infolettres = type de contenu `infolettre`.
 
 Règles : **un groupe de champs = un seul responsable**, et **chaque Nom du champ commence par le nom de l'élément** (`infolettre_…`, `conditions_…`).
 
+Les captures d'écran ci-dessous prennent l'infolettre comme exemple : remplacez les noms par ceux de votre ligne du tableau. Sur chaque capture, les pastilles rouges correspondent aux chiffres entre parenthèses dans les étapes, par exemple (2). En vert : ce qu'on garde tel quel.
+
 ### Une fois par personne
 
-1. **Extensions** : activer **Advanced Custom Fields**, **Custom Post Type UI** et **Simple Custom Post Order**.
-2. **Récupérer ce que les autres ont créé**, après chaque `git merge origin/main` :
-   - **ACF > Types de publication** : onglet **Synchronisation disponible**, tout cocher, **Synchroniser**.
-   - **ACF > Groupes de champs** : même chose.
-3. **Pour le cas B seulement**, créer la page d'accueil :
-   - **Pages > Ajouter une page** : titre `Accueil`, **Publier**.
-   - **Réglages > Lecture** : *La page d'accueil affiche* → **Une page statique**, *Page d'accueil* → **Accueil**, **Enregistrer les modifications**.
+**1. Vérifier le dossier `acf-json/`** (rien à créer)
 
-Les types de contenu se créent dans **ACF**, pas dans Custom Post Type UI : seul ACF les écrit dans `acf-json/`, donc sur Git.
+Le dossier existe déjà dans le dépôt : il arrive chez vous avec `git merge origin/main`. ACF y écrit tout seul un fichier `.json` chaque fois qu'on clique **Enregistrer les modifications** sur un type ou un groupe de champs. Si le dossier manque, ACF n'écrit rien et n'affiche aucune erreur.
+
+1. Dans VS Code (ou le Finder), ouvrir le dossier du thème `underscores-child`.
+2. Vérifier qu'il contient un dossier `acf-json/` avec au moins le fichier `index.php`.
+3. S'il manque : sur votre branche, `git fetch` puis `git merge origin/main`. Ne pas le créer ailleurs ni sous un autre nom.
+4. Ne jamais créer ni modifier les fichiers `.json` à la main : seul ACF les écrit.
+
+**2. Activer les extensions**
+
+1. Menu de gauche : **Extensions** > **Extensions installées**.
+2. Cliquer **Activer** sous **Advanced Custom Fields**, **Custom Post Type UI** et **Simple Custom Post Order**.
+
+**3. Récupérer ce que les autres ont créé** (après chaque `git merge origin/main`)
+
+1. Menu de gauche : **ACF** > **Types de publication**.
+2. Au-dessus de la liste, cliquer le lien **Synchronisation disponible**. Il apparaît seulement quand un coéquipier a ajouté ou modifié un type.
+3. Sur chaque ligne de la liste, cliquer **Synchroniser**.
+4. Refaire la même chose dans **ACF** > **Groupes de champs**.
+
+**4. Page d'accueil statique** (seulement pour le cas B)
+
+1. Menu de gauche : **Pages** > **Ajouter une page**. Titre : `Accueil`. Cliquer **Publier**.
+2. Menu de gauche : **Réglages** > **Lecture** (1).
+3. À « La page d'accueil affiche », cocher **Une page statique** (2).
+4. Dans le menu **Page d'accueil**, choisir **Accueil** (3).
+5. Cliquer **Enregistrer les modifications** en bas de la page (4).
+
+![Réglages de lecture : page d'accueil statique](docs/captures-acf/01-reglages-lecture.png)
+
+Les types de contenu se créent dans **ACF**, jamais dans Custom Post Type UI : seul ACF écrit les fichiers dans `acf-json/`, donc sur GitHub.
 
 ### Cas A : une liste d'éléments
 
-**1. Créer le type de contenu**
+**1. Créer le type de publication**
 
-1. **ACF > Types de publication > + Ajouter**.
-2. **Libellé au pluriel** et **Libellé au singulier** (ex. `Infolettres`, `Infolettre`).
-3. Cliquer ailleurs : la **Clé du type de publication** se remplit seule. Vérifier qu'elle correspond au tableau (sans accent, sans majuscule).
-4. Tout en bas, activer **Configuration avancée**.
-5. **Réglages avancés**, onglet **Général**, section **Prend en charge** : décocher **Éditeur** et **Image mise en avant**. Garder **Titre** et **Champs personnalisés**.
-6. Seulement si un bouton doit mener à la liste complète (ex. « Infolettres précédentes ») : onglet **URL**, activer **Archive**.
-7. **Enregistrer les modifications** (en haut).
+1. Menu de gauche : **ACF** > **Types de publication** (1).
+2. En haut, à côté du titre de la page, cliquer **+ Ajouter** (2).
+
+![Liste des types de publication ACF](docs/captures-acf/02-acf-types-de-publication.png)
+
+3. Case **Libellé au pluriel** : le nom au pluriel, avec majuscule (ex. `Infolettres`) (1).
+4. Case **Libellé au singulier** : le nom au singulier (ex. `Infolettre`) (2).
+5. Cliquer dans la case suivante : la case **Clé du type de publication** se remplit toute seule (3). Elle doit être identique à la clé du tableau plus haut : minuscules, sans accent (ex. `infolettre`). Si elle est différente, la corriger à la main.
+6. Ne pas cliquer **Enregistrer les modifications** tout de suite (4) : il reste les étapes 7 à 12.
+
+![Libellés et clé du type de publication](docs/captures-acf/03-type-libelles.png)
+
+7. Descendre en bas de la boîte et activer le bouton **Configuration avancée** (1). Une deuxième boîte, **Réglages avancés**, apparaît dessous.
+8. Dans **Réglages avancés**, rester sur l'onglet **Général** (2).
+9. Section **Prend en charge** : décocher **Éditeur** et **Image mise en avant** (3).
+10. Laisser cochés **Titre** et **Champs personnalisés** (4, en vert).
+
+![Configuration avancée et Prend en charge](docs/captures-acf/04-type-reglages-avances.png)
+
+11. Seulement si un bouton doit mener à la liste complète (ex. « Voir plus » des infolettres) : cliquer l'onglet **URL** (1), descendre et activer **Archive** (2).
+12. Cliquer **Enregistrer les modifications**, en haut à droite (3).
+
+![Onglet URL : activer Archive](docs/captures-acf/05-type-archive.png)
 
 **2. Créer le groupe de champs**
 
-1. Dans le message vert : **Ajouter des champs**. Le groupe est déjà relié au type.
-2. Titre du groupe : le libellé au singulier (ex. `Infolettre`).
-3. Pour chaque champ du tableau :
-   - **Type de champ**, **Libellé du champ**, **Nom du champ** (exactement celui du tableau).
-   - Onglet **Validation** : activer **Obligatoire**.
-   - Champ **Image** : **Format de retour** → **Tableau de l'image**.
-   - Champ **Zone de texte** où une ligne = un élément : onglet **Présentation**, **Nouvelles lignes** → **Aucun formatage**.
-   - **Fermer et Ajouter un Champ** pour passer au suivant.
-4. **Règles de localisation** : vérifier « Type de publication **est égal à** {votre type} ».
-5. **Enregistrer les modifications**.
-6. Vérifier que deux fichiers sont apparus dans `acf-json/`.
+1. Après l'enregistrement du type, un message vert s'affiche en haut : cliquer **Ajouter des champs**. Le groupe est alors déjà relié au type.
+   Si le message a disparu : menu de gauche **ACF** > **Groupes de champs**, puis **+ Ajouter**.
+2. Case à côté de « Ajouter un groupe de champs » : le titre du groupe, au singulier (ex. `Infolettre`) (1).
+3. Un premier champ est déjà ouvert, sur l'onglet **Général** (2). Pour chaque champ du tableau :
+   - Menu **Type de champ** (3) : le type écrit dans le tableau, après les deux-points (ex. **Zone de texte**). Le bouton **Parcourir les champs** montre tous les types avec une image.
+   - Case **Libellé du champ** (4) : le nom entre « » dans le tableau (ex. `Sujets`). C'est ce que le SPPCM lira dans l'admin.
+   - Case **Nom du champ** (5) : ACF la remplit tout seul à partir du libellé (ex. `sujets`). **Effacer et écrire le nom du tableau** (ex. `infolettre_sujets`) : c'est ce nom que le code PHP utilise.
+   - Si le champ est une **Image** : menu **Format de retour** → **Tableau de l'image** (déjà choisi par défaut).
 
-**3. Choisir l'ordre**
+![Onglet Général d'un champ : type, libellé et nom](docs/captures-acf/06-champ-general.png)
 
-- Ordre choisi à la main (associés, photos du héro) : **Réglages > SCPOrder**, cocher le type, enregistrer. Ensuite, dans la liste, glisser la poignée ⠿ à gauche du titre.
-- Ordre par date (infolettres) : rien à faire. On règle la date dans la boîte **Publier** de chaque élément (**Modifier** à côté de « Publier tout de suite »).
+4. Cliquer l'onglet **Validation** (1), puis activer **Obligatoire** (2). Le SPPCM ne pourra pas publier sans remplir ce champ.
+5. En bas du champ :
+   - **Fermer et Ajouter un Champ** (4) pour passer au champ suivant ;
+   - **Fermer le champ** (3) après le dernier champ.
 
-**4. Saisir les éléments**
+![Onglet Validation : Obligatoire](docs/captures-acf/07-champ-validation.png)
 
-1. Dans le menu de gauche : **{Pluriel} > Ajouter {Singulier}** (ex. **Associés > Ajouter Associé**).
-2. **Titre**, puis chaque champ. Pour une image : **Ajouter image**, choisir dans la médiathèque ou téléverser, **Sélectionner**.
-3. **Publier**.
+6. Seulement pour une **Zone de texte** où chaque ligne est un élément (les sujets d'une infolettre) : cliquer l'onglet **Présentation** (1). Le menu **Nouvelles lignes** (2) doit afficher **Aucun formatage**. C'est déjà le choix par défaut : vérifier seulement, ne rien changer.
+   - Pourquoi : le code coupe le texte à chaque retour de ligne pour faire un élément de liste par ligne. Les deux autres choix du menu (« Ajouter automatiquement des paragraphes » et « Ajouter automatiquement `<br>` ») ajoutent des balises HTML dans le texte, et ces balises s'afficheraient à l'écran.
 
-**5. Afficher dans le gabarit de la section**
+![Onglet Présentation : Nouvelles lignes = Aucun formatage](docs/captures-acf/08-champ-presentation.png)
+
+Exemple : la ligne Infolettres du tableau donne deux champs.
+
+| | Champ 1 | Champ 2 |
+|---|---|---|
+| Type de champ | Zone de texte | URL |
+| Libellé du champ | Sujets | Lien Sway |
+| Nom du champ | `infolettre_sujets` | `infolettre_lien` |
+| Onglet Validation | Obligatoire | Obligatoire |
+| Onglet Présentation | Nouvelles lignes : Aucun formatage | rien à changer |
+
+7. Sous les champs, boîte **Réglages**, onglet **Règles de localisation** : la règle doit dire « **Type de publication** / **est égal à** / *votre type* ». Elle est déjà remplie si vous êtes passé par **Ajouter des champs** (étape 1). La capture de l'étape 3 (Vérifier) montre le résultat avec le groupe Associé.
+8. Cliquer **Enregistrer les modifications**, en haut à droite.
+
+**3. Vérifier**
+
+1. Menu de gauche : **ACF** > **Types de publication**. Dans la liste, la colonne **JSON Local** doit afficher **Enregistré** à côté de votre type (3 sur la première capture). Même vérification dans **ACF** > **Groupes de champs**.
+   - Si elle n'affiche pas **Enregistré** : vérifier d'abord que le dossier `acf-json/` existe (étape 1 de « Une fois par personne »), puis ouvrir le type (ou le groupe) et cliquer **Enregistrer les modifications** une fois, même sans rien changer. ACF écrit le fichier seulement au moment où on enregistre.
+2. **Clé du type** : cliquer le nom du type dans la liste. La case **Clé du type de publication** doit être identique à la clé du tableau.
+3. **Noms des champs** : menu **ACF** > **Groupes de champs**, cliquer le nom du groupe. Dans la liste des champs, la colonne **Nom** (1) doit afficher exactement les noms du tableau. La règle de localisation est en dessous (2).
+   - Un nom est différent : cliquer le champ pour l'ouvrir, onglet **Général**, corriger la case **Nom du champ**, puis **Enregistrer les modifications**.
+
+![Vérifier les noms des champs et la règle de localisation (groupe Associé)](docs/captures-acf/09-verifier-noms.png)
+
+4. **GitHub Desktop**, sur votre branche : deux nouveaux fichiers dans `acf-json/`, un qui commence par `post_type_` (le type) et un par `group_` (les champs). Les commiter avec votre gabarit PHP.
+
+**4. Choisir l'ordre**
+
+- **Ordre choisi à la main** (associés, photos du héro) :
+  1. Menu de gauche : **Réglages** > **SCPOrder** (1).
+  2. Section **Sortable Post Types**, ligne **Enable sorting for** : cocher votre type (2).
+  3. Descendre en bas de la page et cliquer **Save Changes**.
+
+  ![Réglages de Simple Custom Post Order](docs/captures-acf/10-scporder.png)
+
+  4. Dans la liste des éléments, passer la souris sur une ligne : une poignée ⠿ apparaît à gauche du titre (1). La glisser vers le haut ou le bas.
+
+  ![Poignée pour glisser un élément](docs/captures-acf/11-ordre-poignee.png)
+
+- **Ordre par date** (infolettres) : rien à régler. La date se choisit en saisissant l'élément (étape 5, chiffre 4).
+
+**5. Saisir les éléments**
+
+1. Menu de gauche : **{Pluriel}** > **Ajouter {Singulier}** (1) (ex. **Associés** > **Ajouter Associé**).
+2. Case **Saisissez le titre** (2) : le nom de l'élément.
+3. Remplir chaque champ de la boîte (3). Pour une image : **Ajouter image**, choisir dans la médiathèque ou téléverser, puis **Sélectionner**.
+4. Pour changer la date (infolettres) : boîte **Publier**, cliquer **Modifier** à côté de « Publier tout de suite » (4).
+5. Cliquer **Publier** (5).
+
+![Saisir un élément](docs/captures-acf/12-saisir-element.png)
+
+**6. Si un bouton mène à la liste complète** (Archive activée à l'étape 1)
+
+1. Menu de gauche : **Réglages** > **Permaliens** (1).
+2. Sans rien changer, descendre et cliquer **Enregistrer les modifications** (2). Une seule fois : c'est ce qui crée l'adresse de la page de liste.
+
+![Réglages des permaliens](docs/captures-acf/13-permaliens.png)
+
+**7. Afficher dans le gabarit de la section**
 
 ```php
 <?php
@@ -149,19 +250,26 @@ Exemple complet : `template-parts/accueil/associes.php`.
 
 ### Cas B : une section de l'accueil
 
+Faire d'abord l'étape 4 de « Une fois par personne » (page d'accueil statique).
+
 **1. Créer le groupe de champs**
 
-1. **ACF > Groupes de champs > + Ajouter**.
+1. Menu de gauche : **ACF** > **Groupes de champs**, puis **+ Ajouter**.
 2. Titre du groupe : celui du tableau (ex. `Accueil · Conditions de travail`).
-3. Ajouter les champs du tableau, comme à l'étape 2 du cas A.
-4. **Règles de localisation** : **Type de page** / **est égal à** / **Page d'accueil**.
-5. **Enregistrer les modifications**, puis vérifier le nouveau fichier dans `acf-json/`.
+3. Créer les champs comme à l'étape 2 du cas A (Type de champ, Libellé, Nom, Obligatoire).
+4. Sous les champs, boîte **Réglages**, onglet **Règles de localisation** (1). Choisir dans les trois menus (2) :
+   - premier menu : **Type de page** ;
+   - deuxième menu : **est égal à** ;
+   - troisième menu : **Page d'accueil**.
+5. Cliquer **Enregistrer les modifications** (3), puis faire les vérifications de l'étape 3 du cas A.
+
+![Règle de localisation : page d'accueil](docs/captures-acf/14-localisation-page-accueil.png)
 
 **2. Remplir les champs**
 
-1. **Pages > Toutes les pages** : ouvrir **Accueil**.
+1. Menu de gauche : **Pages** > **Toutes les pages**, cliquer **Accueil**.
 2. Les champs du groupe apparaissent sous la zone de contenu : les remplir.
-3. **Mettre à jour**.
+3. Cliquer **Mettre à jour**.
 
 **3. Afficher dans le gabarit de la section**
 
@@ -213,7 +321,7 @@ Exemple de boucle (derniers articles d'une catégorie) :
 ```php
 <?php
 $requete_actualites = new WP_Query( [
-    'category_name'  => 'actualite',
+    'category_name'  => 'nouvelles', // Catégorie « Nouvelles locales » (voir « Contenu géré avec ACF »).
     'posts_per_page' => 4,
 ] );
 
