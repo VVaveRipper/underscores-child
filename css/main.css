@@ -378,6 +378,7 @@ img {
     flex: 0 0 auto;
     justify-content: flex-start;
     gap: 3rem;
+  }
   .site-header .menu-toggle,
   .main-navigation {
     display: none;

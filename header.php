@@ -48,18 +48,6 @@
 							</button>
 						</div>
 
-						<!-- menu navigation visible seulement au format mobile lorsqu'on clique sur le bouton burger. -->
-					<!-- <nav class="header-navigation-menu" aria-label="Navigation secondaire">					
-						<ul>
-							<li><a href="#">Actualités</a></li>
-							<li><a href="#">Infolettres</a></li>
-							<li><a href="#">Vie Syndicale</a></li>
-							<li><a class="a-sous-menu" href="#">Conditions de travail</a></li>
-							<li><a class="a-sous-menu" href="#">À propos</a></li>
-							<li><a href="#">Contact</a></li>
-						</ul>
-					</nav> -->
-
 						<?php
 						the_custom_logo();
 						// Le nom du site est toujours un <p> : le seul h1 de la page est dans le contenu (le héro sur l'accueil).
@@ -85,8 +73,6 @@
 						?>
 					</nav><!-- #site-navigation -->
 
-
-					</nav>
 
 					<!-- Navigation visible seulement au format desktop. -->
 					<nav class="header-navigation-right" aria-label="Navigation secondaire">
