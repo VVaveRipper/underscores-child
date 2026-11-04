@@ -28,14 +28,6 @@ clip-path: polygon(50% 0, 100% 10%, 100% 100%, 0 100%, 0 10%);
     gap: 40px;
 }
 
-.accueil-actualites__liste article {
-    border-radius: 0 25px;
-background: var(--primaire, #FFF);
-width: 262px;
-
-
-}
-
 @media (min-width: rupture.$tablette) {
 }
 

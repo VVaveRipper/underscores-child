@@ -1,7 +1,12 @@
 @use '../settings/points-de-rupture' as rupture;
 
-// Composants · Cartes (carte d'actualité : image, titre, date, bouton « Voir la page »).
+// Composants · Cartes (carte d'actualité : titre, image, paragraphe, date, bouton « Voir page »).
 
 /* Composants — Cartes */
 .carte {
+    border-radius: 0 25px;
+    background: white;
 }
+
+// Date à gauche et bouton à droite, alignés au centre (flex).
+.carte__bas {}

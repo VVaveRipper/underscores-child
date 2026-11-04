@@ -561,6 +561,11 @@ img {
 }
 /* Composants — Boutons */
 /* Composants — Cartes */
+.carte {
+  border-radius: 0 25px;
+  background: white;
+}
+
 /* Accueil — Héro */
 .accueil-hero {
   background-image: linear-gradient(rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.2)), url("../images/images-SPPCM/greve-4.jpg");
@@ -706,12 +711,6 @@ img {
   margin: 0;
   padding: 0;
   gap: 40px;
-}
-
-.accueil-actualites__liste article {
-  border-radius: 0 25px;
-  background: var(--primaire, #FFF);
-  width: 262px;
 }
 
 /* Accueil — Infolettres */
