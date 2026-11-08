@@ -5,6 +5,34 @@
 
 /* Accueil — Qui nous représentons */
 .accueil-qui-nous-representons {
+    display: flex;
+    flex-direction: column;
+}
+
+.accueil-qui-nous-representons__titre {
+    padding-left: 10%;
+    text-decoration: underline;
+}
+
+.accueil-qui-nous-representons-contenu {
+    display: flex;
+    padding-right: 10%;
+}
+
+.accueil-qui-nous-representons-textes {
+    margin-top: 10%;
+}
+
+.accueil-qui-nous-representons-textes button {
+    background-color: var(--couleur-jaune-interactif);
+    border: 0;
+    border-radius: 22px;
+    font-weight: bold;
+}
+
+.accueil-qui-nous-representons-sideImage {
+    clip-path: polygon(0 0, 76% 18%, 90% 74%, 0% 100%);
+    width: 60%;
 }
 
 @media (min-width: rupture.$tablette) {

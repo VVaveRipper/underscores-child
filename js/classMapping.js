@@ -1,12 +1,12 @@
-import { Test } from './Test.js';
-import { Navigation } from './Navigation.js';
-//import { Carrousel } from './Carrousel.js';
-// À ajouter : l'import de Diaporama, et son entrée dans classesMapping.
-import { Diaporama } from './Carrousel.js';
+import { Test } from './Test.js'; // Importe la classe Test.
+import { Navigation } from './Navigation.js'; // Importe la classe du menu de l'en-tête.
+import { Carrousel } from './Diaporama.js'; // Importe la classe qui fait défiler les cartes d'actualités.
+import { Diaporama } from './Diaporama.js'; // Importe la classe qui fait défiler les photos du héro.
 
-export const classesMapping = {
-    'Test': Test,
-    'Navigation': Navigation,
-    //'Carrousel': Carrousel
-    'Diaporama': Diaporama
+
+export const classesMapping = { // Associe le nom écrit dans data-js-component à la classe JavaScript.
+    'Test': Test, // data-js-component="Test" lance la classe Test.
+    'Navigation': Navigation, // data-js-component="Navigation" lance la classe Navigation.
+    'Carrousel': Carrousel, // data-js-component="Carrousel" lance la classe Carrousel.
+    'Diaporama': Diaporama // data-js-component="Diaporama" lance la classe Diaporama.
 };
