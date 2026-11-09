@@ -2,43 +2,45 @@
 /**
  * Accueil · Actualités
  *
- * À compléter : suivre les étapes numérotées.
- * Carte (wireframe) : titre, image, paragraphe, puis la date à gauche et le bouton à droite.
+ * Maquette mobile : Figma, page Design 2.
+ * Section : titre, courte description et carrousel horizontal de cartes.
+ * Carte : image, titre, puis la date à gauche et le bouton « Voir page » à droite.
+ * Les cartes viennent des 10 derniers articles de la catégorie « Nouvelles locales ».
  *
  * Styles : sass/accueil/_actualites.scss et sass/composants/_cartes.scss
  */
 
-// Les 10 dernières nouvelles (catégorie « Nouvelles locales », slug nouvelles).
+// Prépare la liste des nouvelles à afficher.
 $requete_actualites = new WP_Query( [
-    'category_name'  => 'nouvelles',
-    'posts_per_page' => 10,
-    'no_found_rows'  => true,
+	'category_name'  => 'nouvelles', // Slug de la catégorie « Nouvelles locales » (pas son nom affiché).
+	'posts_per_page' => 10,          // 10 cartes au maximum.
+	'no_found_rows'  => true,        // Pas de pagination ici : WordPress n'a pas besoin de compter le total.
 ] );
 ?>
+<section class="accueil-actualites" aria-labelledby="accueil-actualites-titre"><?php // La section ; les lecteurs d'écran l'annoncent avec le titre h2. ?>
+	<h2 id="accueil-actualites-titre" class="accueil-actualites__titre">Actualités</h2><?php // Titre de la section. ?>
+	<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt </p><?php // Texte d'intro (à remplacer par le vrai texte). ?>
+	
+	<?php if ( $requete_actualites->have_posts() ) : // Vérifie qu'il y a au moins une nouvelle avant d'afficher les cartes. ?>
+		<div class="accueil-actualites__liste" data-js-component="Carrousel"><?php // Rangée de cartes ; le JavaScript Carrousel la fera défiler. ?>
+			<?php while ( $requete_actualites->have_posts() ) : // Début de la boucle : une fois par nouvelle. ?>
+				<?php $requete_actualites->the_post(); // Rend la nouvelle « courante » : the_title() et get_the_date() parlent maintenant d'elle. ?>
+				<article class="carte"><?php // Une carte = une nouvelle. ?>
+					<?php if ( has_post_thumbnail() ) : // Vérifie si la nouvelle a une image mise en avant. ?>
+						<?php the_post_thumbnail( 'medium', [ 'class' => 'carte__image' ] ); // Si oui, affiche son image en taille moyenne, en haut de la carte. ?>
+					<?php else : // Cas contraire : la nouvelle n'a pas d'image (c'est le cas des nouvelles importées de la FNEEQ). ?>
+						<img class="carte__image carte__image--logo" src="<?php echo esc_url( get_stylesheet_directory_uri() . '/images/cropped-sppcm_logo_rgb.png' ); ?>" alt=""><?php // Affiche le logo SPPCM en image de remplacement ; alt vide car elle est décorative. ?>
+					<?php endif; // Fin du choix de l'image. ?>
+					<h3 class="carte__titre"><?php the_title(); ?></h3><?php // Titre de la nouvelle, sous l'image. ?>
+					<div class="carte__bas"><?php // Ligne du bas de la carte : le Sass y place la date à gauche et le bouton à droite. ?>
+						<p class="carte__date"><?php echo esc_html( get_the_date( 'j / n / Y' ) ); ?></p><?php // Date de publication au format de la maquette (ex. 9 / 9 / 2026). ?>
+						<a class="bouton carte__bouton" href="<?php the_permalink(); ?>">Voir page<span class="screen-reader-text"> : <?php the_title(); ?></span></a><?php // Lien vers la page complète ; le texte caché dit au lecteur d'écran quelle nouvelle il ouvre. ?>
+					</div><?php // Fin de la ligne du bas. ?>
+				</article><?php // Fin de la carte. ?>
+			<?php endwhile; // Fin de la boucle : on repart au début avec la nouvelle suivante. ?>
+		</div><?php // Fin de la rangée de cartes. ?>
+		<?php wp_reset_postdata(); // Remet la page dans son état normal après la boucle. ?>
+	<?php endif; // Fin du « s'il y a au moins une nouvelle ». ?>
+	<!-- <div class="line"></div><?php // Trait décoratif sous les actualités. ?> -->
 
-<section class="accueil-actualites" aria-labelledby="accueil-actualites-titre">
-    <h2 id="accueil-actualites-titre" class="accueil-actualites__titre">Actualités</h2>
-    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt </p>
-    <div class="line"></div>
-
-    <?php // 1. Si la requête a des nouvelles : <div class="accueil-actualites__liste" data-js-component="Carrousel">, puis la boucle while avec the_post(). ?>
-    <article><?php // 2. Ajouter la classe carte. ?>
-
-    <!-- 3. L'image mise en avant (has_post_thumbnail, the_post_thumbnail, classe carte__image) ; sinon le logo SPPCM avec un alt vide. -->
-    <img> <?php ?> 
-
-        <h3 class="carte__titre"><?php the_title(); ?></h3>
-
-        
-        <!-- <?php // 4. S'il y a un extrait (has_excerpt) : <p class="carte__texte"> avec l'extrait coupé à 15 mots (wp_trim_words). ?> -->
-
-        <?php // 5. Mettre la date et le bouton dans <div class="carte__bas">. ?>
-        <p class="carte__date"><?php echo esc_html( get_the_date() ); ?></p><?php // 6. Date au format de la maquette : 9 / 9 / 2026. ?>
-        <button><?php // 7. Un lien <a class="bouton carte__bouton"> vers the_permalink(), texte « Voir page » et le titre en texte caché (screen-reader-text). ?></button>
-
-        
-    </article>
-    <?php // 8. Fermer la boucle, le div de la liste et le if (wp_reset_postdata() avant la fin du if). ?>
-    <?php wp_reset_postdata(); ?>
-
-</section>
+</section><?php // Fin de la section Actualités. ?>
