@@ -36,6 +36,7 @@
     background-color: var(--couleur-jaune-interactif);
     border-radius: 5px;
     align-items: center;
+    text-decoration: none;
 }
 
 // ARTICLE //
@@ -50,7 +51,7 @@
     flex-direction: column;
     justify-content: start;
     margin-top: 27px;
-    padding: 30px;
+    padding:20px 30px;
 }
 
 .accueil-infolettres__date {
@@ -116,13 +117,17 @@
 
     }
 
+    // ARTICLE //
+
     .accueil-infolettres article {
         width: 342px*2;
         height: 375px*1.5;
         margin-top: 50px;
+        padding: 20px 75px;
     }
 
     // DECO //
+    
     #vec-orange {
         position: relative;
         bottom: -160px;

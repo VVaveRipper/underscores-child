@@ -786,11 +786,19 @@ img {
 .accueil-actualites__liste {
   display: flex;
   flex-direction: row;
-  margin: 0;
-  padding: 0;
-  gap: 40px;
   position: relative;
   top: 190px;
+  width: 100%;
+  cursor: grab;
+}
+.accueil-actualites__liste.dragging {
+  cursor: grabbing;
+}
+
+.accueil-actualites__liste__inner {
+  display: flex;
+  flex-direction: row;
+  gap: 40px;
 }
 
 .line {
@@ -857,6 +865,7 @@ img {
   background-color: var(--couleur-jaune-interactif);
   border-radius: 5px;
   align-items: center;
+  text-decoration: none;
 }
 
 .accueil-infolettres article {
@@ -870,7 +879,7 @@ img {
   flex-direction: column;
   justify-content: start;
   margin-top: 27px;
-  padding: 30px;
+  padding: 20px 30px;
 }
 
 .accueil-infolettres__date {
@@ -924,6 +933,7 @@ img {
     width: 684px;
     height: 562.5px;
     margin-top: 50px;
+    padding: 20px 75px;
   }
   #vec-orange {
     position: relative;

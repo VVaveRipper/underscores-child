@@ -22,7 +22,8 @@ $requete_actualites = new WP_Query( [
 	<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt </p><?php // Texte d'intro (à remplacer par le vrai texte). ?>
 	
 	<?php if ( $requete_actualites->have_posts() ) : // Vérifie qu'il y a au moins une nouvelle avant d'afficher les cartes. ?>
-		<div class="accueil-actualites__liste" data-js-component="Carrousel"><?php // Rangée de cartes ; le JavaScript Carrousel la fera défiler. ?>
+		<div class="accueil-actualites__liste" data-js-component="Carrousel" tabindex="0" aria-label="Carrousel des actualités"><?php // Rangée de cartes ; le JavaScript Carrousel la fera défiler. ?>
+			<div class="accueil-actualites__liste__inner">
 			<?php while ( $requete_actualites->have_posts() ) : // Début de la boucle : une fois par nouvelle. ?>
 				<?php $requete_actualites->the_post(); // Rend la nouvelle « courante » : the_title() et get_the_date() parlent maintenant d'elle. ?>
 				<article class="carte"><?php // Une carte = une nouvelle. ?>
@@ -38,6 +39,7 @@ $requete_actualites = new WP_Query( [
 					</div><?php // Fin de la ligne du bas. ?>
 				</article><?php // Fin de la carte. ?>
 			<?php endwhile; // Fin de la boucle : on repart au début avec la nouvelle suivante. ?>
+			</div>
 		</div><?php // Fin de la rangée de cartes. ?>
 		<?php wp_reset_postdata(); // Remet la page dans son état normal après la boucle. ?>
 	<?php endif; // Fin du « s'il y a au moins une nouvelle ». ?>

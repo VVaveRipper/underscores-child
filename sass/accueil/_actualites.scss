@@ -34,13 +34,22 @@
 .accueil-actualites__liste {
     display: flex;
     flex-direction: row;
-    margin: 0;
-    padding: 0;
-    gap: 40px;
     position: relative;
     top: 190px;
+    width: 100%;
+    cursor: grab;
+
+
+    &.dragging {
+        cursor: grabbing;
+    }
 }
 
+.accueil-actualites__liste__inner {
+    display: flex;
+    flex-direction: row;
+    gap: 40px;
+}
 
 // DECO //
 
