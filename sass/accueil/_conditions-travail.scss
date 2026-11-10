@@ -7,6 +7,7 @@
 .accueil-conditions-travail {
     display: flex;
     flex-direction: column;
+    z-index: 1;
 }
 
 .accueil-conditions-travail__titre {
@@ -16,7 +17,7 @@
 
 .accueil-conditions-travail-contenu {
     display: flex;
-    padding-left: 10%;
+    padding-left: 5%;
 }
 
 .accueil-conditions-travail-textes {

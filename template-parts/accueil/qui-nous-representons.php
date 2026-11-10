@@ -8,6 +8,8 @@
  */
 ?>
 <section class="accueil-qui-nous-representons" aria-labelledby="accueil-qui-nous-representons-titre">
+    <div class="vec-Apropos-1"></div>
+    <div class="vec-Apropos-2"></div>
     <h2 id="accueil-qui-nous-representons-titre" class="accueil-qui-nous-representons__titre">Qui nous représentons</h2>
     <div class="accueil-qui-nous-representons-contenu">
         <img class="accueil-qui-nous-representons-sideImage" src="<?php 

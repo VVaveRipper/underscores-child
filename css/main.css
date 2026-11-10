@@ -832,6 +832,7 @@ img {
 .accueil-conditions-travail {
   display: flex;
   flex-direction: column;
+  z-index: 1;
 }
 
 .accueil-conditions-travail__titre {
@@ -841,7 +842,7 @@ img {
 
 .accueil-conditions-travail-contenu {
   display: flex;
-  padding-left: 10%;
+  padding-left: 5%;
 }
 
 .accueil-conditions-travail-textes {
@@ -864,16 +865,19 @@ img {
 .accueil-qui-nous-representons {
   display: flex;
   flex-direction: column;
+  margin-bottom: 20%;
+  z-index: 0;
 }
 
 .accueil-qui-nous-representons__titre {
   padding-left: 10%;
   text-decoration: underline;
+  margin-top: 25%;
 }
 
 .accueil-qui-nous-representons-contenu {
   display: flex;
-  padding-right: 10%;
+  padding-right: 5%;
 }
 
 .accueil-qui-nous-representons-textes {
@@ -892,6 +896,29 @@ img {
   width: 60%;
 }
 
+.vec-Apropos-1 {
+  position: absolute;
+  background-color: #FFAF40;
+  width: 100%;
+  height: 110%;
+  clip-path: polygon(0 0, 100% 14%, 100% 100%, 0 89%);
+  z-index: -2;
+}
+
+.vec-Apropos-2 {
+  position: absolute;
+  background-color: var(--couleur-rouge-primaire);
+  width: 100%;
+  height: 115%;
+  clip-path: polygon(0 8%, 100% 17%, 100% 88%, 0 83%);
+  z-index: -1;
+}
+
+@media (min-width: 768px) {
+  .accueil-qui-nous-representons {
+    background-color: pink;
+  }
+}
 /* Accueil — Nos associés */
 .accueil-associes {
   padding: var(--espace-sections) var(--grille-marge) 0;
