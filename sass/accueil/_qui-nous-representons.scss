@@ -7,19 +7,21 @@
 .accueil-qui-nous-representons {
     display: flex;
     flex-direction: column;
-    margin-bottom: 20%;
+    position: relative; // Repère des formes décoratives : elles prennent la taille de la section, et non celle de l'écran.
+    isolation: isolate; // Les formes en z-index négatif restent derrière le contenu de la section, sans passer sous la page.
+    padding-block: var(--espace-96) var(--espace-96); // La hauteur suit le contenu : 96 px en haut et en bas, pour laisser la place aux bords en biais des formes.
     z-index: 0;
 }
 
 .accueil-qui-nous-representons__titre {
-    padding-left: 10%;
+    padding-left: var(--grille-marge); // Titre aligné sur la marge de la grille, comme les titres des autres sections (30 px en mobile, 75 px en desktop).
     text-decoration: underline;
-    margin-top: 25%;
+    margin: 0 0 var(--espace-titre-bloc); // Pas de marge en haut (l'espace vient du padding de la section) ; 24 px sous le titre.
 }
 
 .accueil-qui-nous-representons-contenu {
     display: flex;
-    padding-right: 5%;
+    padding-right: var(--grille-marge); // Texte à la marge de la grille ; aucune marge à gauche : l'image touche le bord de l'écran.
 }
 
 .accueil-qui-nous-representons-textes {
@@ -36,31 +38,58 @@
 .accueil-qui-nous-representons-sideImage {
     clip-path: polygon(0 0, 76% 18%, 90% 74%, 0% 100%);
     width: 60%;
+    align-self: flex-start; // L'image garde ses proportions au lieu de s'étirer à la hauteur du texte.
 }
 
 .vec-Apropos-1 {
     position: absolute;
+    inset: 0; // Couvre exactement la section : la forme ne déborde plus sur « Nos associés ».
     background-color: #FFAF40;
-    width: 100%;
-    height: 110%;
     clip-path: polygon(0 0, 100% 14%, 100% 100%, 0 89%);
     z-index: -2;
 }
 
 .vec-Apropos-2 {
     position: absolute;
+    inset: 0; // Couvre exactement la section : la forme ne déborde plus sur « Nos associés ».
     background-color: var(--couleur-rouge-primaire);
-    width: 100%;
-    height: 115%;
     clip-path: polygon(0 8%, 100% 17%, 100% 88%, 0 83%);
     z-index: -1;
 }
 
 @media (min-width: rupture.$tablette) {
-    .accueil-qui-nous-representons {
-        background-color: pink;
-    }
 }
 
 @media (min-width: rupture.$desktop) {
+    .accueil-qui-nous-representons {
+        margin-top: -120px; // Remonte la section de 120 px (la hauteur du biais orange) : la bande orange passe par-dessus le bas de l'image de « Conditions de travail », sans coin blanc à droite.
+    }
+
+    .vec-Apropos-1 {
+        clip-path: polygon(0 0, 100% 120px, 100% 100%, 0 calc(100% - 48px)); // Bande orange : biais du haut de 120 px ; en bas à gauche, elle dépasse la bande rouge de 48 px.
+    }
+
+    .vec-Apropos-2 {
+        clip-path: polygon(0 64px, 100% 150px, 100% calc(100% - 64px), 0 calc(100% - 96px)); // Bande rouge : en bas à gauche, elle s'arrête à 96 px du bas, pile au bas de l'image.
+    }
+
+    .accueil-qui-nous-representons__titre {
+        margin-bottom: var(--espace-8);    // 8 px seulement : le haut de l'image part de la base du titre.
+    }
+
+    .accueil-qui-nous-representons-contenu {
+        justify-content: space-between;     // Image à gauche, texte poussé à droite.
+        align-items: center;                // Le texte se centre verticalement à côté de la grande image.
+        gap: var(--espace-64);              // 64 px entre l'image et le texte.
+    }
+
+    .accueil-qui-nous-representons-textes {
+        max-width: var(--largeur-ligne-max); // Le texte ne dépasse pas 635 px de large : lignes plus faciles à lire.
+    }
+
+    .accueil-qui-nous-representons-sideImage {
+        width: 50%;        // Sur grand écran, l'image occupe la moitié de la largeur de la section.
+        height: 720px;     // Grande image qui descend de la base du titre jusqu'au bas de la section.
+        object-fit: cover; // La photo, en portrait, est recadrée pour remplir ce cadre, sans être déformée.
+    }
 }

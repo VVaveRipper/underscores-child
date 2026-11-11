@@ -8,16 +8,18 @@
     display: flex;
     flex-direction: column;
     z-index: 1;
+    padding-block: var(--espace-48) var(--espace-sections); // La hauteur suit le contenu : 48 px en haut, 64 px en bas (96 px en desktop).
 }
 
 .accueil-conditions-travail__titre {
-    padding-left: 10%;
+    padding-left: var(--grille-marge); // Titre aligné sur la marge de la grille, comme les titres des autres sections (30 px en mobile, 75 px en desktop).
     text-decoration: underline;
+    margin: 0 0 var(--espace-titre-bloc); // Pas de marge en haut ; 24 px sous le titre.
 }
 
 .accueil-conditions-travail-contenu {
     display: flex;
-    padding-left: 5%;
+    padding-left: var(--grille-marge); // Texte à la marge de la grille ; aucune marge à droite : l'image touche le bord de l'écran.
 }
 
 .accueil-conditions-travail-textes {
@@ -36,10 +38,34 @@
 .accueil-conditions-travail-sideImage {
     clip-path: polygon(21% 0, 100% 21%, 100% 100%, 0 100%, 34% 46%);
     width: 60%;
+    align-self: flex-start; // L'image garde ses proportions au lieu de s'étirer à la hauteur du texte.
 }
 
 @media (min-width: rupture.$tablette) {
 }
 
 @media (min-width: rupture.$desktop) {
+    .accueil-conditions-travail {
+        padding-bottom: 0; // L'image descend jusqu'au bas de la section : elle rejoint la bande orangée de « Qui nous représentons », sans bande blanche entre les deux.
+    }
+
+    .accueil-conditions-travail__titre {
+        margin-bottom: var(--espace-8);    // 8 px seulement : le haut de l'image part de la base du titre.
+    }
+
+    .accueil-conditions-travail-contenu {
+        justify-content: space-between;     // Texte à gauche, image poussée à droite.
+        align-items: center;                // Le texte se centre verticalement à côté de la grande image.
+        gap: var(--espace-64);              // 64 px entre le texte et l'image.
+    }
+
+    .accueil-conditions-travail-textes {
+        max-width: var(--largeur-ligne-max); // Le texte ne dépasse pas 635 px de large : lignes plus faciles à lire.
+    }
+
+    .accueil-conditions-travail-sideImage {
+        width: 50%;        // Sur grand écran, l'image occupe la moitié de la largeur de la section.
+        height: 720px;     // Grande image qui descend de la base du titre jusqu'au bas de la section.
+        object-fit: cover; // La photo, en portrait, est recadrée pour remplir ce cadre, sans être déformée.
+    }
 }
