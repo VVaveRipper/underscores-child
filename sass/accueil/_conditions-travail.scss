@@ -5,6 +5,37 @@
 
 /* Accueil — Conditions de travail */
 .accueil-conditions-travail {
+    display: flex;
+    flex-direction: column;
+    z-index: 1;
+}
+
+.accueil-conditions-travail__titre {
+    padding-left: 10%;
+    text-decoration: underline;
+}
+
+.accueil-conditions-travail-contenu {
+    display: flex;
+    padding-left: 5%;
+}
+
+.accueil-conditions-travail-textes {
+    margin-top: 5%;
+}
+
+.accueil-conditions-travail-textes button {
+    background-color: var(--couleur-jaune-interactif);
+    border: 0;
+    border-radius: 22px;
+    font-weight: bold;
+}
+
+
+
+.accueil-conditions-travail-sideImage {
+    clip-path: polygon(21% 0, 100% 21%, 100% 100%, 0 100%, 34% 46%);
+    width: 60%;
 }
 
 @media (min-width: rupture.$tablette) {
