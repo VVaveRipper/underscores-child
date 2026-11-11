@@ -1,7 +1,87 @@
-@use '../settings/points-de-rupture' as rupture;
+@use '../settings/points-de-rupture' as rupture; // Importe les points de rupture (tablette, desktop) sous le nom « rupture ».
 
-// Composants · Cartes (carte d'actualité : image, titre, date, bouton « Voir la page »).
+// Composants · Cartes : carte d'actualité (image, titre, puis la date et le bouton « Voir page »).
+// Gabarit : template-parts/accueil/actualites.php ; la carte resservira sur la page de la catégorie « Nouvelles locales ».
 
 /* Composants — Cartes */
 .carte {
+    display: flex; // Boîte flexible pour placer le contenu de la carte.
+    flex-direction: column; // Empile l'image, le titre et la ligne du bas.
+    gap: var(--espace-8); // 8 px entre chaque élément de la carte.
+    flex-shrink: 0; // Dans la rangée qui défile, la carte garde sa largeur au lieu de rétrécir.
+    width: 262px;// Largeur de la carte dans la maquette.
+     height: 300px;
+    padding: var(--espace-16); // 16 px de marge intérieure, de chaque côté.
+    background-color: var(--couleur-blanc-fond-principal); // Fond blanc.
+    border-radius: 0 25px; // Coins arrondis en haut à droite et en bas à gauche (25 px, valeur de la maquette).
+    color: var(--couleur-noir-texte); // Texte noir.
+}
+
+.carte__titre {
+    margin: 0; // Retire la marge par défaut d'un titre.
+    font-family: var(--police-texte); // Police Inter, comme dans la maquette.
+    font-size: var(--taille-sous-titre); // 16 px sur mobile.
+    font-weight: var(--graisse-grasse); // Titre en gras.
+    line-height: var(--interligne-titre); // Interligne serré, propre aux titres.
+    text-wrap: balance; // Répartit les mots pour que les lignes du titre aient une longueur semblable.
+}
+
+.carte__image {
+    display: block; // Retire le petit espace qu'une image en ligne laisse sous elle.
+    width: 100%; // L'image prend toute la largeur de la carte.
+    aspect-ratio: 222 / 95; // Proportions de l'image dans la maquette (222 × 95).
+    object-fit: cover; // Recadre la photo pour remplir ce cadre, sans la déformer.
+    border-radius: var(--rayon-liste); // Coins légèrement arrondis (6 px).
+}
+
+.carte__image--logo {
+    object-fit: contain; // Le logo de remplacement s'affiche en entier, sans être recadré.
+}
+
+.carte__bas {
+    display: flex; // Place la date et le bouton côte à côte.
+    justify-content: space-between; // Pousse la date à gauche et le bouton à droite.
+    align-items: center; // Aligne la date et le bouton sur leur milieu.
+    margin-top: auto; // Colle la ligne du bas au fond de la carte, même quand le titre est court.
+}
+
+.carte__date {
+    margin: 0; // Retire la marge par défaut d'un paragraphe.
+    font-size: var(--taille-paragraphe); // 14 px sur mobile.
+    white-space: nowrap;
+}
+
+.carte__bouton {
+    display: inline-flex; // Boîte flexible en ligne, pour aligner le texte et la flèche.
+    align-items: center; // Centre le texte et la flèche verticalement.
+    gap: var(--espace-8); // 8 px entre le texte et la flèche.
+    min-height: var(--espace-24); // Au moins 24 px de haut : la taille minimale pour viser au doigt.
+    padding: 0 var(--espace-8); // 8 px de marge intérieure à gauche et à droite.
+    border-radius: var(--rayon-pilule); // Forme de pilule.
+    background-color: var(--couleur-jaune-interactif); // Fond jaune des éléments cliquables.
+    color: var(--couleur-noir-texte); // Texte noir.
+    font-size: var(--taille-bouton); // 14 px.
+    text-decoration: none; // Retire le soulignement du lien.
+    white-space: nowrap; // Garde « Voir page » sur une seule ligne.
+
+    &::after {
+        // Ajoute un élément après le texte du lien.
+        content: "→" / ""; // La flèche s'affiche ; le texte de remplacement vide la cache au lecteur d'écran.
+    }
+}
+
+.carte__bouton:hover {
+    // Cible le bouton quand la souris passe dessus.
+    background-color: var(--couleur-jaune-survol); // Jaune plus foncé.
+}
+
+.carte__bouton:active {
+    // Cible le bouton pendant le clic.
+    background-color: var(--couleur-jaune-appuye); // Jaune encore plus foncé.
+}
+
+.carte__bouton:focus-visible {
+    // Cible le bouton quand on y arrive avec la touche Tab.
+    outline: var(--epaisseur-focus) solid var(--couleur-focus); // Contour visible pour montrer où on est.
+    outline-offset: 2px; // Décale ce contour de 2 px autour du bouton.
 }

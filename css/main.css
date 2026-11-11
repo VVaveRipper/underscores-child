@@ -659,6 +659,83 @@ img {
 }
 /* Composants — Boutons */
 /* Composants — Cartes */
+.carte {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-8);
+  flex-shrink: 0;
+  width: 262px;
+  height: 300px;
+  padding: var(--espace-16);
+  background-color: var(--couleur-blanc-fond-principal);
+  border-radius: 0 25px;
+  color: var(--couleur-noir-texte);
+}
+
+.carte__titre {
+  margin: 0;
+  font-family: var(--police-texte);
+  font-size: var(--taille-sous-titre);
+  font-weight: var(--graisse-grasse);
+  line-height: var(--interligne-titre);
+  text-wrap: balance;
+}
+
+.carte__image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 222/95;
+  object-fit: cover;
+  border-radius: var(--rayon-liste);
+}
+
+.carte__image--logo {
+  object-fit: contain;
+}
+
+.carte__bas {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+}
+
+.carte__date {
+  margin: 0;
+  font-size: var(--taille-paragraphe);
+  white-space: nowrap;
+}
+
+.carte__bouton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espace-8);
+  min-height: var(--espace-24);
+  padding: 0 var(--espace-8);
+  border-radius: var(--rayon-pilule);
+  background-color: var(--couleur-jaune-interactif);
+  color: var(--couleur-noir-texte);
+  font-size: var(--taille-bouton);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.carte__bouton::after {
+  content: "→"/"";
+}
+
+.carte__bouton:hover {
+  background-color: var(--couleur-jaune-survol);
+}
+
+.carte__bouton:active {
+  background-color: var(--couleur-jaune-appuye);
+}
+
+.carte__bouton:focus-visible {
+  outline: var(--epaisseur-focus) solid var(--couleur-focus);
+  outline-offset: 2px;
+}
+
 /* Accueil — Héro */
 .accueil-hero {
   background-image: linear-gradient(rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.2)), url("../images/images-SPPCM/greve-4.jpg");
@@ -784,51 +861,190 @@ img {
 .accueil-actualites {
   background-color: var(--couleur-rouge-primaire);
   clip-path: polygon(50% 0, 100% 10%, 100% 100%, 0 100%, 0 10%);
-  height: 100vh;
+  height: 70vh;
+  position: relative;
+  top: -70px;
+  overflow-x: hidden;
 }
 
 .accueil-actualites h2 {
   margin: auto 30px;
   position: relative;
-  top: 12%;
+  top: 20%;
 }
 
-.accueil-actualites p {
+.accueil-actualites p:not(.carte__date) {
   margin: auto 30px;
   position: relative;
-  top: 12.5%;
+  top: 20%;
+  border-bottom: solid black 1px;
+  padding-bottom: 16px;
 }
 
+.accueil-actualites__liste {
+  display: flex;
+  flex-direction: row;
+  position: relative;
+  top: 190px;
+  width: 100%;
+  cursor: grab;
+}
+.accueil-actualites__liste.dragging {
+  cursor: grabbing;
+}
+
+.accueil-actualites__liste__inner {
+  display: flex;
+  flex-direction: row;
+  gap: 40px;
+}
+
+.line {
+  border-bottom: solid black 1px;
+  width: 100%;
+  margin: auto 30px;
+  position: relative;
+  top: 200px;
+}
+
+@media (min-width: 1200px) {
+  /* Accueil — Actualités */
+  .accueil-actualites h2 {
+    margin: auto 75px;
+  }
+  .accueil-actualites p:not(.carte__date) {
+    margin: auto 75px;
+  }
+  .accueil-actualites__liste {
+    display: flex;
+    flex-direction: row;
+    margin: 0;
+    padding: 0;
+    gap: 75px;
+  }
+  .carte {
+    width: 314.4px;
+    height: 360px;
+  }
+  .line {
+    margin: 22.5px 75px auto;
+    top: 200px;
+  }
+}
 /* Accueil — Infolettres */
 .accueil-infolettres {
-  margin-top: -1px;
   background-color: var(--couleur-rouge-primaire);
-  clip-path: polygon(0 0, 100% 0, 100% 70%, 0% 100%);
+  clip-path: polygon(0 0, 100% 0, 100% 70%, 0% 82%);
+  height: 100vh;
+  position: relative;
+  top: -71px;
+  display: flex;
+  flex-direction: column;
 }
 
-.accueil-infolettres h2 {
-  margin: auto 30px;
+.accueil-infolettres h2:not(.accueil-infolettres__date) {
+  border-top: solid black 1px;
+  padding-top: 61px;
 }
 
+.accueil-infolettres h2:not(.accueil-infolettres__date),
 .accueil-infolettres p {
   margin: auto 30px;
 }
 
+.accueil-infolettres__voir-plus {
+  width: 110px;
+  height: 32px;
+  align-self: center;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+  background-color: var(--couleur-jaune-interactif);
+  border-radius: 5px;
+  align-items: center;
+  text-decoration: none;
+}
+
+.accueil-infolettres article {
+  border-radius: 42px 0;
+  background: white;
+  width: 342px;
+  height: 375px;
+  position: relative;
+  display: flex;
+  align-self: center;
+  flex-direction: column;
+  justify-content: start;
+  margin-top: 27px;
+  padding: 20px 30px;
+}
+
+.accueil-infolettres__date {
+  border-bottom: solid black 1px;
+  padding-bottom: 10px;
+}
+
+.accueil-infolettres__sujets {
+  align-items: flex-start;
+  margin: 0;
+  line-height: normal;
+}
+
+.accueil-infolettres__bouton {
+  align-self: flex-end;
+}
+
 #vec-orange {
   position: relative;
-  bottom: -124px;
-  clip-path: polygon(0 0, 0% 100%, 100% 25%);
+  bottom: -100px;
+  clip-path: polygon(0 0, 0% 100%, 100% 30%);
   background-color: var(--couleur-orange-doux);
   width: 25%;
-  height: 40px;
+  height: 45px;
 }
 
 #vec-jaune {
+  position: relative;
+  bottom: 100px;
   background-color: var(--couleur-orange-clair);
-  clip-path: polygon(0 90%, 100% 0, 100% 100%, 0 100%);
-  height: 12vh;
+  clip-path: polygon(0 80%, 100% 10%, 100% 100%, 0% 100%);
+  height: 250px;
 }
 
+@media (min-width: 1200px) {
+  .accueil-infolettres {
+    clip-path: polygon(0 0, 100% 0, 100% 70%, 0% 82%);
+    height: 140vh;
+  }
+  .accueil-infolettres h2:not(.accueil-infolettres__date),
+  .accueil-infolettres p {
+    margin: auto 75px;
+  }
+  .accueil-infolettres__voir-plus {
+    width: 165px;
+    height: 48px;
+    margin-top: 40px;
+    border-radius: 5px;
+  }
+  .accueil-infolettres article {
+    width: 684px;
+    height: 562.5px;
+    margin-top: 50px;
+    padding: 20px 75px;
+  }
+  #vec-orange {
+    position: relative;
+    bottom: -160px;
+    width: 25%;
+    height: 80px;
+  }
+  #vec-jaune {
+    position: relative;
+    bottom: 68px;
+    clip-path: polygon(0 90%, 100% 0%, 100% 100%, 0% 100%);
+  }
+}
 /* Accueil — Conditions de travail */
 /* Accueil — Qui nous représentons */
 /* Accueil — Nos associés */
