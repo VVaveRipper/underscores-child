@@ -1219,18 +1219,18 @@ img {
 
 .accueil-conditions-travail-textes {
   margin-top: 5%;
+  flex: 1;
+  min-width: 0;
 }
 
-.accueil-conditions-travail-textes button {
-  background-color: var(--couleur-jaune-interactif);
-  border: 0;
-  border-radius: 22px;
-  font-weight: bold;
+.accueil-conditions-travail__bouton {
+  margin-top: var(--espace-8);
 }
 
 .accueil-conditions-travail-sideImage {
   clip-path: polygon(21% 0, 100% 21%, 100% 100%, 0 100%, 34% 46%);
-  width: 60%;
+  width: 45%;
+  flex-shrink: 0;
   align-self: flex-start;
 }
 
@@ -1278,18 +1278,18 @@ img {
 
 .accueil-qui-nous-representons-textes {
   margin-top: 10%;
+  flex: 1;
+  min-width: 0;
 }
 
-.accueil-qui-nous-representons-textes button {
-  background-color: var(--couleur-jaune-interactif);
-  border: 0;
-  border-radius: 22px;
-  font-weight: bold;
+.accueil-qui-nous-representons__bouton {
+  margin-top: var(--espace-8);
 }
 
 .accueil-qui-nous-representons-sideImage {
   clip-path: polygon(0 0, 76% 18%, 90% 74%, 0% 100%);
-  width: 60%;
+  width: 45%;
+  flex-shrink: 0;
   align-self: flex-start;
 }
 

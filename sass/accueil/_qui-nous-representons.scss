@@ -26,18 +26,18 @@
 
 .accueil-qui-nous-representons-textes {
     margin-top: 10%;
+    flex: 1;       // Le texte prend toute la place qui reste à côté de l'image.
+    min-width: 0;  // Le texte passe à la ligne au lieu d'écraser l'image.
 }
 
-.accueil-qui-nous-representons-textes button {
-    background-color: var(--couleur-jaune-interactif);
-    border: 0;
-    border-radius: 22px;
-    font-weight: bold;
+.accueil-qui-nous-representons__bouton {
+    margin-top: var(--espace-8); // 8 px entre le texte et le bouton « Voir page » ; couleurs et forme : .carte__bouton (composants/_cartes.scss).
 }
 
 .accueil-qui-nous-representons-sideImage {
     clip-path: polygon(0 0, 76% 18%, 90% 74%, 0% 100%);
-    width: 60%;
+    width: 45%;        // En mobile et tablette, l'image prend 45 % de la largeur ; le texte garde assez de place pour rester lisible.
+    flex-shrink: 0;    // L'image garde cette largeur : c'est le texte qui s'adapte.
     align-self: flex-start; // L'image garde ses proportions au lieu de s'étirer à la hauteur du texte.
 }
 

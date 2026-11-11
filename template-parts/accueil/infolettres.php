@@ -21,11 +21,14 @@ $requete_infolettres = new WP_Query( [
 ] );
 
 $lien_toutes_infolettres = get_post_type_archive_link( 'infolettre' ); // Adresse de la page qui liste toutes les infolettres ; vaut false si l'archive n'est pas activée dans ACF.
+$intro_infolettres       = sppcm_champs_accueil()['infolettres_intro'] ?? ''; // Texte d'intro écrit dans l'admin (page d'accueil, champ infolettres_intro) ; vide s'il n'est pas rempli.
 ?>
 <section class="accueil-infolettres" aria-labelledby="accueil-infolettres-titre"><?php // La section ; les lecteurs d'écran l'annoncent avec le titre h2. ?>
 <div class="accueil-infolettres__intro">
 	<h2 id="accueil-infolettres-titre" class="accueil-infolettres__titre">Infolettres</h2><?php // Titre de la section. ?>
-	<p>Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque faucibus ex sapien </p><?php // Texte d'intro (à remplacer par le vrai texte). ?>
+	<?php if ( $intro_infolettres ) : // Vérifie que le texte d'intro a été rempli dans l'admin. ?>
+		<p><?php echo esc_html( $intro_infolettres ); ?></p><?php // Texte d'intro ; esc_html() neutralise le HTML tapé. ?>
+	<?php endif; // Fin du « si le texte d'intro est rempli ». ?>
 </div>
 	<?php if ( $requete_infolettres->have_posts() ) : // Vérifie qu'il y a au moins une infolettre avant d'afficher la carte. ?>
 		<?php while ( $requete_infolettres->have_posts() ) : // Début de la boucle : un seul tour, puisque la requête garde une seule infolettre. ?>
@@ -41,7 +44,7 @@ $lien_toutes_infolettres = get_post_type_archive_link( 'infolettre' ); // Adress
 						<li><?php echo esc_html( $sujet ); ?></li><?php // Un sujet. ?>
 					<?php endforeach; // Fin de la boucle des sujets. ?>
 				</ul><?php // Fin de la liste des sujets. ?>
-				<a class="bouton accueil-infolettres__bouton carte__bouton" href="<?php echo esc_url( $champs['infolettre_lien'] ); ?>">Voir page<span class="screen-reader-text"> : infolettre du<?php echo esc_html( get_the_date( 'j F Y' ) ); ?></span></a><?php // Lien vers l'infolettre complète sur Sway ; le texte caché dit au lecteur d'écran quelle infolettre il ouvre. ?>
+				<a class="bouton accueil-infolettres__bouton carte__bouton" href="<?php echo esc_url( $champs['infolettre_lien'] ); ?>">Voir page<span class="screen-reader-text"> : infolettre du <?php echo esc_html( get_the_date( 'j F Y' ) ); ?></span></a><?php // Lien vers l'infolettre complète sur Sway ; le texte caché dit au lecteur d'écran quelle infolettre il ouvre. ?>
 			</article><?php // Fin de la carte. ?>
 		<?php endwhile; // Fin de la boucle. ?>
 		<?php wp_reset_postdata(); // Remet la page dans son état normal après la boucle. ?>

@@ -16,10 +16,14 @@ $requete_actualites = new WP_Query( [
 	'posts_per_page' => 10,          // 10 cartes au maximum.
 	'no_found_rows'  => true,        // Pas de pagination ici : WordPress n'a pas besoin de compter le total.
 ] );
+
+$intro_actualites = sppcm_champs_accueil()['actualites_intro'] ?? ''; // Texte d'intro écrit dans l'admin (page d'accueil, champ actualites_intro) ; vide s'il n'est pas rempli.
 ?>
 <section class="accueil-actualites" aria-labelledby="accueil-actualites-titre"><?php // La section ; les lecteurs d'écran l'annoncent avec le titre h2. ?>
 	<h2 id="accueil-actualites-titre" class="accueil-actualites__titre">Actualités</h2><?php // Titre de la section. ?>
-	<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt </p><?php // Texte d'intro (à remplacer par le vrai texte). ?>
+	<?php if ( $intro_actualites ) : // Vérifie que le texte d'intro a été rempli dans l'admin. ?>
+		<p><?php echo esc_html( $intro_actualites ); ?></p><?php // Texte d'intro ; esc_html() neutralise le HTML tapé. ?>
+	<?php endif; // Fin du « si le texte d'intro est rempli ». ?>
 	
 	<?php if ( $requete_actualites->have_posts() ) : // Vérifie qu'il y a au moins une nouvelle avant d'afficher les cartes. ?>
 		<div class="accueil-actualites__liste" data-js-component="Carrousel" tabindex="0" aria-label="Carrousel des actualités"><?php // Rangée de cartes ; le JavaScript Carrousel la fera défiler. ?>
