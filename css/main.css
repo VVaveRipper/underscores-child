@@ -282,8 +282,18 @@ img {
  * déjà importé) ne sera PAS compilé et n'aura aucun effet sur le site.
  */
 .site-header {
+  position: relative;
+  z-index: 10;
+}
+
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   background-color: var(--couleur-bordeaux-fond-secondaire);
   clip-path: polygon(0 0, 100% 0%, 100% 100%, 50% 80%, 0 100%);
+  pointer-events: none;
 }
 
 .header-background {
@@ -387,7 +397,7 @@ img {
     display: flex;
     margin-left: auto;
   }
-  .header-navigation-right ul {
+  .header-navigation-right > ul {
     display: flex;
     align-items: center;
     gap: 2rem;
@@ -395,10 +405,48 @@ img {
     padding: 0;
     list-style: none;
   }
+  .header-navigation-right li {
+    position: relative;
+    list-style: none;
+  }
   .header-navigation-right a {
+    display: block;
     color: #fff;
     text-decoration: none;
     white-space: nowrap;
+  }
+  .header-navigation-right > ul > li > a {
+    padding: 1rem 0;
+  }
+  .header-navigation-right .menu-item-has-children > a::after {
+    content: "";
+    display: inline-block;
+    width: 0.45rem;
+    height: 0.45rem;
+    margin: 0 0 0.2rem 0.5rem;
+    border-right: 2px solid #fff;
+    border-bottom: 2px solid #fff;
+    transform: rotate(45deg);
+  }
+  .header-navigation-right .sub-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 16rem;
+    margin: 0;
+    padding: 0.5rem 0;
+    background-color: var(--couleur-bordeaux-fonce);
+  }
+  .header-navigation-right .sub-menu a {
+    padding: 0.75rem 1rem;
+  }
+  .header-navigation-right .sub-menu a:hover,
+  .header-navigation-right > ul > li > a:hover {
+    color: var(--couleur-accent);
+  }
+  .header-navigation-right .menu-item-has-children:hover > .sub-menu {
+    display: block;
   }
 }
 .site-main {
