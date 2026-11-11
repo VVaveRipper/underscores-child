@@ -1060,7 +1060,11 @@ img {
 .accueil-actualites__liste__inner {
   display: flex;
   flex-direction: row;
-  gap: 40px;
+}
+
+.carte {
+  margin: auto 20px;
+  user-select: none;
 }
 
 .line {
@@ -1127,7 +1131,6 @@ img {
   border-radius: 42px 0;
   background: white;
   width: 342px;
-  height: 375px;
   position: relative;
   display: flex;
   align-self: center;
@@ -1188,7 +1191,6 @@ img {
   }
   .accueil-infolettres article {
     width: 684px;
-    height: 562.5px;
     margin-top: 50px;
     padding: 20px 75px;
   }
