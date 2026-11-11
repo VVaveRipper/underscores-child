@@ -4,7 +4,8 @@
 // Gabarit : template-parts/accueil/hero.php
 
 .accueil-hero {
-    background-image: linear-gradient(rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.2)), url("../images/images-SPPCM/greve-4.jpg"); // Image de secours voilée de blanc à 20 %, visible seulement s'il n'y a aucune diapositive dans l'admin.
+    background-image: linear-gradient(color-mix(in srgb, var(--couleur-creme) 28%, transparent), color-mix(in srgb, var(--couleur-creme) 28%, transparent)), url("../images/images-SPPCM/greve-4.jpg"); // Image de secours sous un voile crème à 28 % (le même que sur les diapositives), visible seulement s'il n'y a aucune diapositive dans l'admin.
+    background-size: cover; // L'image de secours remplit tout le héro, sans être déformée.
     background-position: center; // Centre l'image de secours dans le héro.
     width: 100%;                 // Le héro prend toute la largeur de la page.
     height: 650px;               // Hauteur du héro sur mobile.
@@ -20,6 +21,13 @@
     margin: 0;          // Retire la marge par défaut d'une liste.
     padding: 0;         // Retire le retrait par défaut d'une liste.
     list-style: none;   // Retire les puces.
+}
+
+.accueil-hero__diapositives::after {
+    content: "";                                                               // Élément décoratif vide, ajouté après les photos.
+    position: absolute;                                                        // Placé par rapport à la liste des photos.
+    inset: 0;                                                                  // Couvre toutes les photos.
+    background-color: color-mix(in srgb, var(--couleur-creme) 28%, transparent); // Voile crème à 28 %, comme dans la maquette : il adoucit la photo sous les formes.
 }
 
 .accueil-hero__diapositive {
@@ -60,28 +68,29 @@
     width: 100%;               // Le bloc prend toute la largeur du héro.
 }
 
+// Formes décoratives : positions reprises du groupe « déco » de la maquette mobile (Figma, page Design 2).
+// Pourcentages calculés sur le héro de la maquette : x sur 402 px de large, y sur 650 px de haut.
+
 .vec-hero-1 {
-    position: absolute;                                  // Sort la forme du flux pour la poser par-dessus le héro.
-    background-color: #ff790caf;                         // Orange semi-transparent : les deux derniers caractères (af) règlent la transparence.
-    width: 100%;                                         // La forme couvre toute la largeur du héro.
-    height: 100%;                                        // La forme couvre toute la hauteur du héro.
-    clip-path: polygon(100% 78%, 100% 100%, 0 100%, 0 0); // Découpe la forme : seuls les coins listés (x y) délimitent la partie visible.
+    position: absolute;                                                               // Sort la forme du flux pour la poser par-dessus les photos.
+    inset: 0;                                                                         // La forme couvre tout le héro ; clip-path n'en garde qu'une partie.
+    background-color: color-mix(in srgb, var(--couleur-orange-vif) 82%, transparent); // Orange vif à 82 %, comme dans la maquette.
+    clip-path: polygon(0 34%, 100% 101.6%, 0 101.6%);                                // Triangle orange en bas à gauche : part du tiers de la hauteur à gauche et descend jusqu'au coin bas droit.
 }
 
 .vec-hero-2 {
-    position: absolute;                                             // Sort la forme du flux pour la poser par-dessus le héro.
-    background-color: rgba(255, 200, 0, 0.388);                     // Jaune à 39 % d'opacité.
-    width: 100%;                                                    // La forme couvre toute la largeur du héro.
-    height: 100%;                                                   // La forme couvre toute la hauteur du héro.
-    clip-path: polygon(73% 47%, 100% 57%, 100% 100%, 0 100%, 0 55%); // Découpe la forme jaune à partir de ces cinq coins.
+    position: absolute;                                                                   // Sort la forme du flux pour la poser par-dessus les photos.
+    inset: 0;                                                                             // La forme couvre tout le héro ; clip-path n'en garde qu'une partie.
+    background-color: color-mix(in srgb, var(--couleur-jaune-interactif) 47%, transparent); // Jaune à 47 % : la photo reste visible dessous.
+    clip-path: polygon(0 74.8%, 82.7% 66.5%, 100% 91.1%, 100% 100%, 0 100%);             // Bande jaune en bas, avec une pointe vers le haut aux quatre cinquièmes de la largeur.
 }
 
 .vec-hero-3 {
-    position: absolute;                         // Sort la forme du flux pour la poser par-dessus le héro.
-    background-color: rgba(255, 0, 0, 0.397);   // Rouge à 40 % d'opacité.
-    width: 100%;                                // La forme couvre toute la largeur du héro.
-    height: 100%;                               // La forme couvre toute la hauteur du héro.
-    clip-path: polygon(28% 0, 19% 59%, 100% 0); // Découpe un triangle rouge à partir de ces trois coins.
+    position: absolute;                                                                                                       // Sort la forme du flux pour la poser par-dessus les photos.
+    inset: 0;                                                                                                                 // La forme couvre tout le héro ; clip-path n'en garde qu'une partie.
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='26' viewBox='0 0 16 26'%3E%3Cpath d='M3.5 22.5 12.5 3.5' stroke='%23ff3d2e' stroke-width='5' stroke-linecap='round' opacity='.56'/%3E%3C/svg%3E"); // Petit tiret rouge arrondi (#ff3d2e, le rouge primaire, à 56 %), dessiné en SVG : il imite les hachures de la maquette.
+    background-size: 16px 26px; // Le tiret se répète tous les 16 px en largeur et 26 px en hauteur.
+    clip-path: polygon(34% 0, 100% 0, 100% 10.7%, 5% 48.9%);                                                                 // Forme rouge qui part du haut à droite et pointe vers le bas à gauche.
 }
 
 .accueil-hero__boutons {
@@ -227,7 +236,15 @@
         padding: 10%; // Marge intérieure de 10 % de chaque côté, en bas aussi.
     }
 
-    .vec-3 {
-        clip-path: polygon(40% 0, 31% 35%, 100% 0); // Triangle rouge redessiné pour l'écran large.
+    .vec-hero-1 {
+        clip-path: polygon(0 10%, 80% 101.6%, 0 101.6%); // Sur écran large, le triangle orange monte plus haut à gauche pour passer sous le titre, et s'arrête aux quatre cinquièmes de la largeur.
+    }
+
+    .vec-hero-2 {
+        clip-path: polygon(0 80%, 70% 62%, 100% 88%, 100% 100%, 0 100%); // Bande jaune plus basse et plus étirée, à l'échelle de l'écran large.
+    }
+
+    .vec-hero-3 {
+        clip-path: polygon(50% 0, 100% 0, 100% 14%, 28% 52%); // Forme rouge recentrée vers la droite : elle ne couvre plus tout le haut de la photo.
     }
 }
