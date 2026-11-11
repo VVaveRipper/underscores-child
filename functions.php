@@ -49,6 +49,20 @@ add_action( 'wp_enqueue_scripts', 'underscores_child_scripts' );
 
 
 /**
+ * Le menu est affiché deux fois dans header.php (barre desktop et panneau mobile).
+ * WordPress donne le même id (menu-item-12…) aux éléments des deux listes : on le retire
+ * dans le panneau mobile pour éviter les id en double.
+ */
+function underscores_child_retirer_id_menu_mobile( $id, $item, $args ) {
+    if ( isset( $args->menu_id ) && 'primary-menu-mobile' === $args->menu_id ) {
+        return '';
+    }
+    return $id;
+}
+add_filter( 'nav_menu_item_id', 'underscores_child_retirer_id_menu_mobile', 10, 3 );
+
+
+/**
  * [ALTERNATIVE — désactivée] Enregistre et charge main.js via l'API classique wp_enqueue_script().
  *
  * À utiliser pour les équipes qui écrivent leur JS en procédural plutôt qu'en orienté objet
