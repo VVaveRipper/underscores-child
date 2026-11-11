@@ -48,7 +48,11 @@
 .accueil-actualites__liste__inner {
     display: flex;
     flex-direction: row;
-    gap: 40px;
+}
+
+.carte {
+    margin: auto 20px;
+    user-select: none;
 }
 
 // DECO //
