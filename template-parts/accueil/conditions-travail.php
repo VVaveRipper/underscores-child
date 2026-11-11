@@ -20,10 +20,11 @@
             <button>Voir page -></button>
         </div>
 
-        <img class="accueil-conditions-travail-sideImage" src="<?php 
+        <!-- <img class="accueil-conditions-travail-sideImage" src="<?php 
             echo esc_url( get_stylesheet_directory_uri() . 
             '/images/images-SPPCM/greve-5.jpg' ); 
-        ?>" alt="">
+        ?>" alt=""> -->
+        <div class="accueil-conditions-travail-sideImage"></div>
         <?php // Photo de la section ; get_stylesheet_directory_uri() donne l'adresse du dossier du thème enfant. alt vide : image décorative. ?>
     </div>
 </section>
