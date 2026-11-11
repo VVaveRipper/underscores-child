@@ -736,7 +736,6 @@ img {
   outline-offset: 2px;
 }
 
-/* Accueil — Héro */
 .accueil-hero {
   background-image: linear-gradient(rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.2)), url("../images/images-SPPCM/greve-4.jpg");
   background-position: center;
@@ -744,6 +743,31 @@ img {
   height: 650px;
   display: flex;
   position: relative;
+  overflow: hidden;
+}
+
+.accueil-hero__diapositives {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.accueil-hero__diapositive {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+.accueil-hero__diapositive.est-active {
+  opacity: 1;
+}
+
+.accueil-hero__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .accueil-hero__titre {
@@ -767,7 +791,7 @@ img {
   width: 100%;
 }
 
-.vec-1 {
+.vec-hero-1 {
   position: absolute;
   background-color: rgba(255, 121, 12, 0.6862745098);
   width: 100%;
@@ -775,7 +799,7 @@ img {
   clip-path: polygon(100% 78%, 100% 100%, 0 100%, 0 0);
 }
 
-.vec-2 {
+.vec-hero-2 {
   position: absolute;
   background-color: rgba(255, 200, 0, 0.388);
   width: 100%;
@@ -783,7 +807,7 @@ img {
   clip-path: polygon(73% 47%, 100% 57%, 100% 100%, 0 100%, 0 55%);
 }
 
-.vec-3 {
+.vec-hero-3 {
   position: absolute;
   background-color: rgba(255, 0, 0, 0.397);
   width: 100%;
@@ -792,14 +816,19 @@ img {
 }
 
 .accueil-hero__boutons {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: 100px;
   height: 36px;
   background-color: var(--couleur-jaune-interactif);
+  color: var(--couleur-noir-texte);
   font-size: 14px;
   border-radius: 22px;
   border: none;
   font-weight: 700;
   text-align: center;
+  text-decoration: none;
 }
 
 .accueil-hero__boutons:hover {
@@ -818,26 +847,94 @@ img {
   margin-bottom: 15px;
 }
 
+.slide-dots {
+  text-align: center;
+  z-index: 1;
+}
+
 .dot {
-  cursor: pointer;
   height: 15px;
   width: 15px;
   margin: 0 2px;
   background-color: var(--couleur-blanc-fond-principal);
   border-radius: 50%;
   display: inline-block;
+  opacity: 0.5;
 }
 
-.slide-dots {
-  text-align: center;
+.dot.est-active {
+  opacity: 1;
+}
+
+.accueil-hero__fleche {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
   z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background-color: color-mix(in srgb, var(--couleur-noir-texte) 40%, transparent);
+  color: var(--couleur-blanc-fond-principal);
+  cursor: pointer;
 }
 
+.accueil-hero__fleche:hover {
+  background-color: color-mix(in srgb, var(--couleur-noir-texte) 70%, transparent);
+}
+
+.accueil-hero__fleche--precedente {
+  left: var(--espace-8);
+}
+
+.accueil-hero__fleche--suivante {
+  right: var(--espace-8);
+}
+
+.accueil-hero__icone {
+  display: block;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (hover: hover) {
+  .accueil-hero__fleche {
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+  .accueil-hero:hover .accueil-hero__fleche,
+  .accueil-hero:focus-within .accueil-hero__fleche {
+    opacity: 1;
+  }
+}
+.accueil-hero__fleche:focus-visible,
+.accueil-hero__boutons:focus-visible {
+  outline: var(--epaisseur-focus) solid var(--couleur-focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .accueil-hero__diapositive,
+  .accueil-hero__fleche {
+    transition: none;
+  }
+}
 @media (min-width: 768px) {
   .accueil-hero__carrousel {
     width: 100%;
     padding: 5%;
     padding-bottom: 20%;
+    padding-left: max(5%, var(--espace-8) + 36px + var(--espace-16));
   }
   .accueil-hero__titre {
     width: 50%;
@@ -1046,7 +1143,96 @@ img {
   }
 }
 /* Accueil — Conditions de travail */
+.accueil-conditions-travail {
+  display: flex;
+  flex-direction: column;
+  z-index: 1;
+}
+
+.accueil-conditions-travail__titre {
+  padding-left: 10%;
+  text-decoration: underline;
+}
+
+.accueil-conditions-travail-contenu {
+  display: flex;
+  padding-left: 5%;
+}
+
+.accueil-conditions-travail-textes {
+  margin-top: 5%;
+}
+
+.accueil-conditions-travail-textes button {
+  background-color: var(--couleur-jaune-interactif);
+  border: 0;
+  border-radius: 22px;
+  font-weight: bold;
+}
+
+.accueil-conditions-travail-sideImage {
+  clip-path: polygon(21% 0, 100% 21%, 100% 100%, 0 100%, 34% 46%);
+  width: 60%;
+}
+
 /* Accueil — Qui nous représentons */
+.accueil-qui-nous-representons {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 20%;
+  z-index: 0;
+}
+
+.accueil-qui-nous-representons__titre {
+  padding-left: 10%;
+  text-decoration: underline;
+  margin-top: 25%;
+}
+
+.accueil-qui-nous-representons-contenu {
+  display: flex;
+  padding-right: 5%;
+}
+
+.accueil-qui-nous-representons-textes {
+  margin-top: 10%;
+}
+
+.accueil-qui-nous-representons-textes button {
+  background-color: var(--couleur-jaune-interactif);
+  border: 0;
+  border-radius: 22px;
+  font-weight: bold;
+}
+
+.accueil-qui-nous-representons-sideImage {
+  clip-path: polygon(0 0, 76% 18%, 90% 74%, 0% 100%);
+  width: 60%;
+}
+
+.vec-Apropos-1 {
+  position: absolute;
+  background-color: #FFAF40;
+  width: 100%;
+  height: 110%;
+  clip-path: polygon(0 0, 100% 14%, 100% 100%, 0 89%);
+  z-index: -2;
+}
+
+.vec-Apropos-2 {
+  position: absolute;
+  background-color: var(--couleur-rouge-primaire);
+  width: 100%;
+  height: 115%;
+  clip-path: polygon(0 8%, 100% 17%, 100% 88%, 0 83%);
+  z-index: -1;
+}
+
+@media (min-width: 768px) {
+  .accueil-qui-nous-representons {
+    background-color: pink;
+  }
+}
 /* Accueil — Nos associés */
 .accueil-associes {
   padding: var(--espace-sections) var(--grille-marge) 0;
