@@ -42,7 +42,7 @@
     border: 0;
     background: none;
     border: none;
-    // cursor: pointer;
+    cursor: pointer;
     filter: invert(100%) sepia(100%) saturate(1352%) hue-rotate(0deg) brightness(500%) contrast(500%);
 }
 
@@ -52,10 +52,33 @@
     z-index: 0;
 }
 
+// Boutons au-dessus du panneau : le X reste cliquable quand le menu est ouvert.
 .header-actions {
+    position: relative;
+    z-index: 3;
     display: flex;
     align-items: center;
     gap: 1.5rem;
+}
+
+// Burger quand le menu est fermé, X quand il est ouvert (état lu dans aria-expanded par js/Navigation.js).
+.site-header .menu-toggle .burger-fermer {
+    display: none;
+}
+
+.site-header .menu-toggle[aria-expanded="true"] {
+    .burger-menu {
+        display: none;
+    }
+
+    .burger-fermer {
+        display: block;
+    }
+}
+
+// Menu ouvert : le X remplace la loupe (la recherche est dans le panneau), sa place est conservée.
+.site-header.menu-ouvert .search-toggle {
+    visibility: hidden;
 }
 
 .site-header .search-toggle {
@@ -64,6 +87,7 @@
     padding: 0;
     border: none;
     background: transparent;
+    cursor: pointer;
 }
 
 .site-header .search-toggle img {
@@ -110,7 +134,157 @@ display: none;
     z-index: 1;
 }
 
+// Panneau du menu (mobile et tablette) : glisse depuis le haut de l'écran.
+// Fermé : remonté hors écran et caché (visibility, pour qu'il ne reçoive plus le focus clavier).
+.menu-panneau {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    box-sizing: border-box;
+    width: 100%;
+    max-height: 100dvh;
+    padding: 8rem 2rem 6rem;
+    overflow-y: auto;
+    background-color: var(--couleur-bordeaux-fonce);
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 3rem), 50% 100%, 0 calc(100% - 3rem));
+    // transform: translateY(-100%);
+    visibility: hidden;
+    transition: transform 0.35s ease, visibility 0s linear 0.35s;
+}
+
+// Ouvert : le panneau descend ; visibility passe à visible tout de suite pour que le champ puisse recevoir le focus.
+.menu-ouvert .menu-panneau {
+    transform: translateY(0);
+    visibility: visible;
+    transition: transform 0.35s ease, visibility 0s;
+}
+
+.main-navigation,
+.recherche {
+    max-width: 40rem;
+    margin-inline: auto;
+}
+
+.main-navigation {
+    // Le thème parent cache les listes sous 600 px et les met en ligne au-delà : on les remet en colonne.
+    ul {
+        display: block;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    // Une ligne par lien, soulignée d'un trait fin ; la flèche du sous-menu est à droite.
+    > ul > li {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        margin-bottom: 1.75rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.7);
+    }
+
+    a {
+        flex: 1;
+        color: #fff;
+        font-size: 1.125rem;
+        font-weight: var(--graisse-grasse);
+        text-decoration: none;
+    }
+
+    a:hover,
+    a:focus-visible {
+        color: var(--couleur-accent);
+    }
+
+    // Sous-menu fermé tant que sa flèche n'est pas aria-expanded="true".
+    .sub-menu {
+        display: none;
+        position: static;          // Le thème parent le place en absolu, flottant, hors écran.
+        float: none;
+        flex-basis: 100%;
+        padding: 0.75rem 0 0 1rem;
+        box-shadow: none;
+
+        a {
+            width: auto;
+            display: block;
+            padding: 0.5rem 0;
+            font-size: 1rem;
+            font-weight: var(--graisse-normale);
+        }
+    }
+}
+
+.sous-menu-bouton {
+    display: flex;
+    padding: 0.25rem 0 0.25rem 0.5rem;
+    border: 0;
+    background: none;
+    color: #fff;
+    cursor: pointer;
+
+    svg {
+        transition: transform 0.25s ease;
+    }
+}
+
+.menu-panneau {
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible {
+        outline: var(--epaisseur-focus) solid var(--couleur-accent);
+        outline-offset: 2px;
+    }
+}
+
+// .recherche devant : plus spécifique que le style input[type="search"] du thème parent.
+.recherche .recherche__champ {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0.75rem;
+    border: 0;
+    border-radius: 0.25rem;
+    background-color: #fff;
+    color: var(--couleur-noir-texte);
+    font-family: var(--police-texte);
+    font-size: var(--taille-paragraphe);
+
+    &::placeholder {
+        color: #767676;
+    }
+}
+
+.recherche {
+    margin-top: 2.5rem;
+}
+
 @media (min-width: $desktop) {
+    // Au format desktop, le panneau ne sert qu'à afficher la recherche sous la loupe (classe .recherche-ouverte).
+    .menu-panneau {
+        top: 100%;
+        left: auto;
+        right: 4rem;
+        width: 22rem;
+        max-height: none;
+        padding: 1rem;
+        overflow: visible;
+        clip-path: none;
+        transform: none;
+        visibility: visible;
+        transition: none;
+        display: none;
+    }
+
+    .recherche-ouverte .menu-panneau {
+        display: block;
+    }
+
+    .recherche {
+        margin-top: 0;
+    }
+
     // Une seule rangée : logo + loupe à gauche, navigation à droite.
     .header-contenu {
         display: flex;
@@ -226,9 +400,10 @@ display: none;
             transition-delay: 0s;                                   // À l'ouverture, visibility change tout de suite.
         }
 
-        > ul > li:last-child > .sub-menu {
-            right: calc(var(--espace-16) * -1);                     // Le dernier sous-menu s'aligne à droite de son lien.
-            left: auto;                                             // Annule l'alignement à gauche : il ne sort pas de l'écran.
+        > ul > li:last-child > .sub-menu,
+        > ul > li:nth-last-child(2) > .sub-menu {
+            right: calc(var(--espace-16) * -1);                     // Les deux derniers sous-menus s'alignent à droite de leur lien.
+            left: auto;                                             // Annule l'alignement à gauche : ils ne sortent pas de l'écran.
         }
 
         .sub-menu a {
@@ -256,6 +431,8 @@ display: none;
         }
 
     }
+
+    
 }
 
 // .header-background {
