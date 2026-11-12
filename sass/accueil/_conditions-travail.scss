@@ -42,6 +42,10 @@
 }
 
 @media (min-width: rupture.$tablette) {
+    .accueil-conditions-travail-sideImage {
+        height: 500px;     // En tablette, l'image prend une hauteur fixe de 500 px.
+        object-fit: cover; // La photo est recadrée pour remplir ce cadre, sans être déformée.
+    }
 }
 
 @media (min-width: rupture.$desktop) {
