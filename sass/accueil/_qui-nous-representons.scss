@@ -58,6 +58,10 @@
 }
 
 @media (min-width: rupture.$tablette) {
+    .accueil-qui-nous-representons-sideImage {
+        height: 450px;     // En tablette, l'image prend une hauteur fixe de 450 px.
+        object-fit: cover; // La photo est recadrée pour remplir ce cadre, sans être déformée.
+    }
 }
 
 @media (min-width: rupture.$desktop) {
