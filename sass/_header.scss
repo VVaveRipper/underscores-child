@@ -1,10 +1,20 @@
 @use './settings/colors' as *;
+@use './settings/points-de-rupture' as *;
 
 
 .site-header {
-    // position: relative;
+    position: relative;
+    z-index: 10;
+}
+
+.site-header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
     background-color: var(--couleur-bordeaux-fond-secondaire);
     clip-path: polygon(0 0, 100% 0%, 100% 100%, 50% 80%, 0 100%);
+    pointer-events: none;
 }
 
 .header-background {
@@ -65,13 +75,13 @@
     display: flex;  
     align-items: center;
     justify-content: space-around;
-    gap: 6rem;
+    gap: 10%;
     min-height: 8rem;
     // background-image: url('../images/cropped-sppcm_logo_rgb.png');
     // background-size: 8rem;
     background-repeat: no-repeat;
     background-position: left center;
-    z-index: 0;
+    // padding: 10%;
 }
 
 .site-branding .site-logo {
@@ -84,6 +94,168 @@
 
 .menu-menu-principal-container {
 display: none;
+}
+
+// Navigation de droite : cachée en mobile (et tablette), visible à partir du format desktop.
+.header-navigation-right {
+    display: none;
+}
+
+.header-navigation-menu {
+    position: absolute;
+    background-color: var(--couleur-bordeaux-fonce);
+    height: 12rem;
+    top: 8rem;
+    clip-path: polygon(0% 0%, 100% 0, 100% 35%, 50% 50%, 0 35%);
+    z-index: 1;
+}
+
+@media (min-width: $desktop) {
+    // Une seule rangée : logo + loupe à gauche, navigation à droite.
+    .header-contenu {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 4rem;
+        padding: 0 4rem;
+    }
+
+    .header-navigation-menu {
+        display: none;
+    }
+
+    .site-branding {
+        flex: 0 0 auto;
+        justify-content: flex-start;
+        gap: 3rem;
+    }
+
+    // Le menu mobile (burger) n'est pas utilisé au format desktop, seule la loupe reste.
+    .site-header .menu-toggle,
+    .main-navigation {
+        display: none;
+    }
+
+    .header-navigation-right {
+        display: flex;
+        margin-left: auto;
+
+        > ul {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        li {
+            position: relative;
+            list-style: none;
+        }
+
+        a {
+            display: block;
+            color: #fff;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        > ul > li > a {
+            padding: 1rem 0;
+        }
+
+        .menu-item-has-children > a::after {
+            content: "";                                            // Élément vide qui dessine la flèche.
+            display: inline-block;                                  // Se place sur la ligne, à droite du texte.
+            width: 0.45rem;                                         // Largeur de la flèche.
+            height: 0.45rem;                                        // Hauteur de la flèche.
+            margin: 0 0 0.2rem 0.5rem;                              // Espace à gauche du texte, petit décalage vers le haut.
+            border-right: 2px solid currentColor;                   // Côté droit du chevron, de la couleur du texte (blanc, puis jaune au survol).
+            border-bottom: 2px solid currentColor;                  // Côté bas du chevron, de la même couleur.
+            transform: translateY(0) rotate(45deg);                 // Carré tourné de 45° : un chevron qui pointe vers le bas.
+            transition: transform 0.2s;                             // La flèche tourne en douceur à l'ouverture.
+        }
+
+        > ul > li > a:hover,
+        .menu-item-has-children:hover > a,
+        .menu-item-has-children:focus-within > a,
+        .current-menu-item > a,
+        .current-menu-ancestor > a {
+            color: var(--couleur-accent);                           // Jaune : lien survolé, sous-menu ouvert, ou page (ou section) où l'on se trouve.
+        }
+
+        .menu-item-has-children:hover > a::after,
+        .menu-item-has-children:focus-within > a::after {
+            transform: translateY(0.2rem) rotate(225deg);           // La flèche pointe vers le haut quand le sous-menu est ouvert.
+        }
+
+        .sub-menu {
+            position: absolute;                                     // Le sous-menu flotte par-dessus la page.
+            top: calc(100% + var(--espace-8));                      // 8 px sous le lien parent.
+            left: calc(var(--espace-16) * -1);                      // Recule de 16 px : le texte des sous-liens s'aligne sur celui du lien parent.
+            z-index: 20;                                            // Passe par-dessus le héro.
+            min-width: 16rem;                                       // Assez large pour les titres longs.
+            margin: 0;                                              // Retire la marge par défaut d'une liste.
+            padding: var(--espace-8);                               // 8 px autour des sous-liens.
+            list-style: none;                                       // Retire les puces.
+            border-top: 3px solid var(--couleur-accent);            // Trait jaune en haut, la couleur interactive du site.
+            border-radius: 0 0 var(--rayon-tuile) var(--rayon-tuile); // Coins du bas arrondis.
+            background-color: var(--couleur-bordeaux-fonce);        // Fond bordeaux foncé.
+            box-shadow: 0 12px 24px color-mix(in srgb, var(--couleur-noir-texte) 35%, transparent); // Ombre douce qui détache le sous-menu de la photo du héro.
+            opacity: 0;                                             // Invisible au départ.
+            visibility: hidden;                                     // Caché aussi pour le clavier et les lecteurs d'écran.
+            transform: translateY(-0.5rem);                         // Un peu remonté : il glisse vers le bas en s'ouvrant.
+            transition: opacity 0.2s, transform 0.2s, visibility 0s 0.2s; // Fondu et glissement ; visibility attend la fin du fondu avant de cacher.
+        }
+
+        .sub-menu::before {
+            content: "";                                            // Bande invisible.
+            position: absolute;                                     // Placée par rapport au sous-menu.
+            top: calc(var(--espace-8) * -1 - 3px);                  // Remonte jusqu'au lien parent, au-dessus du trait jaune.
+            right: 0;                                               // Bord droit du sous-menu.
+            left: 0;                                                // Bord gauche du sous-menu.
+            height: calc(var(--espace-8) + 3px);                    // Couvre l'espace entre le lien et le sous-menu : la souris peut descendre sans le fermer.
+        }
+
+        .menu-item-has-children:hover > .sub-menu,
+        .menu-item-has-children:focus-within > .sub-menu {
+            opacity: 1;                                             // Visible.
+            visibility: visible;                                    // Accessible au clavier.
+            transform: translateY(0);                               // Reprend sa place.
+            transition-delay: 0s;                                   // À l'ouverture, visibility change tout de suite.
+        }
+
+        > ul > li:last-child > .sub-menu {
+            right: calc(var(--espace-16) * -1);                     // Le dernier sous-menu s'aligne à droite de son lien.
+            left: auto;                                             // Annule l'alignement à gauche : il ne sort pas de l'écran.
+        }
+
+        .sub-menu a {
+            padding: var(--espace-8) var(--espace-16);              // Zone cliquable confortable autour de chaque sous-lien.
+            border-radius: var(--rayon-liste);                      // Coins arrondis de 6 px sur la ligne survolée.
+            white-space: normal;                                    // Un titre long passe à la ligne au lieu de dépasser.
+        }
+
+        .sub-menu a:hover,
+        .sub-menu a:focus-visible {
+            background-color: color-mix(in srgb, var(--couleur-blanc-fond-principal) 10%, transparent); // Fond un peu plus clair sur la ligne survolée ou choisie au clavier.
+            color: var(--couleur-accent);                           // Texte jaune.
+        }
+
+        a:focus-visible {
+            outline: var(--epaisseur-focus) solid var(--couleur-accent); // Contour jaune au clavier : le bordeaux habituel ne se verrait pas sur ce fond.
+            outline-offset: 2px;                                    // Décale ce contour de 2 px.
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .sub-menu,
+            .menu-item-has-children > a::after {
+                transition: none;                                   // Pas d'animation si la personne a demandé moins de mouvement.
+            }
+        }
+
+    }
 }
 
 // .header-background {

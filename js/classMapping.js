@@ -1,6 +1,6 @@
 import { Test } from './Test.js'; // Importe la classe Test.
 import { Navigation } from './Navigation.js'; // Importe la classe du menu de l'en-tête.
-import { Carrousel } from './Diaporama.js'; // Importe la classe qui fait défiler les cartes d'actualités.
+import { Carrousel } from './Carrousel.js'; // Importe la classe qui fait défiler les cartes d'actualités.
 import { Diaporama } from './Diaporama.js'; // Importe la classe qui fait défiler les photos du héro.
 
 
