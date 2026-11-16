@@ -1196,7 +1196,7 @@ img {
   display: flex;
   flex-direction: row;
   position: relative;
-  margin: var(--espace-titre-bloc) var(--grille-marge) 0;
+  margin: var(--espace-titre-bloc) 0;
   overflow: hidden;
   cursor: grab;
 }
@@ -1308,7 +1308,7 @@ img {
 
 #vec-orange {
   position: absolute;
-  bottom: 0;
+  bottom: 22px;
   left: 0;
   clip-path: polygon(0 0, 0% 100%, 100% 43%);
   background-color: var(--couleur-orange-doux);
@@ -1322,8 +1322,8 @@ img {
   bottom: 0;
   left: 0;
   background-color: var(--couleur-orange-clair);
-  clip-path: polygon(0 calc(100% - 40px), 100% calc(100% - var(--biais-infolettres) - 40px), 100% 100%, 0% 100%);
-  height: calc(var(--biais-infolettres) + 40px);
+  clip-path: polygon(0% 83%, 100% 0%, 100% 100%, 0% 102%);
+  height: calc(var(--biais-infolettres) + 78px);
 }
 
 @media (min-width: 768px) {
@@ -1353,6 +1353,10 @@ img {
   }
   #vec-orange {
     height: 140px;
+    bottom: 0;
+  }
+  #vec-jaune {
+    height: calc(var(--biais-infolettres) + 100px);
   }
 }
 /* Accueil — Conditions de travail */
