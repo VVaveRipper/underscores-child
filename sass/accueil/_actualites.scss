@@ -32,7 +32,7 @@
     display: flex;
     flex-direction: row;
     position: relative;
-    margin: var(--espace-titre-bloc) var(--grille-marge) 0; // 24 px sous le texte d'intro ; la marge de la grille à gauche et à droite (30 px en mobile et en tablette, 75 px en desktop).
+    margin: var(--espace-titre-bloc) 0; // 24 px sous le texte d'intro ; la marge de la grille à gauche et à droite (30 px en mobile et en tablette, 75 px en desktop).
     overflow: hidden; // Coupe les cartes au bord des marges : le carrousel reste aligné sur le titre, avec un espace de chaque côté.
     cursor: grab;
 

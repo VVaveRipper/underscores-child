@@ -75,7 +75,7 @@
 // DECO //
 #vec-orange {
     position: absolute; // Posée sur la section, sans prendre de place dans le contenu.
-    bottom: 0; // Collée au bas de la section.
+    bottom: 22px; // Collée au bas de la section.
     left: 0; // Collée au bord gauche.
     clip-path: polygon(0 0, 0% 100%, 100% 43%); // Triangle : la pointe de droite est à 43 % de la hauteur.
     background-color: var(--couleur-orange-doux);
@@ -89,8 +89,8 @@
     bottom: 0; // Collée au bas de la section.
     left: 0; // Collée au bord gauche.
     background-color: var(--couleur-orange-clair);
-    clip-path: polygon(0 calc(100% - 40px), 100% calc(100% - var(--biais-infolettres) - 40px), 100% 100%, 0% 100%); // Bande de 40 px qui suit le bas en biais de la section.
-    height: calc(var(--biais-infolettres) + 40px); // Hauteur du biais, plus l'épaisseur de la bande.
+    clip-path: polygon(0% 83%, 100% 0%, 100% 100%, 0% 102%);
+    height: calc(var(--biais-infolettres) + 78px); // Hauteur du biais, plus l'épaisseur de la bande.
 }
 
 // FORMAT ECRAN //
@@ -137,5 +137,10 @@
 
     #vec-orange {
         height: 140px; // Triangle orange plus grand sur grand écran.
+         bottom: 0;
+    }
+
+    #vec-jaune {
+        height: calc(var(--biais-infolettres) + 100px);
     }
 }
