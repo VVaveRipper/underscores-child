@@ -42,11 +42,17 @@ $intro_actualites = sppcm_champs_accueil()['actualites_intro'] ?? ''; // Texte d
 						<a class="bouton carte__bouton" href="<?php the_permalink(); ?>">Voir page<span class="screen-reader-text"> : <?php the_title(); ?></span></a><?php // Lien vers la page complète ; le texte caché dit au lecteur d'écran quelle nouvelle il ouvre. ?>
 					</div><?php // Fin de la ligne du bas. ?>
 				</article><?php // Fin de la carte. ?>
+				
+				
 			<?php endwhile; // Fin de la boucle : on repart au début avec la nouvelle suivante. ?>
 			</div>
 		</div><?php // Fin de la rangée de cartes. ?>
 		<?php wp_reset_postdata(); // Remet la page dans son état normal après la boucle. ?>
 	<?php endif; // Fin du « s'il y a au moins une nouvelle ». ?>
-	<!-- <div class="line"></div><?php // Trait décoratif sous les actualités. ?> -->
+
+<!-- Si aucun article n'a été trouvé, afficher un message qu'il y a aucun article. (à tester) -->
+	<?php if ( ! $requete_actualites->have_posts() ) : ?>
+		<?php echo '<p>Aucune actualité n\a été trouvée.</p>'; ?>
+	<?php endif; ?>
 
 </section><?php // Fin de la section Actualités. ?>

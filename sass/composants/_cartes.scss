@@ -9,12 +9,20 @@
     flex-direction: column; // Empile l'image, le titre et la ligne du bas.
     gap: var(--espace-8); // 8 px entre chaque élément de la carte.
     flex-shrink: 0; // Dans la rangée qui défile, la carte garde sa largeur au lieu de rétrécir.
-    width: 262px;// Largeur de la carte dans la maquette.
-     height: 300px;
+    width: 262px; // Largeur de la carte dans la maquette.
+    height: 300px;
     padding: var(--espace-16); // 16 px de marge intérieure, de chaque côté.
     background-color: var(--couleur-blanc-fond-principal); // Fond blanc.
     border-radius: 0 25px; // Coins arrondis en haut à droite et en bas à gauche (25 px, valeur de la maquette).
     color: var(--couleur-noir-texte); // Texte noir.
+    transition: background-color 300ms, width 300ms;
+
+    
+}
+
+.carte:hover {
+    background-color: var(--couleur-jaune-interactif);
+    width: 262px*1.4;
 }
 
 .carte__titre {
