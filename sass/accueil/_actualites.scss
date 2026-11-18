@@ -5,26 +5,88 @@
 
 /* Accueil — Actualités */
 .accueil-actualites {
+    --pointe-actualites: var(--espace-64); // Hauteur de la pointe du haut de la section (64 px).
     background-color: var(--couleur-rouge-primaire);
-clip-path: polygon(50% 0, 100% 10%, 100% 100%, 0 100%, 0 10%);
-height: 100vh;
+    clip-path: polygon(50% 0, 100% var(--pointe-actualites), 100% 100%, 0 100%, 0 var(--pointe-actualites)); // Haut en pointe : le centre monte de 64 px au-dessus des côtés.
+    position: relative;
+    margin-top: -70px; // Remonte la section de 70 px sur le héro : la photo reste visible de chaque côté de la pointe, sans laisser d'espace vide plus bas.
+    padding: calc(var(--pointe-actualites) + var(--espace-48)) 0 var(--espace-24); // La hauteur suit le contenu : en haut, la pointe plus 48 px ; en bas, 24 px avant le trait de la section Infolettres (comme dans la maquette).
 
+    overflow-x: hidden;
 }
-.accueil-actualites h2{
+
+.accueil-actualites h2 {
+    margin: 0 var(--grille-marge); // Pas de marge en haut ni en bas ; la marge de la grille à gauche et à droite.
+}
+
+.accueil-actualites p:not(.carte__date) {
+    margin: var(--espace-8) var(--grille-marge) 0; // 8 px sous le titre ; la marge de la grille à gauche et à droite.
+    border-bottom: solid black 1px;
+    padding-bottom: 16px;
+}
+
+
+// ARTICLE //
+
+.accueil-actualites__liste {
+    display: flex;
+    flex-direction: row;
+    position: relative;
+    margin: var(--espace-titre-bloc) var(--grille-marge) 0; // 24 px sous le texte d'intro ; la marge de la grille à gauche et à droite (30 px en mobile et en tablette, 75 px en desktop).
+    overflow: hidden; // Coupe les cartes au bord des marges : le carrousel reste aligné sur le titre, avec un espace de chaque côté.
+    cursor: grab;
+
+
+    &.dragging {
+        cursor: grabbing;
+    }
+}
+
+.accueil-actualites__liste__inner {
+    display: flex;
+    flex-direction: row;
+}
+
+.carte {
+    margin: auto 20px;
+    user-select: none;
+}
+
+// DECO //
+
+.line {
+    border-bottom: solid black 1px;
+    width: 100%;
     margin: auto 30px;
     position: relative;
-    top: 12%;
+    top: 200px;
 }
 
-.accueil-actualites p {
-     margin: auto 30px;
-    position: relative;
-    top: 12.5%;
-}
-
-
-@media (min-width: rupture.$tablette) {
-}
+// FORMAT ECRAN //
+@media (min-width: rupture.$tablette) {}
 
 @media (min-width: rupture.$desktop) {
+
+    // ARTICLE //
+
+    .accueil-actualites__liste {
+        display: flex;
+        flex-direction: row;
+        padding: 0;
+        gap: 75px;
+    }
+
+    .carte {
+        width: 262px*1.2;
+        height: 300px*1.2;
+    }
+
+
+    // DECO //
+
+    .line {
+        margin: 22.5px 75px auto;
+    top: 200px;
+    }
+
 }

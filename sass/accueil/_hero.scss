@@ -1,132 +1,250 @@
-@use '../settings/points-de-rupture' as rupture;
+@use '../settings/points-de-rupture' as rupture; // Importe les points de rupture (tablette, desktop) sous le nom « rupture ».
 
-// Accueil · Héro — mobile d'abord, puis tablette et desktop.
+// Accueil · Héro : mobile d'abord, puis tablette et desktop.
 // Gabarit : template-parts/accueil/hero.php
 
-/* Accueil — Héro */
 .accueil-hero {
-    background-image: linear-gradient(rgba(255, 255, 255, 0.2),
-    rgba(255, 255, 255, 0.2)), url("../images/images-SPPCM/greve-4.jpg");
-    background-position: center;
-    width: 100%;
-    height: 650px;
-    display: flex;
-    position: relative;
+    background-image: linear-gradient(color-mix(in srgb, var(--couleur-creme) 28%, transparent), color-mix(in srgb, var(--couleur-creme) 28%, transparent)), url("../images/images-SPPCM/greve-4.jpg"); // Image de secours sous un voile crème à 28 % (le même que sur les diapositives), visible seulement s'il n'y a aucune diapositive dans l'admin.
+    background-size: cover; // L'image de secours remplit tout le héro, sans être déformée.
+    background-position: center; // Centre l'image de secours dans le héro.
+    width: 100%;                 // Le héro prend toute la largeur de la page.
+    height: 650px;               // Hauteur du héro sur mobile.
+    display: flex;               // Boîte flexible : le bloc .accueil-hero__carrousel s'étire sur toute la hauteur du héro.
+    position: relative;          // Sert de repère aux éléments en position absolue (photos et formes).
+    overflow: hidden;            // Coupe ce qui dépasse du héro.
+}
+
+// Diaporama : les photos sont empilées derrière le texte, une seule visible à la fois.
+.accueil-hero__diapositives {
+    position: absolute; // Sort la liste du flux normal pour la placer par-dessus le fond du héro.
+    inset: 0;           // Colle la liste aux 4 bords du héro (haut, droite, bas et gauche à 0) : elle le remplit.
+    margin: 0;          // Retire la marge par défaut d'une liste.
+    padding: 0;         // Retire le retrait par défaut d'une liste.
+    list-style: none;   // Retire les puces.
+}
+
+.accueil-hero__diapositives::after {
+    content: "";                                                               // Élément décoratif vide, ajouté après les photos.
+    position: absolute;                                                        // Placé par rapport à la liste des photos.
+    inset: 0;                                                                  // Couvre toutes les photos.
+    background-color: color-mix(in srgb, var(--couleur-creme) 28%, transparent); // Voile crème à 28 %, comme dans la maquette : il adoucit la photo sous les formes.
+}
+
+.accueil-hero__diapositive {
+    position: absolute;            // Toutes les photos au même endroit, l'une sur l'autre.
+    inset: 0;                      // Chaque photo remplit tout le héro.
+    opacity: 0;                    // Invisible par défaut.
+    transition: opacity 0.8s ease; // Quand l'opacité change, elle change en douceur (le fondu).
+
+    &.est-active {                 // Cible la photo qui a la classe « est-active » (ajoutée par Diaporama.js).
+        opacity: 1;                // Cette photo est entièrement visible.
+    }
+}
+
+.accueil-hero__photo {
+    width: 100%;       // La photo prend toute la largeur du héro.
+    height: 100%;      // La photo prend toute la hauteur du héro.
+    object-fit: cover; // Garde les proportions de la photo : elle est recadrée au besoin, comme un fond, sans être déformée.
 }
 
 .accueil-hero__titre {
-    font-size: 36px;
-    z-index: 1;
-    margin-bottom: 15px;
+    font-size: 36px;     // Taille du titre SPPCM sur mobile.
+    z-index: 1;          // Place le titre au-dessus des photos et des formes.
+    margin-bottom: 15px; // 15 px d'espace sous le titre.
 }
 
 .accueil-hero__sous-titre {
-    z-index: 1;
-    margin-bottom: 15px;
-    margin-top: 0;
+    z-index: 1;          // Place le sous-titre au-dessus des photos et des formes.
+    margin-bottom: 15px; // 15 px d'espace sous le sous-titre.
+    margin-top: 0;       // Retire l'espace par défaut au-dessus d'un paragraphe.
 }
 
 .accueil-hero__carrousel {
-    display: flex;
-    justify-content: flex-end;
-    flex-direction: column;
-    padding: 10%;
-    padding-bottom: 20%;
-    width: 100%;
+    display: flex;             // Boîte flexible pour placer le titre, le sous-titre, les boutons et les contrôles.
+    justify-content: flex-end; // Pousse ce contenu vers le bas du héro.
+    flex-direction: column;    // Empile ces éléments les uns sous les autres.
+    padding: 10%;              // Marge intérieure de 10 % de la largeur, de chaque côté.
+    padding-bottom: 20%;       // Marge intérieure plus grande en bas : 20 % de la largeur.
+    width: 100%;               // Le bloc prend toute la largeur du héro.
 }
 
-.vec-1 {
-    position: absolute;
-    background-color: #ff790caf;
-    width: 100%;
-    height: 100%;
-    clip-path: polygon(100% 78%, 100% 100%, 0 100%, 0 0);
+// Formes décoratives : positions reprises du groupe « déco » de la maquette mobile (Figma, page Design 2).
+// Pourcentages calculés sur le héro de la maquette : x sur 402 px de large, y sur 650 px de haut.
+
+.vec-hero-1 {
+    position: absolute;                                                               // Sort la forme du flux pour la poser par-dessus les photos.
+    inset: 0;                                                                         // La forme couvre tout le héro ; clip-path n'en garde qu'une partie.
+    background-color: color-mix(in srgb, var(--couleur-orange-vif) 82%, transparent); // Orange vif à 82 %, comme dans la maquette.
+    clip-path: polygon(0 34%, 100% 101.6%, 0 101.6%);                                // Triangle orange en bas à gauche : part du tiers de la hauteur à gauche et descend jusqu'au coin bas droit.
 }
 
-.vec-2 {
-    position: absolute;
-    background-color: rgba(255, 200, 0, 0.388);
-    width: 100%;
-    height: 100%;
-    clip-path: polygon(73% 47%, 100% 57%, 100% 100%, 0 100%, 0 55%);
+.vec-hero-2 {
+    position: absolute;                                                                   // Sort la forme du flux pour la poser par-dessus les photos.
+    inset: 0;                                                                             // La forme couvre tout le héro ; clip-path n'en garde qu'une partie.
+    background-color: color-mix(in srgb, var(--couleur-jaune-interactif) 47%, transparent); // Jaune à 47 % : la photo reste visible dessous.
+    clip-path: polygon(0 74.8%, 82.7% 66.5%, 100% 91.1%, 100% 100%, 0 100%);             // Bande jaune en bas, avec une pointe vers le haut aux quatre cinquièmes de la largeur.
 }
 
-.vec-3 {
-    position: absolute;
-    background-color: rgba(255, 0, 0, 0.397);
-    width: 100%;
-    height: 100%;
-    clip-path: polygon(28% 0, 19% 59%, 100% 0);
+.vec-hero-3 {
+    position: absolute;                                                                                                       // Sort la forme du flux pour la poser par-dessus les photos.
+    inset: 0;                                                                                                                 // La forme couvre tout le héro ; clip-path n'en garde qu'une partie.
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='26' viewBox='0 0 16 26'%3E%3Cpath d='M3.5 22.5 12.5 3.5' stroke='%23ff3d2e' stroke-width='5' stroke-linecap='round' opacity='.56'/%3E%3C/svg%3E"); // Petit tiret rouge arrondi (#ff3d2e, le rouge primaire, à 56 %), dessiné en SVG : il imite les hachures de la maquette.
+    background-size: 16px 26px; // Le tiret se répète tous les 16 px en largeur et 26 px en hauteur.
+    clip-path: polygon(34% 0, 100% 0, 100% 10.7%, 5% 48.9%);                                                                 // Forme rouge qui part du haut à droite et pointe vers le bas à gauche.
 }
 
 .accueil-hero__boutons {
-    width: 100px;
-    height: 36px;
-    background-color: var(--couleur-jaune-interactif);
-    font-size: 14px;
-    border-radius: 22px;
-    border: none;
-    font-weight: 700;
-    text-align: center;
+    display: inline-flex;                               // Transforme le lien en boîte flexible, pour pouvoir centrer son texte.
+    align-items: center;                                // Centre le texte verticalement dans le bouton.
+    justify-content: center;                            // Centre le texte horizontalement dans le bouton.
+    width: 100px;                                       // Largeur du bouton.
+    height: 36px;                                       // Hauteur du bouton.
+    background-color: var(--couleur-jaune-interactif);  // Fond jaune des éléments cliquables du site.
+    color: var(--couleur-noir-texte);                   // Texte noir (un lien est bleu par défaut).
+    font-size: 14px;                                    // Taille du texte.
+    border-radius: 22px;                                // Coins arrondis en forme de pilule.
+    border: none;                                       // Aucune bordure.
+    font-weight: 700;                                   // Texte en gras.
+    text-align: center;                                 // Centre le texte s'il passe sur deux lignes.
+    text-decoration: none;                              // Retire le soulignement des liens.
 }
 
-.accueil-hero__boutons:hover {
-    background-color: var(--couleur-jaune-survol);
+.accueil-hero__boutons:hover {                          // Cible le bouton quand la souris passe dessus.
+    background-color: var(--couleur-jaune-survol);      // Jaune plus foncé.
 }
 
-.accueil-hero__boutons:active {
-    background-color: var(--couleur-jaune-appuye);
+.accueil-hero__boutons:active {                         // Cible le bouton pendant le clic.
+    background-color: var(--couleur-jaune-appuye);      // Jaune encore plus foncé.
 }
 
-.les-boutons{
-    width: 210px;
-    display: flex;
-    justify-content: space-between;
-    z-index: 1;
-    margin-bottom: 15px;
-}
-
-.dot {
-  cursor: pointer;
-  height: 15px;
-  width: 15px;
-  margin: 0 2px;
-  background-color: var(--couleur-blanc-fond-principal);
-  border-radius: 50%;
-  display: inline-block;
+.les-boutons {
+    width: 210px;                   // Largeur totale : les deux boutons et l'espace entre eux.
+    display: flex;                  // Place les deux boutons côte à côte.
+    justify-content: space-between; // Pousse un bouton à gauche et l'autre à droite ; l'espace restant va entre les deux.
+    z-index: 1;                     // Place les boutons au-dessus des photos et des formes.
+    margin-bottom: 15px;            // 15 px d'espace sous les boutons.
 }
 
 .slide-dots {
-    text-align: center;
-    z-index: 1;
+    text-align: center; // Centre les points sur la ligne.
+    z-index: 1;         // Place les points au-dessus des photos et des formes.
 }
 
-@media (min-width: rupture.$tablette) {
+.dot {
+    height: 15px;                                          // Hauteur du point.
+    width: 15px;                                           // Largeur du point.
+    margin: 0 2px;                                         // 2 px d'espace à gauche et à droite de chaque point.
+    background-color: var(--couleur-blanc-fond-principal); // Point blanc.
+    border-radius: 50%;                                    // Arrondit le carré en cercle.
+    display: inline-block;                                 // Permet de donner une taille au <span> tout en le gardant sur la même ligne que les autres.
+    opacity: 0.5;                                          // Les points des photos cachées sont pâles.
+}
+
+.dot.est-active { // Cible le point de la photo affichée (Diaporama.js lui donne la classe est-active).
+    opacity: 1;   // Ce point est blanc plein, ce qui le distingue des points pâles.
+}
+
+.accueil-hero__fleche {
+    position: absolute;                                    // Sort la flèche du flux pour la placer par rapport au héro (la <section>, en position relative).
+    top: 50%;                                              // Place le haut de la flèche au milieu de la hauteur du héro.
+    transform: translateY(-50%);                           // Remonte la flèche de la moitié de sa propre hauteur : son centre tombe pile au milieu.
+    z-index: 1;                                            // Place la flèche au-dessus des photos et des formes.
+    display: flex;                                         // Boîte flexible, pour centrer l'icône dans le bouton.
+    align-items: center;                                   // Centre l'icône verticalement dans le bouton.
+    justify-content: center;                               // Centre l'icône horizontalement dans le bouton.
+    width: 36px;                                           // Zone cliquable de 36 px de large, plus que le minimum de 24 px (WCAG 2.5.8).
+    height: 36px;                                          // Zone cliquable de 36 px de haut.
+    padding: 0;                                            // Retire le rembourrage par défaut d'un bouton.
+    border: none;                                          // Retire la bordure par défaut d'un bouton.
+    border-radius: 50%;                                    // Bouton rond.
+    background-color: color-mix(in srgb, var(--couleur-noir-texte) 40%, transparent); // Fond noir à 40 % : la flèche blanche reste lisible sur n'importe quelle photo.
+    color: var(--couleur-blanc-fond-principal);            // Couleur blanche, reprise par l'icône grâce à currentColor.
+    cursor: pointer;                                       // Curseur en forme de main au survol.
+}
+
+.accueil-hero__fleche:hover {                              // Cible la flèche quand la souris passe dessus.
+    background-color: color-mix(in srgb, var(--couleur-noir-texte) 70%, transparent); // Fond noir plus foncé (70 %).
+}
+
+.accueil-hero__fleche--precedente {
+    left: var(--espace-8);  // Colle la flèche gauche à 8 px du bord gauche du héro.
+}
+
+.accueil-hero__fleche--suivante {
+    right: var(--espace-8); // Colle la flèche droite à 8 px du bord droit du héro.
+}
+
+.accueil-hero__icone {
+    display: block;          // Retire le petit espace qu'une image en ligne laisse sous elle.
+    width: 20px;             // Largeur de l'icône.
+    height: 20px;            // Hauteur de l'icône.
+    fill: none;              // Le chevron n'est pas rempli : c'est un trait.
+    stroke: currentColor;    // Trait de la couleur du bouton (blanc).
+    stroke-width: 2.5;       // Épaisseur du trait.
+    stroke-linecap: round;   // Bouts du trait arrondis.
+    stroke-linejoin: round;  // Pointe du chevron arrondie.
+}
+
+@media (hover: hover) { // Règles pour les appareils qui ont une souris ; sur écran tactile, les flèches restent toujours visibles.
+    .accueil-hero__fleche {
+        opacity: 0;                    // Flèches invisibles tant que la souris n'est pas sur le héro (elles restent cliquables au clavier).
+        transition: opacity 0.2s ease; // Les flèches apparaissent et disparaissent en douceur.
+    }
+
+    .accueil-hero:hover .accueil-hero__fleche,         // Cible les flèches quand la souris est sur le héro.
+    .accueil-hero:focus-within .accueil-hero__fleche { // Cible aussi les flèches quand le focus du clavier est dans le héro.
+        opacity: 1;                                     // Les flèches deviennent visibles.
+    }
+}
+
+.accueil-hero__fleche:focus-visible,
+.accueil-hero__boutons:focus-visible {                          // Cible ces boutons quand on y arrive avec la touche Tab.
+    outline: var(--epaisseur-focus) solid var(--couleur-focus); // Dessine un contour visible pour montrer où on est.
+    outline-offset: 2px;                                        // Décale ce contour de 2 px autour du bouton.
+}
+
+@media (prefers-reduced-motion: reduce) { // Règles appliquées seulement quand l'ordinateur demande moins d'animations.
+    .accueil-hero__diapositive,
+    .accueil-hero__fleche {
+        transition: none;                 // Retire le fondu des photos et des flèches : elles changent d'un coup.
+    }
+}
+
+@media (min-width: rupture.$tablette) { // Règles pour les écrans de 768 px et plus.
     .accueil-hero__carrousel {
-        width: 100%;
-        padding: 5%;
-        padding-bottom: 20%;
+        width: 100%;         // Le bloc prend toute la largeur du héro.
+        padding: 5%;         // Marge intérieure réduite à 5 % de chaque côté.
+        padding-bottom: 20%; // Garde une marge de 20 % en bas.
+        padding-left: max(5%, calc(var(--espace-8) + 36px + var(--espace-16))); // À gauche, au moins 60 px (8 px de bord, 36 px de flèche, 16 px d'espace) : le titre ne passe jamais sous la flèche gauche.
     }
 
     .accueil-hero__titre {
-        width: 50%;
+        width: 50%; // Le titre occupe la moitié de la largeur.
     }
 
     .accueil-hero__sous-titre {
-        width: 50%;
+        width: 50%; // Le sous-titre occupe la moitié de la largeur.
     }
 }
 
-@media (min-width: rupture.$desktop) {
+@media (min-width: rupture.$desktop) { // Règles pour les écrans de 1200 px et plus.
     .accueil-hero {
-        height: 550px;
+        height: 550px; // Héro moins haut sur grand écran.
     }
 
     .accueil-hero__carrousel {
-        padding: 10%;
+        padding: 10%; // Marge intérieure de 10 % de chaque côté, en bas aussi.
     }
 
-    .vec-3 {
-        clip-path: polygon(40% 0, 31% 35%, 100% 0);
+    .vec-hero-1 {
+        clip-path: polygon(0 10%, 80% 101.6%, 0 101.6%); // Sur écran large, le triangle orange monte plus haut à gauche pour passer sous le titre, et s'arrête aux quatre cinquièmes de la largeur.
+    }
+
+    .vec-hero-2 {
+        clip-path: polygon(0 80%, 70% 62%, 100% 88%, 100% 100%, 0 100%); // Bande jaune plus basse et plus étirée, à l'échelle de l'écran large.
+    }
+
+    .vec-hero-3 {
+        clip-path: polygon(50% 0, 100% 0, 100% 14%, 28% 52%); // Forme rouge recentrée vers la droite : elle ne couvre plus tout le haut de la photo.
     }
 }
