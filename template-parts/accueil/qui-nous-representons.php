@@ -20,12 +20,12 @@
         <?php // Photo de la section ; get_stylesheet_directory_uri() donne l'adresse du dossier du thème enfant. alt vide : image décorative. ?>
     
         <div class="accueil-qui-nous-representons-textes">
-            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do 
-                eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim 
-                ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut 
-                aliquip ex ea commodo consequat. Duis aute irure dolor.
+            <p>Le SPPCM représente les professeures et professeurs du Collège de
+                 Maisonneuve dans leurs relations de travail avec le Collège.
             </p>
-            <button>Voir page -></button>
+            <p>Il est affilié à la Fédération nationale des enseignantes et 
+                enseignants du Québec (FNEEQ-CSN).</p>
+            <a class="accueil-aPropos-bouton" href="<?php echo esc_url( home_url( '/a-propos-du-sppcm/' ) ); ?>">Voir page -></a>
         </div>
     </div>
 </section>

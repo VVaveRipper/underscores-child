@@ -12,11 +12,12 @@
     <h2 id="accueil-conditions-travail-titre" class="accueil-conditions-travail__titre">Conditions de travail</h2>
     <div class="accueil-conditions-travail-contenu">
         <div class="accueil-conditions-travail-textes">
-            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do 
-                eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim 
-                ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut 
-                aliquip ex ea commodo consequat. Duis aute irure dolor.
+            <p>La convention collective protège vos droits, sur le plan 
+                collectif comme individuel : attribution de la charge 
+                d'enseignement, accès à la permanence, priorité d'emploi, 
+                droits des enseignantes et enseignants non permanents.
             </p>
+            <p>Le SPPCM vous accompagne pour les faire respecter.</p>
             <button>Voir page -></button>
         </div>
 

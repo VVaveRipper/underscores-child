@@ -26,11 +26,20 @@
     max-width: 40%;
 }
 
-.accueil-qui-nous-representons-textes button {
+.accueil-aPropos-bouton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100px;
+    height: 36px;
     background-color: var(--couleur-jaune-interactif);
-    border: 0;
+    color: var(--couleur-noir-texte);
+    font-size: 14px;
     border-radius: 22px;
-    font-weight: bold;
+    border: none;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
 }
 
 .accueil-qui-nous-representons-sideImage {
