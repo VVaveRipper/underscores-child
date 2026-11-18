@@ -4,41 +4,138 @@
 
 /* Accueil — Infolettres */
 .accueil-infolettres {
- // Chevauche la section précédente de 1px pour cacher la ligne fine
- // que le navigateur dessine entre deux formes en clip-path.
- margin-top: -1px;
- background-color: var(--couleur-rouge-primaire);
-clip-path: polygon(0 0, 100% 0, 100% 70%, 0% 100%);
-
+    --biais-infolettres: 120px; // Le bas de la section monte de 120 px de la gauche vers la droite.
+    background-color: var(--couleur-rouge-primaire);
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--biais-infolettres)), 0 100%); // Bas de la section en biais : plus haut à droite qu'à gauche.
+    position: relative; // Repère des formes décoratives, placées en bas de la section.
+    margin-top: -1px; // Chevauche la section précédente de 1 px pour cacher la ligne fine que le navigateur dessine entre deux formes en clip-path.
+    padding-bottom: calc(var(--biais-infolettres) + var(--espace-64)); // La hauteur suit le contenu : 64 px sous le bouton « Voir plus », en plus de la place du biais.
+    display: flex;
+    flex-direction: column;
 }
 
-.accueil-infolettres h2{
+.accueil-infolettres h2:not(.accueil-infolettres__date) {
+    border-top: solid black 1px;
+    padding-top: 61px;
+}
+
+.accueil-infolettres h2:not(.accueil-infolettres__date),
+.accueil-infolettres p {
     margin: auto 30px;
 }
 
-.accueil-infolettres p{
-    margin: auto 30px;
+.accueil-infolettres__voir-plus {
+    width: 110px;
+    height: 32px;
+    align-self: center;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    margin-top: 40px;
+    background-color: var(--couleur-jaune-interactif);
+    border-radius: 5px;
+    align-items: center;
+    text-decoration: none;
 }
 
-#vec-orange{
+// ARTICLE //
+.accueil-infolettres article {
+    border-radius: 42px 0;
+    background: white;
+    width: 80%;
     position: relative;
-    bottom: -124px;
-    clip-path: polygon(0 0, 0% 100%, 100% 25%);
+    display: flex;
+    align-self: center;
+    flex-direction: column;
+    justify-content: start;
+    margin-top: 27px;
+    padding: 20px 30px;
+}
+
+.accueil-infolettres article li {
+    margin: auto auto 10px auto;
+}
+
+.accueil-infolettres__date {
+    border-bottom: solid black 1px;
+    padding-bottom: 10px;
+}
+
+.accueil-infolettres__sujets {
+    align-items: flex-start;
+    margin: 0;
+    line-height: normal;
+}
+
+.accueil-infolettres__bouton {
+    align-self: flex-end;
+}
+
+
+// DECO //
+#vec-orange {
+    position: absolute; // Posée sur la section, sans prendre de place dans le contenu.
+    bottom: 0; // Collée au bas de la section.
+    left: 0; // Collée au bord gauche.
+    clip-path: polygon(0 0, 0% 100%, 100% 43%); // Triangle : la pointe de droite est à 43 % de la hauteur.
     background-color: var(--couleur-orange-doux);
     width: 25%;
-    height: 40px;
+    height: 90px; // Triangle orange en bas à gauche, par-dessus la bande jaune.
 }
 
-#vec-jaune{
-
+#vec-jaune {
+    position: absolute; // Posée sur la section, sans prendre de place dans le contenu.
+    right: 0; // Collée au bord droit.
+    bottom: 0; // Collée au bas de la section.
+    left: 0; // Collée au bord gauche.
     background-color: var(--couleur-orange-clair);
-clip-path: polygon(0 90%, 100% 0, 100% 100%, 0 100%);
-    height: 12vh;
-
+    clip-path: polygon(0 calc(100% - 40px), 100% calc(100% - var(--biais-infolettres) - 40px), 100% 100%, 0% 100%); // Bande de 40 px qui suit le bas en biais de la section.
+    height: calc(var(--biais-infolettres) + 40px); // Hauteur du biais, plus l'épaisseur de la bande.
 }
+
+// FORMAT ECRAN //
 
 @media (min-width: rupture.$tablette) {
+    //768px
+
+    .accueil-infolettres article {
+        width: 60%;
+    }
+
 }
 
 @media (min-width: rupture.$desktop) {
+    //1200px
+
+    .accueil-infolettres {
+        --biais-infolettres: 160px; // Sur grand écran, le biais du bas monte un peu plus (160 px), à l'échelle de la largeur.
+    }
+
+    .accueil-infolettres h2:not(.accueil-infolettres__date),
+    .accueil-infolettres p {
+        margin: auto 75px;
+    }
+
+    .accueil-infolettres__voir-plus {
+        width: 110*1.5px;
+        height: 32*1.5px;
+        margin-top: 40px;
+        border-radius: 5px;
+
+    }
+
+    // ARTICLE //
+
+    .accueil-infolettres article {
+        width: 40%;
+        min-height: 375px*1.5;
+        margin-top: 50px;
+        padding: 20px 75px;
+    }
+
+    // DECO //
+
+    #vec-orange {
+        height: 140px; // Triangle orange plus grand sur grand écran.
+    }
 }
