@@ -353,8 +353,8 @@ img {
 }
 
 .site-header .search-toggle img {
-  width: 3rem;
-  height: 3rem;
+  width: 2rem;
+  height: 2rem;
 }
 
 .site-branding {
@@ -368,7 +368,7 @@ img {
 }
 
 .site-branding .site-logo {
-  width: 8rem;
+  width: 16rem;
 }
 
 .site-title {
@@ -502,9 +502,9 @@ img {
 @media (min-width: 1200px) {
   .menu-panneau {
     top: 100%;
-    left: auto;
-    right: 4rem;
-    width: 22rem;
+    left: 20%;
+    right: 5rem;
+    width: 40rem;
     max-height: none;
     padding: 1rem;
     overflow: visible;
