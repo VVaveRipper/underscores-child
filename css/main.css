@@ -1030,14 +1030,14 @@ img {
   position: absolute;
   inset: 0;
   background-color: color-mix(in srgb, var(--couleur-orange-vif) 82%, transparent);
-  clip-path: polygon(0 34%, 100% 101.6%, 0 101.6%);
+  clip-path: polygon(0 46%, 100% 58%, 100% 100%, 0 100%);
 }
 
 .vec-hero-2 {
   position: absolute;
   inset: 0;
   background-color: color-mix(in srgb, var(--couleur-jaune-interactif) 47%, transparent);
-  clip-path: polygon(0 74.8%, 82.7% 66.5%, 100% 91.1%, 100% 100%, 0 100%);
+  clip-path: polygon(0 41%, 100% 53%, 100% 58%, 0 46%);
 }
 
 .vec-hero-3 {
@@ -1045,7 +1045,7 @@ img {
   inset: 0;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='26' viewBox='0 0 16 26'%3E%3Cpath d='M3.5 22.5 12.5 3.5' stroke='%23ff3d2e' stroke-width='5' stroke-linecap='round' opacity='.56'/%3E%3C/svg%3E");
   background-size: 16px 26px;
-  clip-path: polygon(34% 0, 100% 0, 100% 10.7%, 5% 48.9%);
+  clip-path: polygon(56% 0, 100% 0, 100% 18%, 40% 10.8%);
 }
 
 .accueil-hero__boutons {
@@ -1081,7 +1081,7 @@ img {
 }
 
 .slide-dots {
-  text-align: center;
+  text-align: left;
   z-index: 1;
 }
 
@@ -1175,6 +1175,15 @@ img {
   .accueil-hero__sous-titre {
     width: 50%;
   }
+  .vec-hero-1 {
+    clip-path: polygon(0 32%, 58% 46.4%, 74% 100%, 0 100%);
+  }
+  .vec-hero-2 {
+    clip-path: polygon(0 27%, 56.4% 41%, 58% 46.4%, 0 32%);
+  }
+  .vec-hero-3 {
+    clip-path: polygon(72% 0, 100% 0, 100% 16%, 60% 6%);
+  }
 }
 @media (min-width: 1200px) {
   .accueil-hero {
@@ -1184,13 +1193,13 @@ img {
     padding: 10%;
   }
   .vec-hero-1 {
-    clip-path: polygon(0 10%, 80% 101.6%, 0 101.6%);
+    clip-path: polygon(0 22%, 58% 51.5%, 66% 100%, 0 100%);
   }
   .vec-hero-2 {
-    clip-path: polygon(0 80%, 70% 62%, 100% 88%, 100% 100%, 0 100%);
+    clip-path: polygon(0 17%, 57.1% 46%, 58% 51.5%, 0 22%);
   }
   .vec-hero-3 {
-    clip-path: polygon(50% 0, 100% 0, 100% 14%, 28% 52%);
+    clip-path: polygon(74% 0, 100% 0, 100% 23.3%, 62% 4%);
   }
 }
 /* Accueil — Actualités */
