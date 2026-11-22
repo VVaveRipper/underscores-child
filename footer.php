@@ -47,11 +47,10 @@ $pied_de_page_reseaux = array(
 );
 
 $pied_de_page_college = array(
-	'url'     => 'https://www.cmaisonneuve.qc.ca/',
-	'image'   => 'logo-college-maisonneuve.png',
-	'nom'     => 'Site du Collège de Maisonneuve',
-	'largeur' => 30,
-	'classe'  => 'pied-de-page__lien-logo--agrandir',
+	'url'   => 'https://www.cmaisonneuve.qc.ca/', // Adresse du site du Collège.
+	'image' => 'logo-college-maisonneuve.png', // Logo carré, 180 px de côté.
+	'nom'   => 'Collège de Maisonneuve', // Texte visible à côté du logo : c'est le nom du lien.
+	'titre' => 'Aller au site du Collège de Maisonneuve', // Infobulle au survol (attribut title).
 );
 
 // Adresse web du dossier d'images du pied de page, dans le thème enfant.
@@ -59,7 +58,7 @@ $pied_de_page_images = get_stylesheet_directory_uri() . '/images/pied-de-page/';
 
 /**
  * Affiche un logo cliquable du pied de page.
- * Une fonction évite de répéter le même balisage pour les filiales, les réseaux et le Collège.
+ * Une fonction évite de répéter le même balisage pour les affiliations syndicales et les réseaux.
  *
  * @param array  $lien    Un élément des tableaux ci-dessus (url, image, nom, largeur, classe).
  * @param string $dossier Adresse web du dossier d'images.
@@ -96,8 +95,8 @@ endif;
 				</address>
 			</section>
 
-			<section class="pied-de-page__filiales" aria-labelledby="pied-de-page-titre-filiales">
-				<h2 id="pied-de-page-titre-filiales" class="pied-de-page__titre">Filiale</h2>
+			<section class="pied-de-page__filiales" aria-labelledby="pied-de-page-titre-affiliations"><?php // Logos de la FNEEQ et de la CSN. ?>
+				<h2 id="pied-de-page-titre-affiliations" class="pied-de-page__titre">Affiliations syndicales</h2><?php // Titre demandé par la cliente. ?>
 				<ul class="pied-de-page__liste-logos">
 					<?php foreach ( $pied_de_page_filiales as $pied_de_page_lien ) : ?>
 						<li><?php pied_de_page_afficher_logo( $pied_de_page_lien, $pied_de_page_images ); ?></li>
@@ -115,7 +114,10 @@ endif;
 			</section>
 
 			<div class="pied-de-page__bas">
-				<?php pied_de_page_afficher_logo( $pied_de_page_college, $pied_de_page_images ); ?>
+				<a class="pied-de-page__college" href="<?php echo esc_url( $pied_de_page_college['url'] ); ?>" title="<?php echo esc_attr( $pied_de_page_college['titre'] ); ?>"><?php // Lien vers le site du Collège, avec une infobulle. ?>
+					<img src="<?php echo esc_url( $pied_de_page_images . $pied_de_page_college['image'] ); ?>" alt="" width="44" height="44" loading="lazy" decoding="async"><?php // alt vide : le nom écrit à côté suffit au lecteur d'écran. ?>
+					<span class="pied-de-page__college-nom"><?php echo esc_html( $pied_de_page_college['nom'] ); ?></span><?php // Nom du Collège affiché à côté du logo. ?>
+				</a>
 				<p class="pied-de-page__droits">
 					<?php
 					// wp_date( 'Y' ) : l'année courante, selon le fuseau horaire réglé dans WordPress.

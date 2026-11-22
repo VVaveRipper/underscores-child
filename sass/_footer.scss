@@ -145,16 +145,11 @@
   }
 }
 
-// Le logo du Collège n'est pas dans une section : il garde son opacité complète.
-.pied-de-page__bas .pied-de-page__lien-logo img {
-  opacity: 1;
-}
-
 .pied-de-page__lien-logo--rond img {
   border-radius: 50%;
 }
 
-// Collège et réseaux sociaux : le logo grossit un peu au survol et au focus clavier.
+// Réseaux sociaux : le logo grossit un peu au survol et au focus clavier.
 // transform: scale() agrandit le dessin sans pousser les éléments voisins.
 .pied-de-page__lien-logo--agrandir:hover img,
 .pied-de-page__lien-logo--agrandir:focus-visible img {
@@ -163,20 +158,41 @@
 
 // Si la personne a demandé moins d'animations dans son système, on enlève la transition.
 @media (prefers-reduced-motion: reduce) {
-  .pied-de-page__lien-logo img {
+  .pied-de-page__lien-logo img,
+  .pied-de-page__college img { // Le logo du Collège aussi
     transition: none;
   }
 }
 
-// Logo du Collège à gauche et droits d'auteur à sa droite, sur la même rangée (tous les formats).
+// Mobile : le Collège (logo et nom) en haut, les droits d'auteur dessous.
 .pied-de-page__bas {
-  display: flex;
-  align-items: center;
-  gap: var(--espace-16);
-  padding-top: var(--espace-8);
+  display: flex; // Les deux blocs se placent avec flexbox
+  flex-direction: column; // Un sous l'autre en mobile
+  align-items: flex-start; // Collés à gauche
+  gap: var(--espace-8); // Espace entre le Collège et les droits
+  padding-top: var(--espace-8); // Espace sous le trait blanc
+}
 
-  .pied-de-page__lien-logo {
-    flex-shrink: 0; // Le logo garde sa taille : c'est le texte qui passe à la ligne
+// Lien du Collège : logo et nom côte à côte, zone cliquable d'au moins 44 px de haut.
+.pied-de-page__college {
+  display: inline-flex; // Logo et nom sur une même rangée
+  align-items: center; // Centrés à la verticale l'un par rapport à l'autre
+  gap: var(--espace-8); // Espace entre le logo et le nom
+  min-height: var(--hauteur-bouton); // Taille tactile minimale de 44 px
+  flex-shrink: 0; // Le lien garde sa taille : ce sont les droits qui passent à la ligne
+  font-weight: 600; // Nom en semi-gras pour qu'on le voie bien
+
+  img {
+    display: block; // Enlève l'espace sous l'image
+    width: 44px; // Logo plus grand qu'avant (30 px)
+    height: 44px; // Logo carré
+    transition: transform 0.2s ease; // Grossissement doux au survol
+  }
+
+  // Au survol ou au focus clavier, le logo grossit un peu (le nom se souligne déjà).
+  &:hover img,
+  &:focus-visible img {
+    transform: scale(1.1); // 10 % plus grand, sans pousser les voisins
   }
 }
 
@@ -186,14 +202,21 @@
   font-size: var(--taille-legende);
 }
 
-// Tablette : même empilement que le mobile, logo SPPCM un peu plus grand.
+// Tablette : sections toujours empilées, logo SPPCM un peu plus grand, Collège et droits côte à côte.
 @media (min-width: rupture.$tablette) {
   .pied-de-page__logo img {
     width: 131px;
   }
+
+  // Collège à gauche et droits d'auteur à sa droite, sur la même rangée.
+  .pied-de-page__bas {
+    flex-direction: row; // Côte à côte à partir de la tablette
+    align-items: center; // Centrés à la verticale
+    gap: var(--espace-16); // Plus d'espace entre les deux
+  }
 }
 
-// Desktop : identité en haut, puis trois colonnes (Contact, Filiale, Réseaux sociaux),
+// Desktop : identité en haut, puis trois colonnes (Contact, Affiliations syndicales, Réseaux sociaux),
 // puis le logo du Collège à gauche et les droits à droite, sous un trait de 2 px.
 @media (min-width: rupture.$desktop) {
   // Photo décorative à droite, seulement en desktop. En image de fond CSS (et non en <img>) :
@@ -267,6 +290,12 @@
     grid-area: bas;
     margin-top: var(--espace-48);
     border-top-width: 2px;
+  }
+
+  // Desktop : logo du Collège encore plus grand.
+  .pied-de-page__college img {
+    width: 56px; // Largeur du logo en desktop
+    height: 56px; // Logo carré
   }
 
   .pied-de-page__droits {
