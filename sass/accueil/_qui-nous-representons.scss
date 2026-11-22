@@ -8,6 +8,7 @@
     display: flex;
     flex-direction: column;
     margin-bottom: 20%;
+    margin-top: -100px;
     z-index: 0;
 }
 
@@ -70,9 +71,8 @@
 
 @media (min-width: rupture.$tablette) {
     .accueil-qui-nous-representons {
-        margin-bottom: 0;
         justify-content: center;
-        margin-top: 15%;
+        margin-top: 0;
     }
 
     .accueil-qui-nous-representons__titre {

@@ -1229,19 +1229,16 @@ img {
 .accueil-conditions-travail-sideImage {
   clip-path: polygon(21% 0, 100% 21%, 100% 100%, 0% 100%, 34% 46%);
   width: 60%;
+  height: 500px;
   background-image: url("../images/images-SPPCM/greve-5.jpg");
   background-position: center;
   background-size: 100%;
+  z-index: -2;
 }
 
-@media (min-width: 768px) {
-  .accueil-conditions-travail-sideImage {
-    height: 500px;
-  }
-}
 @media (min-width: 1200px) {
   .accueil-conditions-travail-sideImage {
-    height: 575px;
+    height: 600px;
   }
 }
 /* Accueil — Qui nous représentons */
@@ -1249,6 +1246,7 @@ img {
   display: flex;
   flex-direction: column;
   margin-bottom: 20%;
+  margin-top: -100px;
   z-index: 0;
 }
 
@@ -1311,9 +1309,8 @@ img {
 
 @media (min-width: 768px) {
   .accueil-qui-nous-representons {
-    margin-bottom: 0;
     justify-content: center;
-    margin-top: 15%;
+    margin-top: 0;
   }
   .accueil-qui-nous-representons__titre {
     margin-top: 0;

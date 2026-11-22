@@ -34,19 +34,20 @@
 .accueil-conditions-travail-sideImage {
     clip-path: polygon(21% 0, 100% 21%, 100% 100%, 0% 100%, 34% 46%);
     width: 60%;
+    height: 500px;
     background-image: url("../images/images-SPPCM/greve-5.jpg");
     background-position: center;
     background-size: 100%;
+    z-index: -2;
 }
 
 @media (min-width: rupture.$tablette) {
-    .accueil-conditions-travail-sideImage {
-        height: 500px;
-    }
+    
 }
 
 @media (min-width: rupture.$desktop) {
     .accueil-conditions-travail-sideImage {
-        height: 575px;
+        height: 600px;
+        //width: 70%;
     }
 }
