@@ -291,6 +291,18 @@ display: none;
         visibility: visible;    
         transition: none;
         display: none;
+        animation: menu-panneau-ouvert 0.35s ease;
+    }
+
+    @keyframes menu-panneau-ouvert {
+        0% {
+            opacity: 0;
+            transform: translateY(-1rem);
+        }
+        100% {
+            opacity: 1;
+            transform: translateY(0);
+        }
     }
 
     .recherche-ouverte .menu-panneau {
