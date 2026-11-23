@@ -1,0 +1,26 @@
+@use '../settings/points-de-rupture' as rupture; // Importe les points de rupture (tablette, desktop) sous le nom « rupture ».
+
+// Accueil · Limites entre les sections : les pentes des diagonales qui séparent les sections.
+// Les images de « Conditions de travail » et de « Qui nous représentons » suivent ces mêmes diagonales.
+// Les valeurs sont posées sur <main class="accueil"> : toutes les sections de l'accueil peuvent les lire.
+
+.accueil {
+    --biais-bas-infolettres: 120px; // Le bas des Infolettres monte de 120 px de gauche à droite (même valeur que --biais-infolettres dans _infolettres.scss).
+    --biais-haut-qui: 80px;         // Le haut de la bande orange de « Qui nous représentons » descend de 80 px de gauche à droite.
+    --biais-bas-qui: 64px;          // Le bas de la bande orange de « Qui nous représentons » descend de 64 px de gauche à droite.
+}
+
+@media (min-width: rupture.$tablette) { // Règles pour les écrans de 768 px et plus.
+    .accueil {
+        --biais-haut-qui: 100px;    // Tablette : diagonale du haut un peu plus marquée, à l'échelle de la largeur.
+        --biais-bas-qui: 76px;      // Tablette : diagonale du bas un peu plus marquée.
+    }
+}
+
+@media (min-width: rupture.$desktop) { // Règles pour les écrans de 1200 px et plus.
+    .accueil {
+        --biais-bas-infolettres: 160px; // Desktop : le bas des Infolettres monte de 160 px (même valeur que dans _infolettres.scss).
+        --biais-haut-qui: 120px;        // Desktop : le haut de la bande orange descend de 120 px.
+        --biais-bas-qui: 48px;          // Desktop : le bas de la bande orange descend de 48 px.
+    }
+}

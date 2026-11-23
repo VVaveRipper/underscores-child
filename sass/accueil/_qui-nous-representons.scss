@@ -1,99 +1,128 @@
-@use '../settings/points-de-rupture' as rupture;
+@use '../settings/points-de-rupture' as rupture; // Importe les points de rupture (tablette, desktop) sous le nom « rupture ».
 
 // Accueil · Qui nous représentons — mobile d'abord, puis tablette et desktop.
 // Gabarit : template-parts/accueil/qui-nous-representons.php
+// L'image sort du flux (position absolue) et prend la place de la bande rouge à gauche :
+// son haut et son bas suivent les bords de la bande rouge, donc les deux bandes obliques orange continuent au-dessus et au-dessous d'elle.
+// Son côté droit est un polygone à plusieurs côtés.
 
 /* Accueil — Qui nous représentons */
 .accueil-qui-nous-representons {
-    display: flex;
-    flex-direction: column;
-    position: relative; // Repère des formes décoratives : elles prennent la taille de la section, et non celle de l'écran.
-    isolation: isolate; // Les formes en z-index négatif restent derrière le contenu de la section, sans passer sous la page.
-    padding-block: var(--espace-96) var(--espace-96); // La hauteur suit le contenu : 96 px en haut et en bas, pour laisser la place aux bords en biais des formes.
-    z-index: 0;
+    --ratio-image: 0.42;           // Mobile : l'image occupe 42 % de la largeur de l'écran (45 % en tablette, 50 % en desktop).
+    --rouge-haut-gauche: 64px;     // Haut de la bande rouge, à gauche, mesuré depuis le haut de la section.
+    --rouge-haut-droite: 136px;    // Haut de la bande rouge, à droite : la bande orange du haut forme une oblique.
+    --rouge-bas-gauche: 128px;     // Bas de la bande rouge, à gauche, mesuré depuis le bas de la section.
+    --rouge-bas-droite: 96px;      // Bas de la bande rouge, à droite : la bande orange du bas forme une autre oblique.
+    display: flex;                 // Boîte flexible : le titre et le contenu s'empilent.
+    flex-direction: column;        // Un sous l'autre.
+    position: relative;            // Repère des formes décoratives et de l'image : elles prennent la taille de la section, et non celle de l'écran.
+    isolation: isolate;            // Les formes en z-index négatif restent derrière le contenu de la section, sans passer sous la page.
+    padding-block: calc(var(--espace-96) + var(--espace-48)); // 144 px en haut et en bas : le titre et le bouton restent sur la bande rouge, loin des obliques orange.
+    z-index: 0;                    // Crée une couche : la section passe par-dessus le bas de l'image de « Conditions de travail ».
+}
+
+.accueil-qui-nous-representons__titre,
+.accueil-qui-nous-representons-contenu {
+    padding-left: calc(var(--ratio-image) * 100vw + var(--espace-16)); // Mobile : le titre et le texte sont dans la colonne de droite, 16 px après l'image ; le titre passe sur deux lignes.
+    padding-right: var(--grille-marge);                                // Marge de la grille à droite.
 }
 
 .accueil-qui-nous-representons__titre {
-    padding-left: var(--grille-marge); // Titre aligné sur la marge de la grille, comme les titres des autres sections (30 px en mobile, 75 px en desktop).
-    text-decoration: underline;
+    text-decoration: underline;           // Titre souligné, comme les autres titres de l'accueil.
     margin: 0 0 var(--espace-titre-bloc); // Pas de marge en haut (l'espace vient du padding de la section) ; 24 px sous le titre.
 }
 
 .accueil-qui-nous-representons-contenu {
-    display: flex;
-    padding-right: var(--grille-marge); // Texte à la marge de la grille ; aucune marge à gauche : l'image touche le bord de l'écran.
+    display: flex; // Boîte flexible pour le bloc de texte.
 }
 
 .accueil-qui-nous-representons-textes {
-    margin-top: 10%;
-    flex: 1;       // Le texte prend toute la place qui reste à côté de l'image.
-    min-width: 0;  // Le texte passe à la ligne au lieu d'écraser l'image.
+    flex: 1;       // Le texte prend toute la place disponible.
+    min-width: 0;  // Le texte passe à la ligne au lieu de déborder.
 }
 
 .accueil-qui-nous-representons__bouton {
     margin-top: var(--espace-8); // 8 px entre le texte et le bouton « Voir page » ; couleurs et forme : .carte__bouton (composants/_cartes.scss).
 }
 
+// Image : à gauche, à la place de la bande rouge, à tous les formats.
+// Son haut et son bas suivent les bords de la bande rouge (les deux obliques orange) ; son côté droit a trois côtés, en polygone.
 .accueil-qui-nous-representons-sideImage {
-    clip-path: polygon(0 0, 76% 18%, 90% 74%, 0% 100%);
-    width: 45%;        // En mobile et tablette, l'image prend 45 % de la largeur ; le texte garde assez de place pour rester lisible.
-    flex-shrink: 0;    // L'image garde cette largeur : c'est le texte qui s'adapte.
-    align-self: flex-start; // L'image garde ses proportions au lieu de s'étirer à la hauteur du texte.
+    position: absolute;                        // L'image sort du flux : elle se place par rapport à la section.
+    top: 0;                                    // Boîte collée au haut de la section ; clip-path coupe ensuite le haut sur le bord de la bande rouge.
+    left: 0;                                   // Collée au bord gauche de l'écran.
+    width: calc(var(--ratio-image) * 100vw);   // 42 % de la largeur de l'écran en mobile.
+    height: 100%;                              // Toute la hauteur de la section (une image ne s'étire pas avec top et bottom seuls).
+    object-fit: cover;                         // La photo est recadrée pour remplir ce cadre, sans être déformée.
+    clip-path: polygon(
+        0 var(--rouge-haut-gauche),                                                                                                    // Haut gauche : sur le haut de la bande rouge.
+        72% calc(var(--rouge-haut-gauche) + (var(--rouge-haut-droite) - var(--rouge-haut-gauche)) * var(--ratio-image) * 0.72),       // Haut, à 72 % de la largeur : toujours sur le haut de la bande rouge.
+        88% 38%,                                                                                                                       // Côté droit : premier pli, vers l'extérieur.
+        100% 70%,                                                                                                                      // Côté droit : pointe la plus à droite, aux deux tiers de la hauteur.
+        84% calc(100% - var(--rouge-bas-gauche) + (var(--rouge-bas-gauche) - var(--rouge-bas-droite)) * var(--ratio-image) * 0.84),   // Bas, à 84 % de la largeur : sur le bas de la bande rouge.
+        0 calc(100% - var(--rouge-bas-gauche))                                                                                         // Bas gauche : sur le bas de la bande rouge.
+    );
 }
 
 .vec-Apropos-1 {
-    position: absolute;
-    inset: 0; // Couvre exactement la section : la forme ne déborde plus sur « Nos associés ».
-    background-color: #FFAF40;
-    clip-path: polygon(0 0, 100% 14%, 100% 100%, 0 89%);
-    z-index: -2;
+    position: absolute;          // Forme posée derrière le contenu de la section.
+    inset: 0;                    // Couvre exactement la section : la forme ne déborde plus sur « Nos associés ».
+    background-color: #FFAF40;   // Orange de la maquette.
+    clip-path: polygon(0 0, 100% var(--biais-haut-qui), 100% 100%, 0 calc(100% - var(--biais-bas-qui))); // Bande orange : ses diagonales du haut et du bas viennent de _limites-sections.scss.
+    z-index: -2;                 // Derrière la bande rouge.
 }
 
 .vec-Apropos-2 {
-    position: absolute;
-    inset: 0; // Couvre exactement la section : la forme ne déborde plus sur « Nos associés ».
-    background-color: var(--couleur-rouge-primaire);
-    clip-path: polygon(0 8%, 100% 17%, 100% 88%, 0 83%);
-    z-index: -1;
+    position: absolute;                               // Forme posée derrière le contenu de la section.
+    inset: 0;                                         // Couvre exactement la section : la forme ne déborde plus sur « Nos associés ».
+    background-color: var(--couleur-rouge-primaire);  // Rouge primaire du site.
+    clip-path: polygon(0 var(--rouge-haut-gauche), 100% var(--rouge-haut-droite), 100% calc(100% - var(--rouge-bas-droite)), 0 calc(100% - var(--rouge-bas-gauche))); // Bande rouge, à l'intérieur de la bande orange ; ses bords viennent des variables de la section.
+    z-index: -1;                                      // Devant la bande orange, derrière le texte et l'image.
 }
 
-@media (min-width: rupture.$tablette) {
-    .accueil-qui-nous-representons-sideImage {
-        height: 450px;     // En tablette, l'image prend une hauteur fixe de 450 px.
-        object-fit: cover; // La photo est recadrée pour remplir ce cadre, sans être déformée.
+@media (min-width: rupture.$tablette) { // Règles pour les écrans de 768 px et plus.
+    .accueil-qui-nous-representons {
+        --ratio-image: 0.45;                // Tablette : l'image occupe 45 % de la largeur de l'écran.
+        --rouge-haut-droite: 132px;         // Tablette : haut de la bande rouge à droite.
+        --rouge-bas-droite: 92px;           // Tablette : bas de la bande rouge à droite.
+        padding-bottom: var(--espace-96);   // Tablette : 96 px en bas suffisent, la colonne de texte est plus large.
+    }
+
+    .accueil-qui-nous-representons__titre,
+    .accueil-qui-nous-representons-contenu {
+        padding-left: calc(var(--ratio-image) * 100vw + var(--espace-24)); // Tablette : 24 px entre l'image et le texte.
+    }
+
+    .accueil-qui-nous-representons-contenu {
+        min-height: 450px;                  // Garde une section assez haute pour la grande image.
     }
 }
 
 @media (min-width: rupture.$desktop) {
     .accueil-qui-nous-representons {
-        margin-top: -120px; // Remonte la section de 120 px (la hauteur du biais orange) : la bande orange passe par-dessus le bas de l'image de « Conditions de travail », sans coin blanc à droite.
+        --ratio-image: 0.5;                           // Desktop : l'image occupe la moitié de la largeur de l'écran.
+        --rouge-haut-droite: 150px;                   // Desktop : haut de la bande rouge à droite.
+        --rouge-bas-gauche: 96px;                     // Desktop : bas de la bande rouge à gauche.
+        --rouge-bas-droite: 64px;                     // Desktop : bas de la bande rouge à droite.
+        padding-top: calc(var(--espace-96) + var(--espace-64)); // Desktop : titre à 160 px du haut, sur la bande rouge (elle commence à 150 px à droite).
+        margin-top: calc(-1 * var(--biais-haut-qui)); // Remonte la section de la hauteur du biais orange (120 px) : la bande orange passe par-dessus le bas de l'image de « Conditions de travail », sans coin blanc à droite.
     }
 
-    .vec-Apropos-1 {
-        clip-path: polygon(0 0, 100% 120px, 100% 100%, 0 calc(100% - 48px)); // Bande orange : biais du haut de 120 px ; en bas à gauche, elle dépasse la bande rouge de 48 px.
-    }
-
-    .vec-Apropos-2 {
-        clip-path: polygon(0 64px, 100% 150px, 100% calc(100% - 64px), 0 calc(100% - 96px)); // Bande rouge : en bas à gauche, elle s'arrête à 96 px du bas, pile au bas de l'image.
+    .accueil-qui-nous-representons__titre,
+    .accueil-qui-nous-representons-contenu {
+        padding-left: calc(var(--ratio-image) * 100vw + var(--espace-64)); // Desktop : 64 px entre l'image et le texte.
     }
 
     .accueil-qui-nous-representons__titre {
-        margin-bottom: var(--espace-8);    // 8 px seulement : le haut de l'image part de la base du titre.
+        margin-bottom: var(--espace-8);    // 8 px seulement sous le titre : le texte se centre ensuite dans la colonne.
     }
 
     .accueil-qui-nous-representons-contenu {
-        justify-content: space-between;     // Image à gauche, texte poussé à droite.
-        align-items: center;                // Le texte se centre verticalement à côté de la grande image.
-        gap: var(--espace-64);              // 64 px entre l'image et le texte.
+        align-items: center;               // Le texte se centre verticalement dans la colonne de droite.
+        min-height: 720px;                 // Garde la hauteur de la section d'avant (grande image de 720 px).
     }
 
     .accueil-qui-nous-representons-textes {
         max-width: var(--largeur-ligne-max); // Le texte ne dépasse pas 635 px de large : lignes plus faciles à lire.
-    }
-
-    .accueil-qui-nous-representons-sideImage {
-        width: 50%;        // Sur grand écran, l'image occupe la moitié de la largeur de la section.
-        height: 720px;     // Grande image qui descend de la base du titre jusqu'au bas de la section.
-        object-fit: cover; // La photo, en portrait, est recadrée pour remplir ce cadre, sans être déformée.
     }
 }

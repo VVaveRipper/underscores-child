@@ -1386,12 +1386,37 @@ img {
     height: 140px;
   }
 }
+.accueil {
+  --biais-bas-infolettres: 120px;
+  --biais-haut-qui: 80px;
+  --biais-bas-qui: 64px;
+}
+
+@media (min-width: 768px) {
+  .accueil {
+    --biais-haut-qui: 100px;
+    --biais-bas-qui: 76px;
+  }
+}
+@media (min-width: 1200px) {
+  .accueil {
+    --biais-bas-infolettres: 160px;
+    --biais-haut-qui: 120px;
+    --biais-bas-qui: 48px;
+  }
+}
 /* Accueil — Conditions de travail */
 .accueil-conditions-travail {
+  --ratio-image: 0.42;
   display: flex;
   flex-direction: column;
-  z-index: 1;
+  position: relative;
   padding-block: var(--espace-48) var(--espace-sections);
+}
+
+.accueil-conditions-travail__titre,
+.accueil-conditions-travail-contenu {
+  padding-right: calc(var(--ratio-image) * 100vw + var(--espace-16));
 }
 
 .accueil-conditions-travail__titre {
@@ -1416,62 +1441,78 @@ img {
 }
 
 .accueil-conditions-travail-sideImage {
-  clip-path: polygon(21% 0, 100% 21%, 100% 100%, 0 100%, 34% 46%);
-  width: 45%;
-  flex-shrink: 0;
-  align-self: flex-start;
+  position: absolute;
+  top: calc(-1 * var(--biais-bas-infolettres));
+  right: 0;
+  width: calc(var(--ratio-image) * 100vw);
+  height: calc(100% + var(--biais-bas-infolettres) + var(--biais-haut-qui));
+  object-fit: cover;
+  clip-path: polygon(21% calc(var(--biais-bas-infolettres) * var(--ratio-image) * 0.79), 100% 0, 100% 100%, 0 100%, 34% 46%);
 }
 
 @media (min-width: 768px) {
-  .accueil-conditions-travail-sideImage {
-    height: 500px;
-    object-fit: cover;
+  .accueil-conditions-travail {
+    --ratio-image: 0.45;
+  }
+  .accueil-conditions-travail__titre,
+  .accueil-conditions-travail-contenu {
+    padding-right: calc(var(--ratio-image) * 100vw + var(--espace-24));
+  }
+  .accueil-conditions-travail-contenu {
+    min-height: 500px;
   }
 }
 @media (min-width: 1200px) {
   .accueil-conditions-travail {
+    --ratio-image: 0.5;
     padding-bottom: 0;
   }
   .accueil-conditions-travail__titre {
     margin-bottom: var(--espace-8);
   }
   .accueil-conditions-travail-contenu {
-    justify-content: space-between;
     align-items: center;
-    gap: var(--espace-64);
+    min-height: 720px;
+    padding-right: calc(var(--ratio-image) * 100vw + var(--espace-64));
   }
   .accueil-conditions-travail-textes {
     max-width: var(--largeur-ligne-max);
   }
   .accueil-conditions-travail-sideImage {
-    width: 50%;
-    height: 720px;
-    object-fit: cover;
+    height: calc(100% + var(--biais-bas-infolettres));
   }
 }
 /* Accueil — Qui nous représentons */
 .accueil-qui-nous-representons {
+  --ratio-image: 0.42;
+  --rouge-haut-gauche: 64px;
+  --rouge-haut-droite: 136px;
+  --rouge-bas-gauche: 128px;
+  --rouge-bas-droite: 96px;
   display: flex;
   flex-direction: column;
   position: relative;
   isolation: isolate;
-  padding-block: var(--espace-96) var(--espace-96);
+  padding-block: calc(var(--espace-96) + var(--espace-48));
   z-index: 0;
 }
 
+.accueil-qui-nous-representons__titre,
+.accueil-qui-nous-representons-contenu {
+  padding-left: calc(var(--ratio-image) * 100vw + var(--espace-16));
+  padding-right: var(--grille-marge);
+}
+
 .accueil-qui-nous-representons__titre {
-  padding-left: var(--grille-marge);
   text-decoration: underline;
   margin: 0 0 var(--espace-titre-bloc);
 }
 
 .accueil-qui-nous-representons-contenu {
   display: flex;
-  padding-right: var(--grille-marge);
 }
 
 .accueil-qui-nous-representons-textes {
-  margin-top: 10%;
   flex: 1;
   min-width: 0;
 }
@@ -1481,17 +1522,20 @@ img {
 }
 
 .accueil-qui-nous-representons-sideImage {
-  clip-path: polygon(0 0, 76% 18%, 90% 74%, 0% 100%);
-  width: 45%;
-  flex-shrink: 0;
-  align-self: flex-start;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(var(--ratio-image) * 100vw);
+  height: 100%;
+  object-fit: cover;
+  clip-path: polygon(0 var(--rouge-haut-gauche), 72% calc(var(--rouge-haut-gauche) + (var(--rouge-haut-droite) - var(--rouge-haut-gauche)) * var(--ratio-image) * 0.72), 88% 38%, 100% 70%, 84% calc(100% - var(--rouge-bas-gauche) + (var(--rouge-bas-gauche) - var(--rouge-bas-droite)) * var(--ratio-image) * 0.84), 0 calc(100% - var(--rouge-bas-gauche)));
 }
 
 .vec-Apropos-1 {
   position: absolute;
   inset: 0;
   background-color: #FFAF40;
-  clip-path: polygon(0 0, 100% 14%, 100% 100%, 0 89%);
+  clip-path: polygon(0 0, 100% var(--biais-haut-qui), 100% 100%, 0 calc(100% - var(--biais-bas-qui)));
   z-index: -2;
 }
 
@@ -1499,41 +1543,47 @@ img {
   position: absolute;
   inset: 0;
   background-color: var(--couleur-rouge-primaire);
-  clip-path: polygon(0 8%, 100% 17%, 100% 88%, 0 83%);
+  clip-path: polygon(0 var(--rouge-haut-gauche), 100% var(--rouge-haut-droite), 100% calc(100% - var(--rouge-bas-droite)), 0 calc(100% - var(--rouge-bas-gauche)));
   z-index: -1;
 }
 
 @media (min-width: 768px) {
-  .accueil-qui-nous-representons-sideImage {
-    height: 450px;
-    object-fit: cover;
+  .accueil-qui-nous-representons {
+    --ratio-image: 0.45;
+    --rouge-haut-droite: 132px;
+    --rouge-bas-droite: 92px;
+    padding-bottom: var(--espace-96);
+  }
+  .accueil-qui-nous-representons__titre,
+  .accueil-qui-nous-representons-contenu {
+    padding-left: calc(var(--ratio-image) * 100vw + var(--espace-24));
+  }
+  .accueil-qui-nous-representons-contenu {
+    min-height: 450px;
   }
 }
 @media (min-width: 1200px) {
   .accueil-qui-nous-representons {
-    margin-top: -120px;
+    --ratio-image: 0.5;
+    --rouge-haut-droite: 150px;
+    --rouge-bas-gauche: 96px;
+    --rouge-bas-droite: 64px;
+    padding-top: calc(var(--espace-96) + var(--espace-64));
+    margin-top: calc(-1 * var(--biais-haut-qui));
   }
-  .vec-Apropos-1 {
-    clip-path: polygon(0 0, 100% 120px, 100% 100%, 0 calc(100% - 48px));
-  }
-  .vec-Apropos-2 {
-    clip-path: polygon(0 64px, 100% 150px, 100% calc(100% - 64px), 0 calc(100% - 96px));
+  .accueil-qui-nous-representons__titre,
+  .accueil-qui-nous-representons-contenu {
+    padding-left: calc(var(--ratio-image) * 100vw + var(--espace-64));
   }
   .accueil-qui-nous-representons__titre {
     margin-bottom: var(--espace-8);
   }
   .accueil-qui-nous-representons-contenu {
-    justify-content: space-between;
     align-items: center;
-    gap: var(--espace-64);
+    min-height: 720px;
   }
   .accueil-qui-nous-representons-textes {
     max-width: var(--largeur-ligne-max);
-  }
-  .accueil-qui-nous-representons-sideImage {
-    width: 50%;
-    height: 720px;
-    object-fit: cover;
   }
 }
 /* Accueil — Nos associés */

@@ -1,66 +1,91 @@
-@use '../settings/points-de-rupture' as rupture;
+@use '../settings/points-de-rupture' as rupture; // Importe les points de rupture (tablette, desktop) sous le nom « rupture ».
 
 // Accueil · Conditions de travail — mobile d'abord, puis tablette et desktop.
 // Gabarit : template-parts/accueil/conditions-travail.php
+// L'image sort du flux (position absolue), à droite, à tous les formats :
+// son haut colle à la diagonale du bas des Infolettres, son bas passe sous la bande orange de « Qui nous représentons ».
 
 /* Accueil — Conditions de travail */
 .accueil-conditions-travail {
-    display: flex;
-    flex-direction: column;
-    z-index: 1;
-    padding-block: var(--espace-48) var(--espace-sections); // La hauteur suit le contenu : 48 px en haut, 64 px en bas (96 px en desktop).
+    --ratio-image: 0.42;    // Mobile : l'image occupe 42 % de la largeur de l'écran (45 % en tablette, 50 % en desktop) ; sert aussi à calculer ses diagonales.
+    display: flex;          // Boîte flexible : le titre et le contenu s'empilent.
+    flex-direction: column; // Un sous l'autre.
+    position: relative;     // Repère de l'image en position absolue. Pas de z-index : « Qui nous représentons », plus bas dans la page, reste par-dessus et coupe le bas de l'image.
+    padding-block: var(--espace-48) var(--espace-sections); // La hauteur suit le contenu : 48 px en haut, 64 px en bas.
+}
+
+.accueil-conditions-travail__titre,
+.accueil-conditions-travail-contenu {
+    padding-right: calc(var(--ratio-image) * 100vw + var(--espace-16)); // Mobile : le titre et le texte s'arrêtent 16 px avant l'image ; le titre passe sur deux lignes.
 }
 
 .accueil-conditions-travail__titre {
-    padding-left: var(--grille-marge); // Titre aligné sur la marge de la grille, comme les titres des autres sections (30 px en mobile, 75 px en desktop).
-    text-decoration: underline;
+    padding-left: var(--grille-marge);    // Titre aligné sur la marge de la grille, comme les titres des autres sections (30 px en mobile, 75 px en desktop).
+    text-decoration: underline;           // Titre souligné, comme les autres titres de l'accueil.
     margin: 0 0 var(--espace-titre-bloc); // Pas de marge en haut ; 24 px sous le titre.
 }
 
 .accueil-conditions-travail-contenu {
-    display: flex;
-    padding-left: var(--grille-marge); // Texte à la marge de la grille ; aucune marge à droite : l'image touche le bord de l'écran.
+    display: flex;                     // Boîte flexible pour le bloc de texte.
+    padding-left: var(--grille-marge); // Texte à la marge de la grille.
 }
 
 .accueil-conditions-travail-textes {
-    margin-top: 5%;
-    flex: 1;       // Le texte prend toute la place qui reste à côté de l'image.
-    min-width: 0;  // Le texte passe à la ligne au lieu d'écraser l'image.
+    margin-top: 5%; // Un peu d'air entre le titre et le texte.
+    flex: 1;        // Le texte prend toute la place qui reste avant l'image.
+    min-width: 0;   // Le texte passe à la ligne au lieu de déborder.
 }
 
 .accueil-conditions-travail__bouton {
     margin-top: var(--espace-8); // 8 px entre le texte et le bouton « Voir page » ; couleurs et forme : .carte__bouton (composants/_cartes.scss).
 }
 
-
-
+// Image : à droite, du haut de la section (sous la diagonale des Infolettres) jusque sous la bande orange suivante.
 .accueil-conditions-travail-sideImage {
-    clip-path: polygon(21% 0, 100% 21%, 100% 100%, 0 100%, 34% 46%);
-    width: 45%;        // En mobile et tablette, l'image prend 45 % de la largeur ; le texte garde assez de place pour rester lisible.
-    flex-shrink: 0;    // L'image garde cette largeur : c'est le texte qui s'adapte.
-    align-self: flex-start; // L'image garde ses proportions au lieu de s'étirer à la hauteur du texte.
+    position: absolute;                                // L'image sort du flux : elle peut dépasser en haut et en bas de la section.
+    top: calc(-1 * var(--biais-bas-infolettres));       // Remonte de la hauteur du biais des Infolettres, sous leur diagonale.
+    right: 0;                                          // Collée au bord droit de l'écran.
+    width: calc(var(--ratio-image) * 100vw);           // 42 % de la largeur de l'écran en mobile.
+    height: calc(100% + var(--biais-bas-infolettres) + var(--biais-haut-qui)); // Hauteur de la section, plus le biais du haut, plus la partie cachée sous la bande orange de « Qui nous représentons » (une image ne s'étire pas avec top et bottom seuls).
+    object-fit: cover;                                 // La photo est recadrée pour remplir ce cadre, sans être déformée.
+    clip-path: polygon(
+        21% calc(var(--biais-bas-infolettres) * var(--ratio-image) * 0.79), // Haut gauche, en retrait à 21 % : sur la diagonale du bas des Infolettres.
+        100% 0,                                                              // Haut droit : sur la même diagonale, plus haut ; le haut suit l'oblique.
+        100% 100%,                                                           // Bas droit : caché sous la bande orange de « Qui nous représentons ».
+        0 100%,                                                              // Bas gauche : caché aussi sous la bande orange.
+        34% 46%                                                              // Pli du côté gauche, rentré vers l'intérieur : la forme en polygone d'origine.
+    );
 }
 
-@media (min-width: rupture.$tablette) {
-    .accueil-conditions-travail-sideImage {
-        height: 500px;     // En tablette, l'image prend une hauteur fixe de 500 px.
-        object-fit: cover; // La photo est recadrée pour remplir ce cadre, sans être déformée.
-    }
-}
-
-@media (min-width: rupture.$desktop) {
+@media (min-width: rupture.$tablette) { // Règles pour les écrans de 768 px et plus.
     .accueil-conditions-travail {
-        padding-bottom: 0; // L'image descend jusqu'au bas de la section : elle rejoint la bande orangée de « Qui nous représentons », sans bande blanche entre les deux.
+        --ratio-image: 0.45; // Tablette : l'image occupe 45 % de la largeur de l'écran.
     }
 
-    .accueil-conditions-travail__titre {
-        margin-bottom: var(--espace-8);    // 8 px seulement : le haut de l'image part de la base du titre.
+    .accueil-conditions-travail__titre,
+    .accueil-conditions-travail-contenu {
+        padding-right: calc(var(--ratio-image) * 100vw + var(--espace-24)); // Tablette : 24 px entre le texte et l'image.
     }
 
     .accueil-conditions-travail-contenu {
-        justify-content: space-between;     // Texte à gauche, image poussée à droite.
-        align-items: center;                // Le texte se centre verticalement à côté de la grande image.
-        gap: var(--espace-64);              // 64 px entre le texte et l'image.
+        min-height: 500px; // Garde une section assez haute pour la grande image, même si le texte est court.
+    }
+}
+
+@media (min-width: rupture.$desktop) { // Règles pour les écrans de 1200 px et plus.
+    .accueil-conditions-travail {
+        --ratio-image: 0.5; // Desktop : l'image occupe la moitié de la largeur de l'écran.
+        padding-bottom: 0;  // Le bas de la section passe sous « Qui nous représentons », qui remonte de 120 px.
+    }
+
+    .accueil-conditions-travail__titre {
+        margin-bottom: var(--espace-8); // 8 px seulement sous le titre : le texte se centre ensuite à côté de la grande image.
+    }
+
+    .accueil-conditions-travail-contenu {
+        align-items: center;                                                // Le texte se centre verticalement à côté de la grande image.
+        min-height: 720px;                                                  // Garde la hauteur de la section d'avant (grande image de 720 px).
+        padding-right: calc(var(--ratio-image) * 100vw + var(--espace-64)); // Le texte s'arrête 64 px avant l'image.
     }
 
     .accueil-conditions-travail-textes {
@@ -68,8 +93,6 @@
     }
 
     .accueil-conditions-travail-sideImage {
-        width: 50%;        // Sur grand écran, l'image occupe la moitié de la largeur de la section.
-        height: 720px;     // Grande image qui descend de la base du titre jusqu'au bas de la section.
-        object-fit: cover; // La photo, en portrait, est recadrée pour remplir ce cadre, sans être déformée.
+        height: calc(100% + var(--biais-bas-infolettres)); // Desktop : « Qui nous représentons » remonte déjà sur le bas de la section ; l'image s'arrête au bas de la section.
     }
 }
