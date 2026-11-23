@@ -106,6 +106,10 @@
     cursor: pointer;
 }
 
+.site-header .search-toggle:hover{
+   background-color: var(--couleur-jaune-interactif);
+}
+
 .site-header .search-toggle img {
     width: 2rem;
     height: 2rem;
