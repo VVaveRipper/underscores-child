@@ -279,13 +279,6 @@
     grid-area: reseaux;
   }
 
-  // Filiales : une sous l'autre, comme dans la maquette.
-  .pied-de-page__filiales .pied-de-page__liste-logos {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0;
-  }
-
   .pied-de-page__bas {
     grid-area: bas;
     margin-top: var(--espace-48);
