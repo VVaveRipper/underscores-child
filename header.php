@@ -43,9 +43,7 @@
 					</a>
 					<div class="header-actions">
 
-						<button type="button" class="search-toggle" aria-controls="menu-panneau" aria-expanded="false" aria-label="Rechercher">
-							<img class="search-icon" src="<?php echo esc_url(get_stylesheet_directory_uri() . '/images/loupe2.svg'); ?>" alt="" width="29" height="30">
-						</button>
+
 						<button type="button" class="menu-toggle" aria-controls="menu-panneau" aria-expanded="false" aria-label="Menu principal">
 							<img class="burger-menu" src="<?php echo esc_url(get_stylesheet_directory_uri() . '/images/burger-menu-right-svgrepo-com.svg'); ?>" alt="" width="32" height="32">
 							<img class="burger-fermer" src="<?php echo esc_url(get_stylesheet_directory_uri() . '/images/fermer-menu.svg'); ?>" alt="" width="32" height="32">
@@ -78,6 +76,9 @@
 	);
 	?>
 </nav>
+<button type="button" class="search-toggle" aria-controls="menu-panneau" aria-expanded="false" aria-label="Rechercher">
+							<img class="search-icon" src="<?php echo esc_url(get_stylesheet_directory_uri() . '/images/loupe2.svg'); ?>" alt="" width="29" height="30">
+						</button>
 </div><!-- .header-contenu -->
 
 		<!-- Panneau du menu : glisse depuis le haut en mobile et tablette (ouvert par js/Navigation.js).
