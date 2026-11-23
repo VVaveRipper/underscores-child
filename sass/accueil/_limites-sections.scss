@@ -1,26 +1,29 @@
 @use '../settings/points-de-rupture' as rupture; // Importe les points de rupture (tablette, desktop) sous le nom « rupture ».
 
-// Accueil · Limites entre les sections : les pentes des diagonales qui séparent les sections.
-// Les images de « Conditions de travail » et de « Qui nous représentons » suivent ces mêmes diagonales.
+// Accueil · Limites entre les sections : la pente des lignes orange et la hauteur des sections.
+// Toutes les lignes orange ont la même pente : elles montent ou descendent du même nombre de pixels d'un bord de l'écran à l'autre, donc elles ont le même angle.
+// Sens : au-dessus de « Conditions de travail », la ligne descend de droite à gauche ; dans « Qui nous représentons », elle descend de gauche à droite (en miroir).
+// La zone blanche de « Conditions de travail » et la bande rouge de « Qui nous représentons » ont la même hauteur visible, mesurée au milieu de l'écran.
 // Les valeurs sont posées sur <main class="accueil"> : toutes les sections de l'accueil peuvent les lire.
 
 .accueil {
-    --biais-bas-infolettres: 120px; // Le bas des Infolettres monte de 120 px de gauche à droite (même valeur que --biais-infolettres dans _infolettres.scss).
-    --biais-haut-qui: 80px;         // Le haut de la bande orange de « Qui nous représentons » descend de 80 px de gauche à droite.
-    --biais-bas-qui: 64px;          // Le bas de la bande orange de « Qui nous représentons » descend de 64 px de gauche à droite.
+    --pente-orange: 60px;                          // Mobile et tablette : chaque ligne orange monte ou descend de 60 px d'un bord à l'autre ; _infolettres.scss lit aussi cette valeur.
+    --biais-bas-infolettres: var(--pente-orange);  // Le bas des Infolettres suit la pente commune.
+    --biais-haut-qui: var(--pente-orange);         // Le haut de la bande orange de « Qui nous représentons » suit la pente commune.
+    --biais-bas-qui: var(--pente-orange);          // Le bas de la bande orange de « Qui nous représentons » suit la pente commune.
+    --epaisseur-bande-orange: 64px;                // Hauteur des bandes orange au-dessus et au-dessous de la bande rouge (bords parallèles, donc épaisseur constante).
+    --hauteur-sections: clamp(420px, calc(830px - 54vw), 630px); // Mobile : hauteur visible commune, plus grande sur un écran étroit (le texte y prend plus de lignes) ; environ 630 px à 375 px de large, 530 px à 560 px, jamais moins de 420 px ni plus de 630 px.
 }
 
 @media (min-width: rupture.$tablette) { // Règles pour les écrans de 768 px et plus.
     .accueil {
-        --biais-haut-qui: 100px;    // Tablette : diagonale du haut un peu plus marquée, à l'échelle de la largeur.
-        --biais-bas-qui: 76px;      // Tablette : diagonale du bas un peu plus marquée.
+        --hauteur-sections: 760px;     // Tablette : hauteur visible commune de la zone blanche de « Conditions de travail » et de la bande rouge de « Qui nous représentons ».
     }
 }
 
 @media (min-width: rupture.$desktop) { // Règles pour les écrans de 1200 px et plus.
     .accueil {
-        --biais-bas-infolettres: 160px; // Desktop : le bas des Infolettres monte de 160 px (même valeur que dans _infolettres.scss).
-        --biais-haut-qui: 120px;        // Desktop : le haut de la bande orange descend de 120 px.
-        --biais-bas-qui: 48px;          // Desktop : le bas de la bande orange descend de 48 px.
+        --pente-orange: 80px;          // Desktop : les lignes orange montent ou descendent de 80 px d'un bord à l'autre.
+        --hauteur-sections: 900px;     // Desktop : hauteur visible commune de la zone blanche et de la bande rouge.
     }
 }

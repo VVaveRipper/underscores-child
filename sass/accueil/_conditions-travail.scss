@@ -10,8 +10,10 @@
     --ratio-image: 0.42;    // Mobile : l'image occupe 42 % de la largeur de l'écran (45 % en tablette, 50 % en desktop) ; sert aussi à calculer ses diagonales.
     display: flex;          // Boîte flexible : le titre et le contenu s'empilent.
     flex-direction: column; // Un sous l'autre.
+    justify-content: center; // Mobile et tablette : le titre et le texte sont centrés en hauteur dans la section.
     position: relative;     // Repère de l'image en position absolue. Pas de z-index : « Qui nous représentons », plus bas dans la page, reste par-dessus et coupe le bas de l'image.
-    padding-block: var(--espace-48) var(--espace-sections); // La hauteur suit le contenu : 48 px en haut, 64 px en bas.
+    padding-block: var(--espace-32) var(--espace-40); // Mobile : 32 px en haut, 40 px en bas, pour une section moins haute (48 et 64 px à partir de la tablette).
+    min-height: calc(var(--hauteur-sections) - (var(--biais-bas-infolettres) + var(--biais-haut-qui)) / 2); // Hauteur visible au milieu de l'écran = --hauteur-sections, comme « Qui nous représentons » (les deux obliques orange agrandissent la partie visible).
 }
 
 .accueil-conditions-travail__titre,
@@ -31,7 +33,7 @@
 }
 
 .accueil-conditions-travail-textes {
-    margin-top: 5%; // Un peu d'air entre le titre et le texte.
+    margin-top: 0;  // Mobile : le texte suit le titre de près ; la marge de 24 px sous le titre suffit.
     flex: 1;        // Le texte prend toute la place qui reste avant l'image.
     min-width: 0;   // Le texte passe à la ligne au lieu de déborder.
 }
@@ -59,23 +61,25 @@
 
 @media (min-width: rupture.$tablette) { // Règles pour les écrans de 768 px et plus.
     .accueil-conditions-travail {
-        --ratio-image: 0.45; // Tablette : l'image occupe 45 % de la largeur de l'écran.
+        --ratio-image: 0.45;                                    // Tablette : l'image occupe 45 % de la largeur de l'écran.
+        padding-block: var(--espace-48) var(--espace-sections); // Tablette : 48 px en haut, 64 px en bas.
+    }
+
+    .accueil-conditions-travail-textes {
+        margin-top: 5%; // Tablette : un peu d'air entre le titre et le texte.
     }
 
     .accueil-conditions-travail__titre,
     .accueil-conditions-travail-contenu {
         padding-right: calc(var(--ratio-image) * 100vw + var(--espace-24)); // Tablette : 24 px entre le texte et l'image.
     }
-
-    .accueil-conditions-travail-contenu {
-        min-height: 500px; // Garde une section assez haute pour la grande image, même si le texte est court.
-    }
 }
 
 @media (min-width: rupture.$desktop) { // Règles pour les écrans de 1200 px et plus.
     .accueil-conditions-travail {
         --ratio-image: 0.5; // Desktop : l'image occupe la moitié de la largeur de l'écran.
-        padding-bottom: 0;  // Le bas de la section passe sous « Qui nous représentons », qui remonte de 120 px.
+        padding-bottom: 0;  // Le bas de la section passe sous « Qui nous représentons », qui remonte de 160 px.
+        min-height: calc(var(--hauteur-sections) + var(--biais-haut-qui) - (var(--biais-bas-infolettres) + var(--biais-haut-qui)) / 2); // Desktop : on ajoute la partie cachée sous « Qui nous représentons », qui remonte de la hauteur de son biais.
     }
 
     .accueil-conditions-travail__titre {
@@ -83,8 +87,8 @@
     }
 
     .accueil-conditions-travail-contenu {
+        flex: 1;                                                            // Le contenu prend toute la hauteur qui reste sous le titre.
         align-items: center;                                                // Le texte se centre verticalement à côté de la grande image.
-        min-height: 720px;                                                  // Garde la hauteur de la section d'avant (grande image de 720 px).
         padding-right: calc(var(--ratio-image) * 100vw + var(--espace-64)); // Le texte s'arrête 64 px avant l'image.
     }
 

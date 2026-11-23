@@ -4,7 +4,7 @@
 
 /* Accueil — Infolettres */
 .accueil-infolettres {
-    --biais-infolettres: 120px; // Le bas de la section monte de 120 px de la gauche vers la droite.
+    --biais-infolettres: var(--pente-orange); // Le bas de la section monte de la gauche vers la droite, avec la pente commune des lignes orange (_limites-sections.scss).
     background-color: var(--couleur-rouge-primaire);
     clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--biais-infolettres)), 0 100%); // Bas de la section en biais : plus haut à droite qu'à gauche.
     position: relative; // Repère des formes décoratives, placées en bas de la section.
@@ -77,10 +77,10 @@
     position: absolute; // Posée sur la section, sans prendre de place dans le contenu.
     bottom: 0; // Collée au bas de la section.
     left: 0; // Collée au bord gauche.
-    clip-path: polygon(0 0, 0% 100%, 100% 43%); // Triangle : la pointe de droite est à 43 % de la hauteur.
+    clip-path: polygon(0 0, 0% 100%, 100% calc(var(--biais-infolettres) / 2)); // Triangle : sa pointe tombe pile sur le haut de la bande jaune ; son bord du haut a le même angle que les autres lignes orange, en miroir.
     background-color: var(--couleur-orange-doux);
-    width: 25%;
-    height: 90px; // Triangle orange en bas à gauche, par-dessus la bande jaune.
+    width: 50%; // Le triangle couvre la moitié gauche : sur cette largeur, la pente commune lui donne une hauteur visible égale à la pente (80 px en desktop).
+    height: calc(var(--biais-infolettres) + 40px); // Hauteur de la boîte : la pente, plus l'épaisseur de la bande jaune (40 px) qui cache le bas du triangle.
 }
 
 #vec-jaune {
@@ -107,10 +107,6 @@
 @media (min-width: rupture.$desktop) {
     //1200px
 
-    .accueil-infolettres {
-        --biais-infolettres: 160px; // Sur grand écran, le biais du bas monte un peu plus (160 px), à l'échelle de la largeur.
-    }
-
     .accueil-infolettres h2:not(.accueil-infolettres__date),
     .accueil-infolettres p {
         margin: auto 75px;
@@ -131,11 +127,5 @@
         min-height: 375px*1.5;
         margin-top: 50px;
         padding: 20px 75px;
-    }
-
-    // DECO //
-
-    #vec-orange {
-        height: 140px; // Triangle orange plus grand sur grand écran.
     }
 }
