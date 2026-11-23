@@ -42,6 +42,7 @@ export class Carrousel {
 
     onPointerDown(event) {
         if (this.maxScroll === 0 || event.button !== 0) return;
+        if (event.target instanceof Element && event.target.closest('a, button')) return;
 
         this.dragging = true;
         this.startX = event.clientX;
