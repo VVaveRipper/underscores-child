@@ -16,7 +16,7 @@
 // Prépare la dernière infolettre à afficher.
 $requete_infolettres = new WP_Query( [
 	'post_type'      => 'infolettre', // Seulement les entrées du type de contenu « Infolettre ».
-	'posts_per_page' => 6,            // Six infolettres : les plus récentes, car WordPress trie par date de publication, de la plus récente à la plus ancienne.
+	'posts_per_page' => 3,            // Six infolettres : les plus récentes, car WordPress trie par date de publication, de la plus récente à la plus ancienne.
 	'no_found_rows'  => true,         // Pas de pagination ici : WordPress n'a pas besoin de compter le total.
 ] );
 
@@ -40,13 +40,17 @@ $intro_infolettres       = sppcm_champs_accueil()['infolettres_intro'] ?? ''; //
 			<article class="accueil-infolettres__carte"><?php // La carte de la dernière infolettre. ?>
 				<h2 class="accueil-infolettres__date"><time datetime="<?php echo esc_attr( get_the_date( 'Y-m-d' ) ); ?>"><?php echo esc_html( get_the_date( 'j F Y' ) ); ?></time></h2><?php // La date sert de titre à la carte (ex. 4 juin 2026) ; <time> donne aussi la date en format machine (2026-06-04). ?>
 			
-				<!-- <ul class="accueil-infolettres__sujets"><?php // Liste à puces des sujets de l'infolettre. ?>
+				<ul class="accueil-infolettres__sujets"><?php // Liste à puces des sujets de l'infolettre.Montrer seulement trois sujets. ?>
+					<?php $sujets_conte = 0; ?>
 					<?php foreach ( $sujets as $sujet ) : // Début de la boucle : une fois par case du tableau des sujets. ?>
 						<?php $sujet = trim( $sujet ); // Retire les espaces et le caractère invisible de fin de ligne (\r) au début et à la fin du sujet. ?>
 						<?php if ( '' === $sujet ) continue; // Ligne vide : on passe directement au sujet suivant, pour ne pas afficher de puce vide. ?>
+						<?php if ( $sujets_conte >= 3 ) break; ?>
 						<li><?php echo esc_html( $sujet ); ?></li><?php // Un sujet. ?>
+						<?php $sujets_conte++; ?>
 					<?php endforeach; // Fin de la boucle des sujets. ?>
-				</ul><?php // Fin de la liste des sujets. ?> -->
+					<p>. . .</p>
+				</ul><?php // Fin de la liste des sujets. ?>
 				
 				<a class="bouton accueil-infolettres__bouton carte__bouton" href="<?php echo esc_url( $champs['infolettre_lien'] ); ?>">Voir page
 				<span class="screen-reader-text"> : infolettre du <?php echo esc_html( get_the_date( 'j F Y' ) ); ?></span></a><?php // Lien vers l'infolettre complète sur Sway ; le texte caché dit au lecteur d'écran quelle infolettre il ouvre. ?>
