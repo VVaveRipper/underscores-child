@@ -438,8 +438,7 @@ img {
 
 .main-navigation,
 .recherche {
-  max-width: 40rem;
-  margin-inline: auto;
+  max-width: 50rem;
 }
 
 .main-navigation ul {
@@ -523,12 +522,13 @@ img {
 
 @media (min-width: 1200px) {
   .menu-panneau {
-    top: 100%;
-    left: 20%;
+    top: 90%;
+    left: 55%;
     right: 5rem;
-    width: 40rem;
+    width: 50rem;
+    z-index: -2;
     max-height: none;
-    padding: 1rem;
+    padding: 1.5rem;
     overflow: visible;
     clip-path: none;
     transform: none;
