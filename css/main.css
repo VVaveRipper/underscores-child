@@ -316,14 +316,14 @@ img {
 }
 
 .header-background {
-  position: absolute;
+  position: fixed;
   top: 0;
   left: 0;
   z-index: -2;
   width: 100%;
   height: 16vh;
   background-color: var(--couleur-bordeaux-fonce);
-  clip-path: polygon(0 0, 100% 0%, 100% 100%, 50% 80%, 0 100%);
+  clip-path: polygon(0 0, 100% 0%, 100% 100%, 50% 90%, 0 100%);
 }
 
 .site-header .menu-toggle {
@@ -963,6 +963,7 @@ img {
   display: flex;
   position: relative;
   overflow: hidden;
+  margin-top: -15px;
 }
 
 .accueil-hero__diapositives {
