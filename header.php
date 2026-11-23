@@ -30,9 +30,9 @@
 
 	<div id="page" class="site">
 		<a class="skip-link screen-reader-text" href="#primary"><?php esc_html_e('Skip to content', 'underscores'); ?></a>
-		<div class="header-background"></div>
 		<!-- data-js-component="Navigation" : instancie la classe Navigation (voir js/classMapping.js). -->
 		<header id="masthead" class="site-header" data-js-component="Navigation">
+			<div class="header-background"></div>
 
 			<div class="header-contenu">
 				<div class="site-branding">
