@@ -41,7 +41,6 @@
         cursor: grabbing;
     }
 
-   
 }
 
 .accueil-actualites__liste__inner {
@@ -53,6 +52,21 @@
     margin: auto 20px;
     user-select: none;
 
+}
+
+.accueil-actualite__bouton {
+    display: inline-flex; // Boîte flexible en ligne, pour aligner le texte et la flèche.
+    align-items: center; // Centre le texte et la flèche verticalement.
+    height: 22%;
+    margin: auto 30px auto 0;
+    align-self: center;
+    padding: 0 var(--espace-8); // 8 px de marge intérieure à gauche et à droite.
+    border-radius: var(--rayon-pilule); // Forme de pilule.
+    background-color: var(--couleur-jaune-interactif); // Fond jaune des éléments cliquables.
+    color: var(--couleur-noir-texte); // Texte noir.
+    font-size: var(--taille-bouton); // 14 px.
+    text-decoration: none; // Retire le soulignement du lien.
+    white-space: nowrap; // Garde « Voir page » sur une seule ligne.
 }
 
 // DECO //
@@ -89,7 +103,7 @@
 
     .line {
         margin: 22.5px 75px auto;
-    top: 200px;
+        top: 200px;
     }
 
 }

@@ -45,6 +45,7 @@ $intro_actualites = sppcm_champs_accueil()['actualites_intro'] ?? ''; // Texte d
 				
 				
 			<?php endwhile; // Fin de la boucle : on repart au début avec la nouvelle suivante. ?>
+			<a class="bouton accueil-actualite__bouton" href="<?php echo esc_url( $champs['actualites_lien'] ); ?>">Voir plus</a>
 			</div>
 		</div><?php // Fin de la rangée de cartes. ?>
 		<?php wp_reset_postdata(); // Remet la page dans son état normal après la boucle. ?>
