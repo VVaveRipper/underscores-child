@@ -27,7 +27,7 @@ $intro_infolettres       = sppcm_champs_accueil()['infolettres_intro'] ?? ''; //
 <div class="accueil-infolettres__intro">
 	<h2 id="accueil-infolettres-titre" class="accueil-infolettres__titre">Infolettres</h2><?php // Titre de la section. ?>
 	<?php if ( $intro_infolettres ) : // Vérifie que le texte d'intro a été rempli dans l'admin. ?>
-		<p><?php echo esc_html( $intro_infolettres ); ?></p><?php // Texte d'intro ; esc_html() neutralise le HTML tapé. ?>
+		<p id="accueil-infolettres-texte"><?php echo esc_html( $intro_infolettres ); ?></p><?php // Texte d'intro ; esc_html() neutralise le HTML tapé. ?>
 	<?php endif; // Fin du « si le texte d'intro est rempli ». ?>
 </div>
 	<?php if ( $requete_infolettres->have_posts() ) : // Vérifie qu'il y a au moins une infolettre avant d'afficher la carte. ?>
@@ -37,7 +37,11 @@ $intro_infolettres       = sppcm_champs_accueil()['infolettres_intro'] ?? ''; //
 			<?php $champs = get_fields(); // Va chercher tous ses champs ACF d'un coup, dans un tableau. ?>
 			<?php $sujets = explode( "\n", $champs['infolettre_sujets'] ); // Coupe le texte des sujets à chaque retour de ligne : on obtient un tableau avec un sujet par case. ?>
 		
-			<article class="accueil-infolettres__carte"><?php // La carte de la dernière infolettre. ?>
+			
+				
+					<a href="<?php echo esc_url( $champs['infolettre_lien'] ); ?>">
+					
+				<article class="accueil-infolettres__carte"><?php // La carte de la dernière infolettre. ?>
 				<h2 class="accueil-infolettres__date"><time datetime="<?php echo esc_attr( get_the_date( 'Y-m-d' ) ); ?>"><?php echo esc_html( get_the_date( 'j F Y' ) ); ?></time></h2><?php // La date sert de titre à la carte (ex. 4 juin 2026) ; <time> donne aussi la date en format machine (2026-06-04). ?>
 			
 				<ul class="accueil-infolettres__sujets"><?php // Liste à puces des sujets de l'infolettre.Montrer seulement trois sujets. ?>
@@ -51,13 +55,17 @@ $intro_infolettres       = sppcm_champs_accueil()['infolettres_intro'] ?? ''; //
 					<?php endforeach; // Fin de la boucle des sujets. ?>
 					<p>. . .</p>
 				</ul><?php // Fin de la liste des sujets. ?>
-				
+				<p id="voir-page">Voir page</p>
 				<a class="bouton accueil-infolettres__bouton carte__bouton" href="<?php echo esc_url( $champs['infolettre_lien'] ); ?>">Voir page
 				<span class="screen-reader-text"> : infolettre du <?php echo esc_html( get_the_date( 'j F Y' ) ); ?></span></a><?php // Lien vers l'infolettre complète sur Sway ; le texte caché dit au lecteur d'écran quelle infolettre il ouvre. ?>
 			</article><?php // Fin de la carte. ?>
 		
+				</a>
 		<?php endwhile; // Fin de la boucle. ?>
+			
 		</div>
+				
+			
 		<?php wp_reset_postdata(); // Remet la page dans son état normal après la boucle. ?>
 	<?php endif; // Fin du « s'il y a au moins une infolettre ». ?>
 
