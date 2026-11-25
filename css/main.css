@@ -367,9 +367,12 @@ img {
 
 .site-header .search-toggle {
   display: flex;
+  align-items: center;
+  justify-content: center;
   margin: 0;
-  padding: 0;
+  padding: 0.5rem;
   border: none;
+  border-radius: 0.25rem;
   background: transparent;
   cursor: pointer;
 }
@@ -383,6 +386,16 @@ img {
   height: 2rem;
 }
 
+@media (min-width: 768px) {
+  .header-contenu {
+    gap: 1.5rem;
+    padding: 0 3rem;
+  }
+  .site-header .search-toggle img {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+}
 .site-branding {
   display: flex;
   align-items: center;
@@ -405,7 +418,21 @@ img {
   display: none;
 }
 
+.header-contenu {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0 1.5rem;
+}
+
 .header-navigation-right {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  margin-left: auto;
+}
+.header-navigation-right > ul {
   display: none;
 }
 
@@ -558,11 +585,13 @@ img {
     margin-top: 0;
   }
   .header-contenu {
-    display: flex;
-    align-items: center;
     justify-content: flex-start;
     gap: 4rem;
     padding: 0 4rem;
+  }
+  .site-header .search-toggle img {
+    width: 2rem;
+    height: 2rem;
   }
   .header-navigation-menu {
     display: none;
@@ -572,13 +601,10 @@ img {
     justify-content: flex-start;
     gap: 3rem;
   }
+  .header-actions,
   .site-header .menu-toggle,
   .main-navigation {
     display: none;
-  }
-  .header-navigation-right {
-    display: flex;
-    margin-left: auto;
   }
   .header-navigation-right > ul {
     display: flex;

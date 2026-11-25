@@ -99,9 +99,12 @@
 
 .site-header .search-toggle {
     display: flex;
+    align-items: center;
+    justify-content: center;
     margin: 0;
-    padding: 0;
+    padding: 0.5rem;               
     border: none;
+    border-radius: 0.25rem;
     background: transparent;
     cursor: pointer;
 }
@@ -113,6 +116,19 @@
 .site-header .search-toggle img {
     width: 2rem;
     height: 2rem;
+}
+
+//Version Tbleete
+@media (min-width: $tablette) {
+    .header-contenu {
+        gap: 1.5rem;
+        padding: 0 3rem;
+    }
+
+    .site-header .search-toggle img {
+        width: 2.5rem;
+        height: 2.5rem;
+    }
 }
 
 .site-branding {
@@ -140,9 +156,25 @@
 display: none;
 }
 
-// Navigation de droite : cachée en mobile (et tablette), visible à partir du format desktop.
+// Version mobile et tablette : logo gauche, navigation (loupe) puis burger à droite.
+.header-contenu {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0 1.5rem;
+}
+
+// Navigation de droite : en mobile et tablette elle ne montre que la loupe, les liens apparaissent en desktop.
 .header-navigation-right {
-    display: none;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    margin-left: auto;
+
+    > ul {
+        display: none;
+    }
 }
 
 .header-navigation-menu {
@@ -317,13 +349,16 @@ display: none;
         margin-top: 0;
     }
 
-    // Une seule rangée : logo + loupe à gauche, navigation à droite.
+    // Desktop : logo à gauche, liens puis loupe à droite.
     .header-contenu {
-        display: flex;
-        align-items: center;
         justify-content: flex-start;
         gap: 4rem;
         padding: 0 4rem;
+    }
+
+    .site-header .search-toggle img {
+        width: 2rem;
+        height: 2rem;
     }
 
     .header-navigation-menu {
@@ -337,15 +372,13 @@ display: none;
     }
 
     // Le menu mobile (burger) n'est pas utilisé au format desktop, seule la loupe reste.
+    .header-actions,
     .site-header .menu-toggle,
     .main-navigation {
         display: none;
     }
 
     .header-navigation-right {
-        display: flex;
-        margin-left: auto;
-
         > ul {
             display: flex;
             align-items: center;
