@@ -14,6 +14,13 @@
     flex-direction: column;
 }
 
+#accueil-infolettres-carte-liste {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    justify-content: center;
+}
+
 .accueil-infolettres h2:not(.accueil-infolettres__date) {
     border-top: solid black 1px;
     padding-top: 61px;
@@ -22,6 +29,10 @@
 .accueil-infolettres h2:not(.accueil-infolettres__date),
 .accueil-infolettres p {
     margin: auto 30px;
+}
+
+.accueil-infolettres p {
+    margin: auto 30px 30px;
 }
 
 .accueil-infolettres__voir-plus {
@@ -41,19 +52,40 @@
 // ARTICLE //
 .accueil-infolettres article {
     border-radius: 42px 0;
-    background: white;
+    background-color: white;
     width: 80%;
     position: relative;
     display: flex;
     align-self: center;
     flex-direction: column;
     justify-content: start;
-    margin-top: 27px;
+    margin:10px 40px;
     padding: 20px 30px;
+    transition: background-color 300ms, font-size 300ms;
+}
+
+
+.accueil-infolettres article:hover {
+    background-color: var(--couleur-jaune-interactif);
+
+}
+
+.accueil-infolettres article:first-child {
+   border: black solid 3px;
 }
 
 .accueil-infolettres article li {
     margin: auto auto 10px auto;
+}
+
+.accueil-infolettres article ul {
+   padding:0 3px;
+}
+
+.accueil-infolettres article ul p {
+  text-align: left;
+  margin: 0 0 30px 0;
+  font-weight: bold;
 }
 
 .accueil-infolettres__date {
@@ -62,7 +94,6 @@
 }
 
 .accueil-infolettres__sujets {
-    align-items: flex-start;
     margin: 0;
     line-height: normal;
 }
@@ -89,7 +120,7 @@
     bottom: 0; // Collée au bas de la section.
     left: 0; // Collée au bord gauche.
     background-color: var(--couleur-orange-clair);
-    clip-path: polygon(0 calc(100% - 40px), 100% calc(100% - var(--biais-infolettres) - 40px), 100% 100%, 0% 100%); // Bande de 40 px qui suit le bas en biais de la section.
+    clip-path: polygon(0 calc(100% - 40px), 100% calc(100% - var(--biais-infolettres) - 40px), 100% 100%, 0% 100%); // Bande de 40 px qui suit le bas en biais de la section, avec la pente commune des lignes orange.
     height: calc(var(--biais-infolettres) + 40px); // Hauteur du biais, plus l'épaisseur de la bande.
 }
 
@@ -97,10 +128,6 @@
 
 @media (min-width: rupture.$tablette) {
     //768px
-
-    .accueil-infolettres article {
-        width: 60%;
-    }
 
 }
 
@@ -112,6 +139,10 @@
         margin: auto 75px;
     }
 
+    .accueil-infolettres p {
+    margin: auto 75px 75px;
+}
+
     .accueil-infolettres__voir-plus {
         width: 110*1.5px;
         height: 32*1.5px;
@@ -122,10 +153,14 @@
 
     // ARTICLE //
 
+     #accueil-infolettres-carte-liste {
+    flex-direction: row;
+}
+
     .accueil-infolettres article {
         width: 40%;
-        min-height: 375px*1.5;
-        margin-top: 50px;
+        
+        
         padding: 20px 75px;
     }
 }
