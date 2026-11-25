@@ -12,6 +12,7 @@
     display: flex;               // Boîte flexible : le bloc .accueil-hero__carrousel s'étire sur toute la hauteur du héro.
     position: relative;          // Sert de repère aux éléments en position absolue (photos et formes).
     overflow: hidden;            // Coupe ce qui dépasse du héro.
+    margin-top: -15px;
 }
 
 // Diaporama : les photos sont empilées derrière le texte, une seule visible à la fois.
