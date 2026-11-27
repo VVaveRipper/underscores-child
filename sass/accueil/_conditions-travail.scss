@@ -10,7 +10,7 @@
     --ratio-image: 0.42;    // Mobile : l'image occupe 42 % de la largeur de l'écran (45 % en tablette, 50 % en desktop) ; sert aussi à calculer ses diagonales.
     display: flex;          // Boîte flexible : le titre et le contenu s'empilent.
     flex-direction: column; // Un sous l'autre.
-    justify-content: center; // Mobile et tablette : le titre et le texte sont centrés en hauteur dans la section.
+    justify-content: center; // Toutes les tailles : le titre et le texte forment un bloc centré en hauteur dans la section.
     position: relative;     // Repère de l'image en position absolue. Pas de z-index : « Qui nous représentons », plus bas dans la page, reste par-dessus et coupe le bas de l'image.
     padding-block: var(--espace-32) var(--espace-40); // Mobile : 32 px en haut, 40 px en bas, pour une section moins haute (48 et 64 px à partir de la tablette).
     min-height: calc(var(--hauteur-sections) - (var(--biais-bas-infolettres) + var(--biais-haut-qui)) / 2); // Hauteur visible au milieu de l'écran = --hauteur-sections, comme « Qui nous représentons » (les deux obliques orange agrandissent la partie visible).
@@ -36,10 +36,12 @@
     margin-top: 0;  // Mobile : le texte suit le titre de près ; la marge de 24 px sous le titre suffit.
     flex: 1;        // Le texte prend toute la place qui reste avant l'image.
     min-width: 0;   // Le texte passe à la ligne au lieu de déborder.
+    font-size: var(--taille-texte-sections); // Taille fluide : le texte grandit avec la largeur de l'écran (_limites-sections.scss).
 }
 
 .accueil-conditions-travail__bouton {
     margin-top: var(--espace-8); // 8 px entre le texte et le bouton « Voir page » ; couleurs et forme : .carte__bouton (composants/_cartes.scss).
+    font-size: var(--taille-bouton-sections); // Le bouton grandit un peu avec le texte.
 }
 
 // Image : à droite, du haut de la section (sous la diagonale des Infolettres) jusque sous la bande orange suivante.
@@ -51,7 +53,7 @@
     height: calc(100% + var(--biais-bas-infolettres) + var(--biais-haut-qui)); // Hauteur de la section, plus le biais du haut, plus la partie cachée sous la bande orange de « Qui nous représentons » (une image ne s'étire pas avec top et bottom seuls).
     object-fit: cover;                                 // La photo est recadrée pour remplir ce cadre, sans être déformée.
     clip-path: polygon(
-        21% calc(var(--biais-bas-infolettres) * var(--ratio-image) * 0.79), // Haut gauche, en retrait à 21 % : sur la diagonale du bas des Infolettres.
+        0% calc(var(--biais-bas-infolettres) * var(--ratio-image) * 1), // Haut gauche, au bord gauche de l'image : sur la diagonale du bas des Infolettres (× 1 : toute la largeur de l'image est à sa droite).
         100% 0,                                                              // Haut droit : sur la même diagonale, plus haut ; le haut suit l'oblique.
         100% 100%,                                                           // Bas droit : caché sous la bande orange de « Qui nous représentons ».
         0 100%,                                                              // Bas gauche : caché aussi sous la bande orange.
@@ -82,18 +84,13 @@
         min-height: calc(var(--hauteur-sections) + var(--biais-haut-qui) - (var(--biais-bas-infolettres) + var(--biais-haut-qui)) / 2); // Desktop : on ajoute la partie cachée sous « Qui nous représentons », qui remonte de la hauteur de son biais.
     }
 
-    .accueil-conditions-travail__titre {
-        margin-bottom: var(--espace-8); // 8 px seulement sous le titre : le texte se centre ensuite à côté de la grande image.
-    }
-
     .accueil-conditions-travail-contenu {
-        flex: 1;                                                            // Le contenu prend toute la hauteur qui reste sous le titre.
-        align-items: center;                                                // Le texte se centre verticalement à côté de la grande image.
         padding-right: calc(var(--ratio-image) * 100vw + var(--espace-64)); // Le texte s'arrête 64 px avant l'image.
     }
 
     .accueil-conditions-travail-textes {
-        max-width: var(--largeur-ligne-max); // Le texte ne dépasse pas 635 px de large : lignes plus faciles à lire.
+        margin-top: 0;   // Le texte suit le titre à 24 px (marge sous le titre) ; le titre et le texte forment un bloc centré en hauteur dans la section.
+        max-width: 32em; // Environ 65 caractères par ligne, quelle que soit la taille du texte : lignes faciles à lire.
     }
 
     .accueil-conditions-travail-sideImage {

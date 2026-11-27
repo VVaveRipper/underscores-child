@@ -35,6 +35,7 @@
     margin: var(--espace-titre-bloc) 0; // 24 px sous le texte d'intro ; la marge de la grille à gauche et à droite (30 px en mobile et en tablette, 75 px en desktop).
     overflow: hidden; // Coupe les cartes au bord des marges : le carrousel reste aligné sur le titre, avec un espace de chaque côté.
     cursor: grab;
+    touch-action: pan-y; // Tactile : glisser vers le haut ou le bas fait défiler la page ; glisser de côté fait bouger les cartes (Carrousel.js).
 
 
     &.dragging {

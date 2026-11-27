@@ -196,10 +196,24 @@
   }
 }
 
-.pied-de-page__droits {
-  flex: 1; // Le texte prend toute la place qui reste à droite du logo
-  margin: 0;
-  font-size: var(--taille-legende);
+// Droits d'auteur et crédits : un bloc qui prend la place à droite du logo du Collège.
+.pied-de-page__mentions {
+  flex: 1; // Le bloc prend toute la place qui reste à droite du logo
+  display: flex; // Les deux lignes se placent avec flexbox
+  flex-direction: column; // Les droits, puis les crédits dessous
+  gap: var(--espace-8); // 8 px entre les deux lignes
+}
+
+.pied-de-page__droits,
+.pied-de-page__credits {
+  margin: 0; // Pas de marge autour des paragraphes : l'espace vient du gap
+  font-size: var(--taille-legende); // Petit texte, comme une légende
+}
+
+// Noms de l'équipe : soulignés, sinon rien ne les distingue du texte autour (même couleur).
+.pied-de-page__credits a {
+  text-decoration: underline; // Montre que le nom est un lien
+  text-underline-offset: 0.2em; // Éloigne un peu le trait du texte
 }
 
 // Tablette : sections toujours empilées, logo SPPCM un peu plus grand, Collège et droits côte à côte.
@@ -291,7 +305,7 @@
     height: 56px; // Logo carré
   }
 
-  .pied-de-page__droits {
-    text-align: right;
+  .pied-de-page__mentions {
+    text-align: right; // Desktop : droits et crédits alignés à droite
   }
 }

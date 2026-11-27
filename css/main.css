@@ -883,10 +883,22 @@ img {
   transform: scale(1.1);
 }
 
-.pied-de-page__droits {
+.pied-de-page__mentions {
   flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-8);
+}
+
+.pied-de-page__droits,
+.pied-de-page__credits {
   margin: 0;
   font-size: var(--taille-legende);
+}
+
+.pied-de-page__credits a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 @media (min-width: 768px) {
@@ -947,7 +959,7 @@ img {
     width: 56px;
     height: 56px;
   }
-  .pied-de-page__droits {
+  .pied-de-page__mentions {
     text-align: right;
   }
 }
@@ -1304,6 +1316,7 @@ img {
   margin: var(--espace-titre-bloc) 0;
   overflow: hidden;
   cursor: grab;
+  touch-action: pan-y;
 }
 .accueil-actualites__liste.dragging {
   cursor: grabbing;
@@ -1504,6 +1517,8 @@ img {
   --biais-bas-qui: var(--pente-orange);
   --epaisseur-bande-orange: 64px;
   --hauteur-sections: clamp(420px, calc(830px - 54vw), 630px);
+  --taille-texte-sections: clamp(var(--taille-paragraphe), calc(0.5rem + 0.85vw), 1.5rem);
+  --taille-bouton-sections: clamp(var(--taille-bouton), calc(0.3rem + 0.75vw), 1.125rem);
 }
 
 @media (min-width: 768px) {
@@ -1548,10 +1563,12 @@ img {
   margin-top: 0;
   flex: 1;
   min-width: 0;
+  font-size: var(--taille-texte-sections);
 }
 
 .accueil-conditions-travail__bouton {
   margin-top: var(--espace-8);
+  font-size: var(--taille-bouton-sections);
 }
 
 .accueil-conditions-travail-sideImage {
@@ -1561,7 +1578,7 @@ img {
   width: calc(var(--ratio-image) * 100vw);
   height: calc(100% + var(--biais-bas-infolettres) + var(--biais-haut-qui));
   object-fit: cover;
-  clip-path: polygon(21% calc(var(--biais-bas-infolettres) * var(--ratio-image) * 0.79), 100% 0, 100% 100%, 0 100%, 34% 46%);
+  clip-path: polygon(0% calc(var(--biais-bas-infolettres) * var(--ratio-image) * 1), 100% 0, 100% 100%, 0 100%, 34% 46%);
 }
 
 @media (min-width: 768px) {
@@ -1583,16 +1600,12 @@ img {
     padding-bottom: 0;
     min-height: calc(var(--hauteur-sections) + var(--biais-haut-qui) - (var(--biais-bas-infolettres) + var(--biais-haut-qui)) / 2);
   }
-  .accueil-conditions-travail__titre {
-    margin-bottom: var(--espace-8);
-  }
   .accueil-conditions-travail-contenu {
-    flex: 1;
-    align-items: center;
     padding-right: calc(var(--ratio-image) * 100vw + var(--espace-64));
   }
   .accueil-conditions-travail-textes {
-    max-width: var(--largeur-ligne-max);
+    margin-top: 0;
+    max-width: 32em;
   }
   .accueil-conditions-travail-sideImage {
     height: calc(100% + var(--biais-bas-infolettres));
@@ -1633,10 +1646,12 @@ img {
 .accueil-qui-nous-representons-textes {
   flex: 1;
   min-width: 0;
+  font-size: var(--taille-texte-sections);
 }
 
 .accueil-qui-nous-representons__bouton {
   margin-top: var(--espace-8);
+  font-size: var(--taille-bouton-sections);
 }
 
 .accueil-qui-nous-representons-sideImage {
@@ -1646,7 +1661,7 @@ img {
   width: calc(var(--ratio-image) * 100vw);
   height: 100%;
   object-fit: cover;
-  clip-path: polygon(0 var(--rouge-haut-gauche), 72% calc(var(--rouge-haut-gauche) + (var(--rouge-haut-droite) - var(--rouge-haut-gauche)) * var(--ratio-image) * 0.72), 88% 38%, 100% 70%, 84% calc(100% - var(--rouge-bas-gauche) + (var(--rouge-bas-gauche) - var(--rouge-bas-droite)) * var(--ratio-image) * 0.84), 0 calc(100% - var(--rouge-bas-gauche)));
+  clip-path: polygon(0 var(--rouge-haut-gauche), 72% calc(var(--rouge-haut-gauche) + (var(--rouge-haut-droite) - var(--rouge-haut-gauche)) * var(--ratio-image) * 0.72), 94% 30%, 100% 66%, 84% calc(100% - var(--rouge-bas-gauche) + (var(--rouge-bas-gauche) - var(--rouge-bas-droite)) * var(--ratio-image) * 0.84), 0 calc(100% - var(--rouge-bas-gauche)));
 }
 
 .vec-Apropos-1 {
@@ -1683,15 +1698,8 @@ img {
   .accueil-qui-nous-representons-contenu {
     padding-left: calc(var(--ratio-image) * 100vw + var(--espace-64));
   }
-  .accueil-qui-nous-representons__titre {
-    margin-bottom: var(--espace-8);
-  }
-  .accueil-qui-nous-representons-contenu {
-    flex: 1;
-    align-items: center;
-  }
   .accueil-qui-nous-representons-textes {
-    max-width: var(--largeur-ligne-max);
+    max-width: 32em;
   }
 }
 /* Accueil — Nos associés */
