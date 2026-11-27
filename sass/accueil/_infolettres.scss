@@ -31,7 +31,7 @@
     margin: auto 30px;
 }
 
-.accueil-infolettres p {
+.accueil-infolettres p:not(#voir-page, #accueil-infolettres-texte) {
     margin: auto 30px 30px;
 }
 
@@ -61,31 +61,43 @@
     justify-content: start;
     margin:10px 40px;
     padding: 20px 30px;
-    transition: background-color 300ms, font-size 300ms;
+
+
+    
+    transition: background-color 300ms, font-size 300ms ;
 }
 
 
 .accueil-infolettres article:hover {
     background-color: var(--couleur-jaune-interactif);
+    font-size: larger;
 
 }
 
-.accueil-infolettres article:first-child {
+.accueil-infolettres article:first-of-type {
    border: black solid 3px;
 }
 
 .accueil-infolettres article li {
     margin: auto auto 10px auto;
+    text-decoration: none;
+}
+
+.accueil-infolettres a {
+    text-decoration: none;
+    color: black;
 }
 
 .accueil-infolettres article ul {
    padding:0 3px;
+   
 }
 
 .accueil-infolettres article ul p {
   text-align: left;
   margin: 0 0 30px 0;
   font-weight: bold;
+  
 }
 
 .accueil-infolettres__date {
@@ -98,8 +110,16 @@
     line-height: normal;
 }
 
-.accueil-infolettres__bouton {
+.accueil-infolettres .accueil-infolettres__bouton {
     align-self: flex-end;
+}
+
+#voir-page {
+    margin: 0;
+    text-align: end;
+    opacity: 0;
+    font-size: larger;
+    font-weight: bold;
 }
 
 
@@ -123,6 +143,18 @@
     clip-path: polygon(0 calc(100% - 40px), 100% calc(100% - var(--biais-infolettres) - 40px), 100% 100%, 0% 100%); // Bande de 40 px qui suit le bas en biais de la section, avec la pente commune des lignes orange.
     height: calc(var(--biais-infolettres) + 40px); // Hauteur du biais, plus l'épaisseur de la bande.
 }
+
+@keyframes slideInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(48px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0px);
+  }
+}
+
 
 // FORMAT ECRAN //
 
@@ -158,9 +190,31 @@
 }
 
     .accueil-infolettres article {
-        width: 40%;
+        width: 80%;
         
         
-        padding: 20px 75px;
+        padding: 30px 75px;
     }
+
+    .accueil-infolettres article li {
+        margin-top: 3%;
+    }
+
+    .accueil-infolettres .accueil-infolettres__bouton {
+    display: none;
+}
+
+.accueil-infolettres article:hover {
+
+   #voir-page {
+  animation-name: slideInUp;
+  animation-duration: 0.55s;
+  animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+  animation-iteration-count: 1;
+  animation-delay: 0.2s;
+  animation-direction: normal;
+  animation-fill-mode: forwards;
+}
+
+}
 }
