@@ -16,7 +16,7 @@
     --rouge-bas-droite: var(--epaisseur-bande-orange);                                // Bas de la bande rouge, à droite, mesuré depuis le bas : juste au-dessus de la bande orange du bas.
     display: flex;                                                                    // Boîte flexible : le titre et le contenu s'empilent.
     flex-direction: column;                                                           // Un sous l'autre.
-    justify-content: center;                                                          // Mobile et tablette : le titre et le texte sont centrés en hauteur sur la bande rouge.
+    justify-content: center;                                                          // Toutes les tailles : le titre et le texte forment un bloc centré en hauteur sur la bande rouge.
     position: relative;                                                               // Repère des formes décoratives et de l'image : elles prennent la taille de la section, et non celle de l'écran.
     isolation: isolate;                                                               // Les formes en z-index négatif restent derrière le contenu de la section, sans passer sous la page.
     padding-block: calc(var(--rouge-haut-droite) + var(--espace-24)) calc(var(--rouge-bas-gauche) + var(--espace-24)); // Le titre commence 24 px sous le point le plus bas du haut rouge ; le bouton finit 24 px au-dessus du point le plus haut du bas rouge.
@@ -42,10 +42,12 @@
 .accueil-qui-nous-representons-textes {
     flex: 1;       // Le texte prend toute la place disponible.
     min-width: 0;  // Le texte passe à la ligne au lieu de déborder.
+    font-size: var(--taille-texte-sections); // Taille fluide : le texte grandit avec la largeur de l'écran (_limites-sections.scss).
 }
 
 .accueil-qui-nous-representons__bouton {
     margin-top: var(--espace-8); // 8 px entre le texte et le bouton « Voir page » ; couleurs et forme : .carte__bouton (composants/_cartes.scss).
+    font-size: var(--taille-bouton-sections); // Le bouton grandit un peu avec le texte.
 }
 
 // Image : à gauche, à la place de la bande rouge, à tous les formats.
@@ -60,8 +62,8 @@
     clip-path: polygon(
         0 var(--rouge-haut-gauche),                                                                                                    // Haut gauche : sur le haut de la bande rouge.
         72% calc(var(--rouge-haut-gauche) + (var(--rouge-haut-droite) - var(--rouge-haut-gauche)) * var(--ratio-image) * 0.72),       // Haut, à 72 % de la largeur : toujours sur le haut de la bande rouge.
-        88% 38%,                                                                                                                       // Côté droit : premier pli, vers l'extérieur.
-        100% 70%,                                                                                                                      // Côté droit : pointe la plus à droite, aux deux tiers de la hauteur.
+        94% 30%,                                                                                                                       // Côté droit : premier pli, vers l'extérieur, à 94 % de la largeur et 30 % de la hauteur.
+        100% 66%,                                                                                                                      // Côté droit : pointe la plus à droite, aux deux tiers de la hauteur.
         84% calc(100% - var(--rouge-bas-gauche) + (var(--rouge-bas-gauche) - var(--rouge-bas-droite)) * var(--ratio-image) * 0.84),   // Bas, à 84 % de la largeur : sur le bas de la bande rouge.
         0 calc(100% - var(--rouge-bas-gauche))                                                                                         // Bas gauche : sur le bas de la bande rouge.
     );
@@ -105,16 +107,7 @@
         padding-left: calc(var(--ratio-image) * 100vw + var(--espace-64)); // Desktop : 64 px entre l'image et le texte.
     }
 
-    .accueil-qui-nous-representons__titre {
-        margin-bottom: var(--espace-8);    // 8 px seulement sous le titre : le texte se centre ensuite dans la colonne.
-    }
-
-    .accueil-qui-nous-representons-contenu {
-        flex: 1;                           // Le contenu prend toute la hauteur qui reste sous le titre.
-        align-items: center;               // Le texte se centre verticalement dans la colonne de droite.
-    }
-
     .accueil-qui-nous-representons-textes {
-        max-width: var(--largeur-ligne-max); // Le texte ne dépasse pas 635 px de large : lignes plus faciles à lire.
+        max-width: 32em; // Environ 65 caractères par ligne, quelle que soit la taille du texte : lignes faciles à lire.
     }
 }

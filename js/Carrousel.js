@@ -26,6 +26,9 @@ export class Carrousel {
 
         this.calculate();
         window.addEventListener('resize', this.calculate);
+        this.observateurTaille = new ResizeObserver(this.calculate); // Refait le calcul dès que les cartes ou le cadre changent de taille (images ou polices chargées après coup).
+        this.observateurTaille.observe(this.wrap); // Surveille la rangée de cartes : sa largeur fixe la distance qu'on peut parcourir.
+        this.observateurTaille.observe(this.element); // Surveille le cadre visible du carrousel.
         element.addEventListener('pointerdown', this.onPointerDown);
         element.addEventListener('pointermove', this.onPointerMove);
         element.addEventListener('pointerup', this.onPointerUp);
@@ -35,8 +38,9 @@ export class Carrousel {
     }
 
     calculate() {
+        const etaitAuBout = this.maxScroll > 0 && this.progress >= this.maxScroll - 1; // Vrai si le carrousel était déjà poussé jusqu'à la dernière carte.
         this.maxScroll = Math.max(0, this.wrap.scrollWidth - this.element.clientWidth);
-        this.progress = Math.min(this.progress, this.maxScroll);
+        this.progress = etaitAuBout ? this.maxScroll : Math.min(this.progress, this.maxScroll); // Au bout, on reste collé à la fin (une carte qui s'élargit au survol ne cache pas « Voir plus ») ; sinon, jamais de vide après la dernière carte.
         this.animate();
     }
 
@@ -69,9 +73,10 @@ export class Carrousel {
     onWheel(event) {
         if (this.maxScroll === 0) return;
 
-        const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY)
-            ? event.deltaX
-            : event.deltaY;
+        const estHorizontal = Math.abs(event.deltaX) > Math.abs(event.deltaY); // Vrai pour un glissement de côté (pavé tactile) : le geste vise le carrousel.
+        if (!estHorizontal && !event.shiftKey) return; // Molette verticale seule : on laisse la page défiler normalement.
+
+        const delta = estHorizontal ? event.deltaX : event.deltaY; // Maj + molette : le défilement vertical sert à faire glisser les cartes.
         const nextProgress = Math.max(0, Math.min(this.progress + delta, this.maxScroll));
 
         if (nextProgress !== this.progress) {
