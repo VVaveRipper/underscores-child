@@ -432,7 +432,7 @@ display: none;
         .sub-menu {
             position: absolute;                                     // Le sous-menu flotte par-dessus la page.
             top: calc(100% + var(--espace-8));                      // 8 px sous le lien parent.
-            left: calc(var(--espace-16) * -1);                      // Recule de 16 px : le texte des sous-liens s'aligne sur celui du lien parent.
+            left: 50%;                                              // Bord gauche au milieu du lien parent ; translateX(-50%) ci-dessous centre le sous-menu sous le lien.
             z-index: 20;                                            // Passe par-dessus le héro.
             min-width: 16rem;                                       // Assez large pour les titres longs.
             margin: 0;                                              // Retire la marge par défaut d'une liste.
@@ -444,9 +444,10 @@ display: none;
             box-shadow: 0 12px 24px color-mix(in srgb, var(--couleur-noir-texte) 35%, transparent); // Ombre douce qui détache le sous-menu de la photo du héro.
             opacity: 0;                                             // Invisible au départ.
             visibility: hidden;                                     // Caché aussi pour le clavier et les lecteurs d'écran.
-            transform: translateY(-0.5rem);                         // Un peu remonté : il glisse vers le bas en s'ouvrant.
+            transform: translate(-50%, -0.5rem);                    // Centré sous le lien, un peu remonté : il glisse vers le bas en s'ouvrant.
             transition: opacity 0.2s, transform 0.2s, visibility 0s 0.2s; // Fondu et glissement ; visibility attend la fin du fondu avant de cacher.
         }
+        
 
         .sub-menu::before {
             content: "";                                            // Bande invisible.
@@ -461,14 +462,8 @@ display: none;
         .menu-item-has-children:focus-within > .sub-menu {
             opacity: 1;                                             // Visible.
             visibility: visible;                                    // Accessible au clavier.
-            transform: translateY(0);                               // Reprend sa place.
+            transform: translate(-50%, 0);                          // Reprend sa place, toujours centré.
             transition-delay: 0s;                                   // À l'ouverture, visibility change tout de suite.
-        }
-
-        > ul > li:last-child > .sub-menu,
-        > ul > li:nth-last-child(2) > .sub-menu {
-            right: calc(var(--espace-16) * -1);                     // Les deux derniers sous-menus s'alignent à droite de leur lien.
-            left: auto;                                             // Annule l'alignement à gauche : ils ne sortent pas de l'écran.
         }
 
         .sub-menu a {

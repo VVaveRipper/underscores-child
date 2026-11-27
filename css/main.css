@@ -652,7 +652,7 @@ img {
   .header-navigation-right .sub-menu {
     position: absolute;
     top: calc(100% + var(--espace-8));
-    left: calc(var(--espace-16) * -1);
+    left: 50%;
     z-index: 20;
     min-width: 16rem;
     margin: 0;
@@ -664,7 +664,7 @@ img {
     box-shadow: 0 12px 24px color-mix(in srgb, var(--couleur-noir-texte) 35%, transparent);
     opacity: 0;
     visibility: hidden;
-    transform: translateY(-0.5rem);
+    transform: translate(-50%, -0.5rem);
     transition: opacity 0.2s, transform 0.2s, visibility 0s 0.2s;
   }
   .header-navigation-right .sub-menu::before {
@@ -679,13 +679,8 @@ img {
   .header-navigation-right .menu-item-has-children:focus-within > .sub-menu {
     opacity: 1;
     visibility: visible;
-    transform: translateY(0);
+    transform: translate(-50%, 0);
     transition-delay: 0s;
-  }
-  .header-navigation-right > ul > li:last-child > .sub-menu,
-  .header-navigation-right > ul > li:nth-last-child(2) > .sub-menu {
-    right: calc(var(--espace-16) * -1);
-    left: auto;
   }
   .header-navigation-right .sub-menu a {
     padding: var(--espace-8) var(--espace-16);
