@@ -556,7 +556,8 @@ img {
     top: 90%;
     left: 55%;
     right: 5rem;
-    width: 50rem;
+    width: auto;
+    max-width: 50rem;
     z-index: -2;
     max-height: none;
     padding: 1.5rem;
@@ -1043,6 +1044,56 @@ img {
   outline-offset: 2px;
 }
 
+/* Composants — Recherche instantanée */
+.recherche-instantanee {
+  max-height: 22rem;
+  margin: var(--espace-8) 0 0;
+  padding: var(--espace-8) 0;
+  overflow-y: auto;
+  list-style: none;
+  border-radius: 0.25rem;
+  background-color: var(--couleur-blanc-fond-principal);
+  box-shadow: 0 12px 24px color-mix(in srgb, var(--couleur-noir-texte) 35%, transparent);
+}
+
+.recherche-instantanee[hidden] {
+  display: none;
+}
+
+.recherche-instantanee__option {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--espace-16);
+  padding: var(--espace-8) var(--espace-16);
+  color: var(--couleur-noir-texte);
+  font-size: var(--taille-paragraphe);
+  cursor: pointer;
+}
+
+.recherche-instantanee__option:hover,
+.recherche-instantanee__option[aria-selected=true] {
+  background-color: var(--couleur-jaune-interactif);
+}
+
+.recherche-instantanee__titre {
+  font-weight: var(--graisse-grasse);
+}
+
+.recherche-instantanee__type {
+  flex-shrink: 0;
+  font-size: var(--taille-legende);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.recherche-instantanee__option--tout {
+  margin-top: var(--espace-8);
+  border-top: 1px solid var(--couleur-noir-texte);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 .accueil-hero {
   background-image: linear-gradient(color-mix(in srgb, var(--couleur-creme) 28%, transparent), color-mix(in srgb, var(--couleur-creme) 28%, transparent)), url("../images/images-SPPCM/greve-4.jpg");
   background-size: cover;
@@ -1162,6 +1213,9 @@ img {
 }
 
 .slide-dots {
+  --espace-sous-points: calc(70px + var(--espace-24));
+  position: relative;
+  top: max(0px, 20vw - var(--espace-sous-points));
   text-align: center;
   z-index: 1;
 }
@@ -1272,6 +1326,9 @@ img {
   }
   .accueil-hero__carrousel {
     padding: 10%;
+  }
+  .slide-dots {
+    top: max(0px, 10vw - var(--espace-sous-points));
   }
   .vec-hero-1 {
     clip-path: polygon(0 22%, 58% 51.5%, 66% 100%, 0 100%);
@@ -1460,16 +1517,15 @@ img {
   justify-content: start;
   margin: 10px 40px;
   padding: 20px 30px;
-  transition: background-color 300ms, font-size 300ms;
+  transition: background-color 300ms;
 }
 
 .accueil-infolettres article:hover {
   background-color: var(--couleur-jaune-interactif);
-  font-size: larger;
 }
 
 .accueil-infolettres article:first-of-type {
-  border: black solid 3px;
+  box-shadow: inset 0 0 0 3px black;
 }
 
 .accueil-infolettres article li {
@@ -1506,8 +1562,14 @@ img {
   align-self: flex-end;
 }
 
+.accueil-infolettres__carte > a:first-child {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
 #voir-page {
-  margin: 0;
+  margin: auto 0 0;
   text-align: end;
   opacity: 0;
   font-size: larger;
@@ -1562,7 +1624,8 @@ img {
     flex-direction: row;
   }
   .accueil-infolettres article {
-    width: 80%;
+    flex: 1 1 0;
+    align-self: stretch;
     padding: 30px 75px;
   }
   .accueil-infolettres article li {
@@ -1843,6 +1906,142 @@ img {
   .accueil-associes__liste {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
+}
+/* Pages — Résultats de recherche */
+.recherche-page {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding-top: var(--espace-48);
+  padding-inline: var(--grille-marge);
+}
+
+.recherche-page__entete {
+  margin-bottom: var(--espace-32);
+}
+
+.recherche-page__titre {
+  margin: 0 0 var(--espace-8);
+  font-family: var(--police-titre);
+  font-size: var(--taille-titre-section);
+}
+
+.recherche-page__resume {
+  margin: 0 0 var(--espace-24);
+  font-size: var(--taille-paragraphe);
+}
+
+.recherche-page__formulaire {
+  display: flex;
+  gap: var(--espace-8);
+}
+
+.recherche-page .recherche-page__champ {
+  flex: 1;
+  min-width: 0;
+  padding: var(--espace-8) var(--espace-16);
+  border: 2px solid var(--couleur-noir-texte);
+  border-radius: var(--rayon-pilule);
+  font: inherit;
+  font-size: var(--taille-paragraphe);
+}
+
+.recherche-page__bouton {
+  padding: var(--espace-8) var(--espace-16);
+  border: 0;
+  border-radius: var(--rayon-pilule);
+  background-color: var(--couleur-jaune-interactif);
+  color: var(--couleur-noir-texte);
+  font: inherit;
+  font-size: var(--taille-bouton);
+  font-weight: var(--graisse-grasse);
+  cursor: pointer;
+}
+
+.recherche-page__liste {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-16);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.recherche-resultat {
+  padding: var(--espace-16) var(--espace-24);
+  border: 2px solid var(--couleur-noir-texte);
+  border-radius: 0 25px;
+  background-color: var(--couleur-blanc-fond-principal);
+  transition: background-color 300ms;
+}
+
+.recherche-resultat:hover,
+.recherche-resultat:focus-within {
+  background-color: var(--couleur-jaune-interactif);
+}
+
+.recherche-resultat__type {
+  margin: 0 0 var(--espace-8);
+  font-size: var(--taille-legende);
+  font-weight: var(--graisse-grasse);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.recherche-resultat__titre {
+  margin: 0 0 var(--espace-8);
+  font-family: var(--police-texte);
+  font-size: var(--taille-sous-titre);
+  line-height: var(--interligne-titre);
+}
+.recherche-resultat__titre a {
+  color: var(--couleur-noir-texte);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.recherche-resultat__extrait {
+  margin: 0 0 var(--espace-8);
+  font-size: var(--taille-paragraphe);
+}
+
+.recherche-resultat__date {
+  margin: 0;
+  font-size: var(--taille-legende);
+}
+
+.recherche-page .nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-8);
+  margin-top: var(--espace-32);
+}
+
+.recherche-page .page-numbers {
+  padding: var(--espace-8) var(--espace-16);
+  border-radius: var(--rayon-pilule);
+  color: var(--couleur-noir-texte);
+  font-size: var(--taille-bouton);
+}
+
+.recherche-page .page-numbers.current {
+  background-color: var(--couleur-jaune-interactif);
+  font-weight: var(--graisse-grasse);
+}
+
+.recherche-page__vide {
+  padding: var(--espace-32) 0;
+}
+
+.recherche-page__vide-titre {
+  margin: 0 0 var(--espace-8);
+  font-family: var(--police-titre);
+  font-size: var(--taille-titre-section);
+  font-weight: var(--graisse-grasse);
+}
+
+.recherche-page__vide-texte {
+  margin: 0 0 var(--espace-24);
+  font-size: var(--taille-paragraphe);
 }
 
 /*# sourceMappingURL=main.css.map */

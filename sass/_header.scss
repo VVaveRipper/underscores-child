@@ -317,7 +317,8 @@ display: none;
         top: 90%;
         left: 55%;
         right: 5rem;
-        width: 50rem;
+        width: auto;      // Largeur tirée de left et right (remplace le 100 % du mobile)…
+        max-width: 50rem; // …50 rem au plus : le panneau ne dépasse jamais à droite de l'écran.
         z-index: -2;
         max-height: none;
         padding: 1.5rem;

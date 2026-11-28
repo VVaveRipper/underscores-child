@@ -98,7 +98,7 @@
 				?>
 			</nav>
 
-			<form role="search" method="get" class="recherche" action="<?php echo esc_url(home_url('/')); ?>">
+			<form role="search" method="get" class="recherche" action="<?php echo esc_url(home_url('/')); ?>" data-js-component="RechercheInstantanee"><!-- data-js-component : js/RechercheInstantanee.js affiche des suggestions pendant qu'on tape. -->
 				<label class="screen-reader-text" for="recherche-champ"><?php esc_html_e('Rechercher', 'underscores'); ?></label>
 				<input type="search" id="recherche-champ" class="recherche__champ" name="s" placeholder="Rechercher" value="<?php echo esc_attr(get_search_query()); ?>">
 			</form>

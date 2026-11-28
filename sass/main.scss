@@ -36,6 +36,7 @@
 
 @use "composants/boutons";
 @use "composants/cartes";
+@use "composants/recherche-instantanee"; // Suggestions sous le champ de recherche du header.
 
 @use "accueil/hero";
 @use "accueil/actualites";
@@ -44,3 +45,5 @@
 @use "accueil/conditions-travail";
 @use "accueil/qui-nous-representons";
 @use "accueil/associes";
+
+@use "pages/recherche"; // Page des résultats de recherche (search.php).

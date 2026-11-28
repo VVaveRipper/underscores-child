@@ -129,6 +129,9 @@
 }
 
 .slide-dots {
+    --espace-sous-points: calc(70px + var(--espace-24)); // Hauteur à laisser sous les points : les 70 px dont la section Actualités remonte sur le héro, plus 24 px d'air au-dessus de sa pointe.
+    position: relative;                                  // Décale les points sans bouger le titre ni les boutons, qui restent à leur place.
+    top: max(0px, calc(20vw - var(--espace-sous-points))); // Descend les points de la marge du bas du bloc texte (20 % de la largeur), moins l'espace à garder ; jamais plus haut qu'avant.
     text-align: center; // Centre les points au milieu du héro, en bas.
     z-index: 1;         // Place les points au-dessus des photos et des formes.
 }
@@ -249,6 +252,10 @@
 
     .accueil-hero__carrousel {
         padding: 10%; // Marge intérieure de 10 % de chaque côté, en bas aussi.
+    }
+
+    .slide-dots {
+        top: max(0px, calc(10vw - var(--espace-sous-points))); // Desktop : la marge du bas du bloc texte n'est plus que de 10 % de la largeur.
     }
 
     .vec-hero-1 {

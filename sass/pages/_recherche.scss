@@ -1,0 +1,144 @@
+@use '../settings/points-de-rupture' as rupture; // Importe les points de rupture (tablette, desktop) sous le nom « rupture ».
+
+// Page des résultats de recherche — mobile d'abord, puis tablette et desktop.
+// Gabarit : search.php
+
+/* Pages — Résultats de recherche */
+.recherche-page {
+    max-width: 60rem;                                               // Colonne de 960 px au plus : des lignes faciles à lire.
+    margin: 0 auto;                                                 // Centre la colonne dans la page.
+    padding-top: var(--espace-48);       // 48 px en haut.
+    padding-inline: var(--grille-marge); // La marge de la grille à gauche et à droite.
+    // Pas de padding-bottom ici : celui de .site-main (_footer.scss) garde la place de la pointe du pied de page.
+}
+
+.recherche-page__entete {
+    margin-bottom: var(--espace-32); // 32 px entre le formulaire et la liste des résultats.
+}
+
+.recherche-page__titre {
+    margin: 0 0 var(--espace-8);            // 8 px sous le titre.
+    font-family: var(--police-titre);       // Poppins, comme les titres du site.
+    font-size: var(--taille-titre-section); // 24 px en mobile, plus grand en tablette et desktop (variable du système de design).
+}
+
+.recherche-page__resume {
+    margin: 0 0 var(--espace-24);        // 24 px entre le résumé et le formulaire.
+    font-size: var(--taille-paragraphe); // Taille des paragraphes du site.
+}
+
+.recherche-page__formulaire {
+    display: flex;        // Place le champ et le bouton côte à côte.
+    gap: var(--espace-8); // 8 px entre le champ et le bouton.
+}
+
+.recherche-page .recherche-page__champ { // .recherche-page devant : plus spécifique que le style input[type="search"] du thème parent.
+    flex: 1;                                      // Le champ prend toute la place que le bouton laisse.
+    min-width: 0;                                 // Autorise le champ à rétrécir sur un petit écran, sans déborder.
+    padding: var(--espace-8) var(--espace-16);    // 8 px en haut et en bas, 16 px sur les côtés.
+    border: 2px solid var(--couleur-noir-texte);  // Contour noir bien visible.
+    border-radius: var(--rayon-pilule);           // Forme de pilule, comme les boutons.
+    font: inherit;                                // Même police que le reste de la page.
+    font-size: var(--taille-paragraphe);          // Taille des paragraphes du site.
+}
+
+.recherche-page__bouton {
+    padding: var(--espace-8) var(--espace-16);         // 8 px en haut et en bas, 16 px sur les côtés.
+    border: 0;                                         // Retire le contour par défaut d'un bouton.
+    border-radius: var(--rayon-pilule);                // Forme de pilule.
+    background-color: var(--couleur-jaune-interactif); // Fond jaune des éléments cliquables.
+    color: var(--couleur-noir-texte);                  // Texte noir.
+    font: inherit;                                     // Même police que le reste de la page.
+    font-size: var(--taille-bouton);                   // Taille des boutons du site.
+    font-weight: var(--graisse-grasse);                // Texte en gras.
+    cursor: pointer;                                   // Main au survol : on voit que c'est cliquable.
+}
+
+.recherche-page__liste {
+    display: flex;           // Boîte flexible : les résultats s'empilent.
+    flex-direction: column;  // Un sous l'autre.
+    gap: var(--espace-16);   // 16 px entre deux résultats.
+    margin: 0;               // Retire la marge par défaut d'une liste.
+    padding: 0;              // Retire le retrait par défaut d'une liste.
+    list-style: none;        // Retire les puces.
+}
+
+.recherche-resultat {
+    padding: var(--espace-16) var(--espace-24);            // 16 px en haut et en bas, 24 px sur les côtés.
+    border: 2px solid var(--couleur-noir-texte);           // Contour noir, comme les cartes d'infolettre.
+    border-radius: 0 25px;                                 // Coins arrondis en haut à droite et en bas à gauche, comme les cartes du site.
+    background-color: var(--couleur-blanc-fond-principal); // Fond blanc.
+    transition: background-color 300ms;                    // Le fond change en douceur au survol.
+}
+
+.recherche-resultat:hover,
+.recherche-resultat:focus-within {
+    background-color: var(--couleur-jaune-interactif); // Fond jaune au survol de la souris ou au focus du clavier, comme les cartes d'actualité.
+}
+
+.recherche-resultat__type {
+    margin: 0 0 var(--espace-8);         // 8 px sous le type.
+    font-size: var(--taille-legende);    // Petit texte de légende.
+    font-weight: var(--graisse-grasse);  // En gras.
+    text-transform: uppercase;           // En majuscules, comme une étiquette.
+    letter-spacing: 0.05em;              // Lettres un peu espacées : les majuscules se lisent mieux.
+}
+
+.recherche-resultat__titre {
+    margin: 0 0 var(--espace-8);          // 8 px sous le titre.
+    font-family: var(--police-texte);     // Inter, comme les titres des cartes.
+    font-size: var(--taille-sous-titre);  // Taille des sous-titres du site.
+    line-height: var(--interligne-titre); // Interligne serré, propre aux titres.
+
+    a {
+        color: var(--couleur-noir-texte); // Lien noir, comme le reste du texte.
+        text-decoration: underline;       // Souligné : on voit que c'est un lien.
+        text-underline-offset: 0.2em;     // Soulignement un peu détaché des lettres.
+    }
+}
+
+.recherche-resultat__extrait {
+    margin: 0 0 var(--espace-8);         // 8 px sous l'extrait.
+    font-size: var(--taille-paragraphe); // Taille des paragraphes du site.
+}
+
+.recherche-resultat__date {
+    margin: 0;                        // Pas de marge : c'est la dernière ligne du résultat.
+    font-size: var(--taille-legende); // Petit texte de légende.
+}
+
+// Pagination générée par WordPress (the_posts_pagination).
+.recherche-page .nav-links {
+    display: flex;                // Place les numéros de page côte à côte.
+    flex-wrap: wrap;              // Passe à la ligne s'il n'y a pas assez de place.
+    gap: var(--espace-8);         // 8 px entre deux liens.
+    margin-top: var(--espace-32); // 32 px sous la liste des résultats.
+}
+
+.recherche-page .page-numbers {
+    padding: var(--espace-8) var(--espace-16); // 8 px en haut et en bas, 16 px sur les côtés.
+    border-radius: var(--rayon-pilule);        // Forme de pilule.
+    color: var(--couleur-noir-texte);          // Texte noir.
+    font-size: var(--taille-bouton);           // Taille des boutons du site.
+}
+
+.recherche-page .page-numbers.current {
+    background-color: var(--couleur-jaune-interactif); // La page actuelle a le fond jaune.
+    font-weight: var(--graisse-grasse);                // En gras.
+}
+
+.recherche-page__vide {
+    padding: var(--espace-32) 0; // 32 px en haut et en bas du message.
+}
+
+.recherche-page__vide-titre {
+    margin: 0 0 var(--espace-8);            // 8 px sous le message principal.
+    font-family: var(--police-titre);       // Poppins, comme les titres du site.
+    font-size: var(--taille-titre-section); // Même taille que le titre de la page.
+    font-weight: var(--graisse-grasse);     // En gras.
+}
+
+.recherche-page__vide-texte {
+    margin: 0 0 var(--espace-24);        // 24 px avant le bouton.
+    font-size: var(--taille-paragraphe); // Taille des paragraphes du site.
+}
