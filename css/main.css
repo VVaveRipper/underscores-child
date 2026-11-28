@@ -1298,7 +1298,7 @@ img {
   margin: 0 var(--grille-marge);
 }
 
-.accueil-actualites p:not(.carte__date) {
+.accueil-actualites > p {
   margin: var(--espace-8) var(--grille-marge) 0;
   border-bottom: solid black 1px;
   padding-bottom: 16px;
@@ -1342,6 +1342,39 @@ img {
   white-space: nowrap;
 }
 
+.accueil-actualites__erreur {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin: var(--espace-titre-bloc) var(--grille-marge) var(--espace-48);
+}
+
+.accueil-actualites__erreur-titre {
+  margin: 0;
+  font-family: var(--police-titre);
+  font-size: var(--taille-titre-section);
+  font-weight: 700;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.accueil-actualites__erreur-texte {
+  margin: 0 0 var(--espace-24);
+  font-size: var(--taille-paragraphe);
+}
+
+.accueil-actualites__erreur-bouton {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--espace-8) var(--espace-16);
+  border-radius: var(--rayon-pilule);
+  background-color: var(--couleur-jaune-interactif);
+  color: var(--couleur-noir-texte);
+  font-size: var(--taille-bouton);
+  font-weight: 700;
+  text-decoration: none;
+}
+
 .line {
   border-bottom: solid black 1px;
   width: 100%;
@@ -1360,6 +1393,9 @@ img {
   .carte {
     width: 314.4px;
     height: 360px;
+  }
+  .accueil-actualites__erreur-titre {
+    font-size: var(--taille-titre-page);
   }
   .line {
     margin: 22.5px 75px auto;
