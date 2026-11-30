@@ -1169,7 +1169,7 @@ img {
   position: absolute;
   inset: 0;
   background-color: color-mix(in srgb, var(--couleur-jaune-interactif) 47%, transparent);
-  clip-path: polygon(0 74.8%, 82.7% 66.5%, 100% 91.1%, 100% 100%, 0 100%);
+  clip-path: polygon(0 74.8%, 86.7% 58.5%, 100% 91.1%, 100% 100%, 0 100%);
 }
 
 .vec-hero-3 {
@@ -1304,11 +1304,12 @@ img {
     padding-bottom: 20%;
     padding-left: max(5%, var(--espace-8) + 36px + var(--espace-16));
   }
-  .accueil-hero__titre {
+  .accueil-hero__titre, .accueil-hero__sous-titre {
     width: 50%;
   }
-  .accueil-hero__sous-titre {
-    width: 50%;
+  .accueil-hero__titre, .accueil-hero__sous-titre, .les-boutons {
+    position: relative;
+    top: 100px;
   }
 }
 @media (min-width: 1200px) {

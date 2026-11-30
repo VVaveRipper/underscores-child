@@ -85,7 +85,7 @@
     position: absolute;                                                                   // Sort la forme du flux pour la poser par-dessus les photos.
     inset: 0;                                                                             // La forme couvre tout le héro ; clip-path n'en garde qu'une partie.
     background-color: color-mix(in srgb, var(--couleur-jaune-interactif) 47%, transparent); // Jaune à 47 % : la photo reste visible dessous.
-    clip-path: polygon(0 74.8%, 82.7% 66.5%, 100% 91.1%, 100% 100%, 0 100%);                                // Mobile : bande jaune de 32 px collée au-dessus de l'orange, parallèle à son bord.
+    clip-path: polygon(0 74.8%, 86.7% 58.5%, 100% 91.1%, 100% 100%, 0 100%);                                // Mobile : bande jaune de 32 px collée au-dessus de l'orange, parallèle à son bord.
 }
 
 .vec-hero-3 {
@@ -224,12 +224,13 @@
         padding-left: max(5%, calc(var(--espace-8) + 36px + var(--espace-16))); // À gauche, au moins 60 px (8 px de bord, 36 px de flèche, 16 px d'espace) : le titre ne passe jamais sous la flèche gauche.
     }
 
-    .accueil-hero__titre {
+    .accueil-hero__titre, .accueil-hero__sous-titre {
         width: 50%; // Le titre occupe la moitié de la largeur.
     }
 
-    .accueil-hero__sous-titre {
-        width: 50%; // Le sous-titre occupe la moitié de la largeur.
+    .accueil-hero__titre, .accueil-hero__sous-titre, .les-boutons {
+        position: relative;
+        top: 100px;
     }
 
     // .vec-hero-1 {
@@ -250,6 +251,8 @@
     .accueil-hero__carrousel {
         padding: 10%; // Marge intérieure de 10 % de chaque côté, en bas aussi.
     }
+
+
 
     .slide-dots {
         top: max(0px, calc(10vw - var(--espace-sous-points))); // Desktop : la marge du bas du bloc texte n'est plus que de 10 % de la largeur.
