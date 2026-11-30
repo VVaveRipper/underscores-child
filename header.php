@@ -77,8 +77,9 @@
 				<!-- Burger (mobile et tablette) : à droite de la loupe. -->
 				<div class="header-actions">
 					<button type="button" class="menu-toggle" aria-controls="menu-panneau" aria-expanded="false" aria-label="Menu principal">
-						<img class="burger-menu" src="<?php echo esc_url(get_stylesheet_directory_uri() . '/images/burger-menu-right-svgrepo-com.svg'); ?>" alt="" width="32" height="32">
-						<img class="burger-fermer" src="<?php echo esc_url(get_stylesheet_directory_uri() . '/images/fermer-menu.svg'); ?>" alt="" width="32" height="32">
+						<span></span>
+						<span></span>
+						<span></span>
 					</button>
 				</div>
 			</div><!-- .header-contenu -->
