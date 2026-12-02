@@ -16,7 +16,7 @@
 // Prépare la dernière infolettre à afficher.
 $requete_infolettres = new WP_Query( [
 	'post_type'      => 'infolettre', // Seulement les entrées du type de contenu « Infolettre ».
-	'posts_per_page' => 3,            // Six infolettres : les plus récentes, car WordPress trie par date de publication, de la plus récente à la plus ancienne.
+	'posts_per_page' => 3,            // Neuf infolettres : les plus récentes, car WordPress trie par date de publication, de la plus récente à la plus ancienne.
 	'no_found_rows'  => true,         // Pas de pagination ici : WordPress n'a pas besoin de compter le total.
 ] );
 
