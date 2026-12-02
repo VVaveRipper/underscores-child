@@ -1,14 +1,12 @@
-// Page 404 — 404.php
-// La page n'a pas de panneau rouge : la photo de l'en-tête descend jusqu'au pied de page
-// et remplit l'espace où la pointe du pied de page se pose (sinon, cet espace reste blanc).
+// Page 404 : pas de panneau rouge, la photo de l'en-tête descend jusqu'au pied de page.
 
 /* Page 404 — Page */
 .page-erreur.site-main {
-    padding-bottom: 0;                        // Retire l'espace blanc du thème au-dessus du pied de page : l'en-tête le remplace.
+    padding-bottom: 0;
 }
 
 /* Page 404 — En-tête prolongé */
 .page-erreur .entete-page {
-    --rallonge-entete: calc(var(--espace-avant-pied) + var(--hauteur-pointe-pied)); // Même espace que le bas du panneau rouge des autres gabarits.
-    padding-bottom: var(--rallonge-entete);   // Le texte reste à sa place ; la photo continue dessous jusqu'au pied de page.
+    --rallonge-entete: calc(var(--espace-avant-pied) + var(--hauteur-pointe-pied));
+    padding-bottom: var(--rallonge-entete);
 }

@@ -1,213 +1,206 @@
-@use '../settings/points-de-rupture' as rupture; // Importe les points de rupture (tablette, desktop) sous le nom « rupture ».
+@use '../settings/points-de-rupture' as rupture;
 
-// Gabarit Vie syndicale — mobile d'abord, puis tablette.
-// Gabarits : page-templates/vie-syndicale.php, template-parts/page/carte-comite.php
-// Script : js/AfficherPlus.js (classe .est-replie et bouton « Afficher plus »)
-// Maquette : Figma, « Desktop - Vie syndicale » : cartes sur deux colonnes, pagination en bas.
+// Gabarit Vie syndicale (script du bouton « Afficher plus » : js/AfficherPlus.js)
 
 /* Gabarit Vie syndicale — Mise en page */
 .vie-syndicale {
-    display: grid;                            // Grille : les sections l'une sous l'autre.
-    gap: var(--espace-sections);              // 64 px entre les comités et les documents.
+    display: grid;
+    gap: var(--espace-sections);
 }
 
 .vie-syndicale__grille {
-    display: grid;                            // Grille des cartes : une colonne en mobile.
-    gap: var(--grille-gouttiere);             // Espace entre les cartes, comme dans la maquette.
-    margin: 0;                                // Retire la marge par défaut d'une liste.
-    padding: 0;                               // Retire le retrait par défaut d'une liste.
-    list-style: none;                         // Retire les puces.
+    display: grid;
+    gap: var(--grille-gouttiere);
+    margin: 0;
+    padding: 0;
+    list-style: none;
 }
 
 .vie-syndicale__element {
-    display: flex;                            // La carte remplit toute la hauteur de sa case : les cartes d'une rangée ont la même hauteur.
+    display: flex;
 }
 
 .vie-syndicale__vide {
-    margin: 0;                                // Retire la marge par défaut d'un paragraphe.
-    font-size: var(--taille-sous-titre);      // Message bien lisible.
+    margin: 0;
+    font-size: var(--taille-sous-titre);
 }
 
 /* Gabarit Vie syndicale — Carte d'un comité */
 .carte-comite {
-    display: flex;                            // Boîte flexible pour empiler le haut et le bas.
-    flex-direction: column;                   // Le haut au-dessus, le bas dessous.
-    width: 100%;                              // La carte prend toute la largeur de sa case.
-    overflow: hidden;                         // Les coins arrondis coupent aussi l'image et le fond crème.
-    border-radius: var(--rayon-tuile);        // Coins arrondis : 12 px en mobile, 16 px en desktop.
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    overflow: hidden;
+    border-radius: var(--rayon-tuile);
 }
 
 .carte-comite__haut {
-    padding: var(--espace-24);                // 24 px de marge intérieure.
-    background-color: var(--couleur-surface); // Partie du haut blanche.
-    color: var(--couleur-noir-texte);         // Texte noir.
+    padding: var(--espace-24);
+    background-color: var(--couleur-surface);
+    color: var(--couleur-noir-texte);
 }
 
 .carte-comite__image {
-    display: block;                           // Retire l'espace sous l'image (une image est en ligne par défaut).
-    width: calc(100% + 2 * var(--espace-24)); // L'image touche les deux bords de la carte malgré la marge intérieure.
-    height: auto;                             // Garde les proportions de l'image.
-    margin: calc(-1 * var(--espace-24)) calc(-1 * var(--espace-24)) var(--espace-16); // Annule la marge intérieure en haut et sur les côtés ; 16 px sous l'image.
-    aspect-ratio: 16 / 9;                     // Même format pour toutes les images.
-    object-fit: cover;                        // L'image remplit le format sans se déformer.
+    display: block;
+    width: calc(100% + 2 * var(--espace-24));
+    height: auto;
+    margin: calc(-1 * var(--espace-24)) calc(-1 * var(--espace-24)) var(--espace-16);
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
 }
 
 .carte-comite__titre {
-    margin: 0;                                // Retire la marge par défaut d'un titre.
-    font-family: var(--police-texte);         // Inter, comme dans la maquette.
-    font-size: var(--taille-sous-titre);      // 16 px en mobile, 20 px en desktop.
-    font-weight: var(--graisse-extra-grasse); // Extra Bold.
-    line-height: var(--interligne-titre);     // Interligne serré des titres.
+    margin: 0;
+    font-family: var(--police-texte);
+    font-size: var(--taille-sous-titre);
+    font-weight: var(--graisse-extra-grasse);
+    line-height: var(--interligne-titre);
 }
 
 .carte-comite__responsable {
-    margin: var(--espace-8) 0 0;              // 8 px sous le nom du comité.
-    font-size: var(--taille-legende);         // 12 px, comme « Présenté par » dans la maquette.
+    margin: var(--espace-8) 0 0;
+    font-size: var(--taille-legende);
 }
 
 .carte-comite__bas {
-    display: flex;                            // Boîte flexible pour empiler le mandat et le bouton.
-    flex: 1;                                  // Le bas prend la hauteur qui reste : le bouton reste en bas de la carte.
-    flex-direction: column;                   // Le mandat au-dessus, le bouton dessous.
-    gap: var(--espace-16);                    // 16 px entre le mandat et le bouton.
-    padding: var(--espace-24);                // 24 px de marge intérieure.
-    background-color: var(--couleur-creme);   // Partie du bas crème, comme le bloc gris de la maquette.
-    color: var(--couleur-noir-texte);         // Texte noir.
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--espace-16);
+    padding: var(--espace-24);
+    background-color: var(--couleur-creme);
+    color: var(--couleur-noir-texte);
 }
 
 .carte-comite__mandat {
-    font-size: var(--taille-paragraphe);      // Taille des paragraphes du site.
-    line-height: var(--interligne-texte);     // Interligne confortable pour lire.
+    font-size: var(--taille-paragraphe);
+    line-height: var(--interligne-texte);
 }
 
 .carte-comite__points {
-    margin: 0;                                // Retire la marge par défaut de la liste ou du paragraphe.
-    padding-left: 1.25em;                     // Place pour les puces de la liste.
+    margin: 0;
+    padding-left: 1.25em;
 
-    li + li {                                 // Chaque point qui suit un autre point.
-        margin-top: var(--espace-8);          // 8 px entre deux points du mandat.
+    li + li {
+        margin-top: var(--espace-8);
     }
 }
 
-p.carte-comite__points {
-    padding-left: 0;                          // Un paragraphe n'a pas de puce : pas de retrait.
-}
+.carte-comite__mandat.est-replie .carte-comite__points {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    overflow: hidden;
+    padding-left: 0;
 
-.carte-comite__mandat.est-replie .carte-comite__points { // Mandat replié par js/AfficherPlus.js.
-    display: -webkit-box;                     // Boîte nécessaire au repli sur un nombre de lignes.
-    -webkit-box-orient: vertical;             // Les lignes s'empilent verticalement.
-    -webkit-line-clamp: 3;                    // Seulement trois lignes, terminées par « … ».
-    line-clamp: 3;                            // Même règle, sous son nom standard.
-    overflow: hidden;                         // Cache les lignes qui dépassent.
-    padding-left: 0;                          // Pas de puces en mode replié : pas de retrait.
-
-    li {                                      // Les points du mandat.
-        display: inline;                      // En mode replié, les points se suivent comme un seul paragraphe.
+    li {
+        display: inline;
     }
 
-    li + li {                                 // Chaque point qui suit un autre point.
-        margin-top: 0;                        // Pas d'espace vertical entre des points mis bout à bout.
+    li + li {
+        margin-top: 0;
     }
 }
 
 /* Gabarit Vie syndicale — Bouton Afficher plus */
 .carte-comite__bouton {
-    display: inline-flex;                     // Boîte flexible en ligne pour aligner le texte et le chevron.
-    align-self: flex-end;                     // Le bouton se place à droite de la carte, comme dans la maquette.
-    align-items: center;                      // Centre le texte et le chevron verticalement.
-    gap: var(--espace-8);                     // 8 px entre le texte et le chevron.
-    min-height: var(--hauteur-bouton);        // 44 px de haut : facile à viser au doigt.
-    margin-top: auto;                         // Pousse le bouton au bas de la carte.
-    padding: 0 var(--espace-16);              // 16 px de chaque côté.
-    border: 0;                                // Retire la bordure par défaut d'un bouton.
-    border-radius: var(--rayon-pilule);       // Forme de pilule.
-    background-color: var(--couleur-accent);  // Jaune, la couleur des éléments cliquables.
-    color: var(--couleur-texte-accent);       // Texte noir sur le jaune.
-    font-family: var(--police-texte);         // Inter : un bouton n'hérite pas de la police de la page.
-    font-size: var(--taille-bouton);          // 14 px.
-    font-weight: var(--graisse-grasse);       // Bold.
-    cursor: pointer;                          // Main au survol : l'élément est cliquable.
+    display: inline-flex;
+    align-self: flex-end;
+    align-items: center;
+    gap: var(--espace-8);
+    min-height: var(--hauteur-bouton);
+    margin-top: auto;
+    padding: 0 var(--espace-16);
+    border: 0;
+    border-radius: var(--rayon-pilule);
+    background-color: var(--couleur-accent);
+    color: var(--couleur-texte-accent);
+    font-family: var(--police-texte);
+    font-size: var(--taille-bouton);
+    font-weight: var(--graisse-grasse);
+    cursor: pointer;
 
-    &[hidden] {                               // Bouton caché tant que le script ne l'a pas montré.
-        display: none;                        // display: inline-flex ci-dessus passerait sinon devant l'attribut hidden.
+    &[hidden] {
+        display: none;
     }
 
-    &:hover {                                 // Souris sur le bouton.
-        background-color: var(--couleur-accent-survol); // Jaune plus foncé.
+    &:hover {
+        background-color: var(--couleur-accent-survol);
     }
 
-    &:active {                                // Pendant le clic.
-        background-color: var(--couleur-accent-appuye); // Jaune encore plus foncé.
+    &:active {
+        background-color: var(--couleur-accent-appuye);
     }
 
-    &:focus-visible {                         // Bouton atteint avec la touche Tab.
-        outline: var(--epaisseur-focus) solid var(--couleur-noir-texte); // Contour noir, visible sur le crème.
-        outline-offset: 2px;                  // Décalé de 2 px autour du bouton.
+    &:focus-visible {
+        outline: var(--epaisseur-focus) solid var(--couleur-noir-texte);
+        outline-offset: 2px;
     }
 
-    &[aria-expanded="true"] .carte-comite__chevron { // Mandat déplié.
-        transform: rotate(180deg);            // Le chevron pointe vers le haut : un clic replie.
+    &[aria-expanded="true"] .carte-comite__chevron {
+        transform: rotate(180deg);
     }
 }
 
 .carte-comite__chevron {
-    width: 16px;                              // Largeur du chevron.
-    height: 16px;                             // Hauteur du chevron.
-    fill: none;                               // Dessin au trait, sans remplissage.
-    stroke: currentColor;                     // Trait de la couleur du texte du bouton.
-    stroke-width: 2.5;                        // Épaisseur du trait.
-    stroke-linecap: round;                    // Bouts du trait arrondis.
-    stroke-linejoin: round;                   // Coin du trait arrondi.
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
 
 /* Gabarit Vie syndicale — Pagination */
 .pagination {
-    display: flex;                            // Boîte flexible pour centrer la barre.
-    justify-content: center;                  // La barre au centre, comme dans la maquette.
-    margin-top: var(--espace-32);             // 32 px sous les cartes.
+    display: flex;
+    justify-content: center;
+    margin-top: var(--espace-32);
 
-    ul.page-numbers {                         // La liste des liens créée par paginate_links().
-        display: flex;                        // Les liens sur une ligne.
-        flex-wrap: wrap;                      // Sur un très petit écran, ils passent à la ligne au lieu de dépasser.
-        align-items: center;                  // Centre les liens verticalement.
-        gap: var(--espace-8);                 // 8 px entre les liens.
-        margin: 0;                            // Retire la marge par défaut d'une liste.
-        padding: var(--espace-8);             // 8 px autour des liens.
-        list-style: none;                     // Retire les puces.
-        border-radius: var(--rayon-liste);    // Coins arrondis de 6 px.
-        background-color: var(--couleur-surface); // Barre blanche, comme dans la maquette.
+    ul.page-numbers {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--espace-8);
+        margin: 0;
+        padding: var(--espace-8);
+        list-style: none;
+        border-radius: var(--rayon-liste);
+        background-color: var(--couleur-surface);
     }
 
-    li > .page-numbers {                      // Chaque lien, et le numéro de la page affichée.
-        display: inline-flex;                 // Boîte flexible pour centrer le texte.
-        align-items: center;                  // Centre le texte verticalement.
-        justify-content: center;              // Centre le texte horizontalement.
-        min-width: var(--hauteur-bouton);     // 44 px de large au minimum : facile à viser au doigt.
-        min-height: var(--hauteur-bouton);    // 44 px de haut.
-        padding: 0 var(--espace-16);          // 16 px de chaque côté.
-        border-radius: var(--rayon-liste);    // Coins arrondis de 6 px.
-        color: var(--couleur-noir-texte);     // Texte noir.
-        font-size: var(--taille-bouton);      // 14 px.
-        text-decoration: none;                // Retire le soulignement des liens.
+    li > .page-numbers {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: var(--hauteur-bouton);
+        min-height: var(--hauteur-bouton);
+        padding: 0 var(--espace-16);
+        border-radius: var(--rayon-liste);
+        color: var(--couleur-noir-texte);
+        font-size: var(--taille-bouton);
+        text-decoration: none;
     }
 
-    a.page-numbers:hover {                    // Souris sur un lien.
-        background-color: var(--couleur-accent); // Jaune : le lien est cliquable.
+    a.page-numbers:hover {
+        background-color: var(--couleur-accent);
     }
 
-    a.page-numbers:focus-visible {            // Lien atteint avec la touche Tab.
-        outline: var(--epaisseur-focus) solid var(--couleur-noir-texte); // Contour noir, visible sur le blanc.
-        outline-offset: 2px;                  // Décalé de 2 px autour du lien.
+    a.page-numbers:focus-visible {
+        outline: var(--epaisseur-focus) solid var(--couleur-noir-texte);
+        outline-offset: 2px;
     }
 
-    .current {                                // Numéro de la page affichée (aria-current="page" ajouté par WordPress).
-        background-color: var(--couleur-creme); // Fond crème : on voit sur quelle page on est.
-        font-weight: var(--graisse-grasse);   // Bold.
+    .current {
+        background-color: var(--couleur-creme);
+        font-weight: var(--graisse-grasse);
     }
 }
 
-@media (min-width: rupture.$tablette) { // Règles pour les écrans de 768 px et plus.
+@media (min-width: rupture.$tablette) {
     .vie-syndicale__grille {
-        grid-template-columns: 1fr 1fr;       // Deux cartes par rangée, comme dans la maquette.
+        grid-template-columns: 1fr 1fr;
     }
 }

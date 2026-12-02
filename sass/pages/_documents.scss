@@ -1,162 +1,160 @@
-@use '../settings/points-de-rupture' as rupture; // Importe les points de rupture (tablette, desktop) sous le nom « rupture ».
+@use '../settings/points-de-rupture' as rupture;
 
-// Gabarit Documents — mobile d'abord, puis tablette et desktop.
-// Gabarits : page-templates/documents.php, template-parts/page/document-vedette.php, document-ligne.php, icone-document.php
-// Maquette : Figma, « Desktop - À propos — Régie interne » : grande carte à gauche, lignes à droite.
+// Gabarit Documents (page-templates/documents.php)
 
 /* Gabarit Documents — Mise en page */
 .documents {
-    display: grid;                            // Grille : les colonnes se placent l'une sous l'autre en mobile.
-    gap: var(--espace-sections);              // 64 px entre la grande carte et les sections en mobile.
+    display: grid;
+    gap: var(--espace-sections);
 }
 
 .documents__sections {
-    display: grid;                            // Les sections l'une sous l'autre.
-    gap: var(--espace-bloc-titre);            // 32 px entre la fin d'une liste et le titre de la section suivante.
+    display: grid;
+    gap: var(--espace-bloc-titre);
 }
 
 .documents__liste {
-    display: grid;                            // Les lignes l'une sous l'autre.
-    gap: var(--espace-8);                     // 8 px entre deux lignes, comme dans la maquette.
-    margin: 0;                                // Retire la marge par défaut d'une liste.
-    padding: 0;                               // Retire le retrait par défaut d'une liste.
-    list-style: none;                         // Retire les puces.
+    display: grid;
+    gap: var(--espace-8);
+    margin: 0;
+    padding: 0;
+    list-style: none;
 }
 
 .documents__vide {
-    margin: 0;                                // Retire la marge par défaut d'un paragraphe.
-    font-size: var(--taille-sous-titre);      // Message bien lisible.
+    margin: 0;
+    font-size: var(--taille-sous-titre);
 }
 
 /* Gabarit Documents — Grande carte */
 .document-vedette {
-    overflow: hidden;                         // Les coins arrondis coupent aussi le fond crème du bas.
-    border-radius: var(--rayon-tuile);        // Coins arrondis : 12 px en mobile, 16 px en desktop.
+    overflow: hidden;
+    border-radius: var(--rayon-tuile);
 }
 
 .document-vedette__haut {
-    padding: var(--espace-24);                // 24 px de marge intérieure.
-    background-color: var(--couleur-surface); // Partie du haut blanche.
-    color: var(--couleur-noir-texte);         // Texte noir.
+    padding: var(--espace-24);
+    background-color: var(--couleur-surface);
+    color: var(--couleur-noir-texte);
 }
 
 .document-vedette__etiquette {
-    margin: 0;                                // Retire la marge par défaut d'un paragraphe.
-    font-size: var(--taille-legende);         // 12 px : petite étiquette.
+    margin: 0;
+    font-size: var(--taille-legende);
 }
 
 .document-vedette__titre {
-    margin: var(--espace-8) 0;                // 8 px au-dessus et au-dessous du titre.
-    font-family: var(--police-texte);         // Inter, comme dans la maquette.
-    font-size: var(--taille-sous-titre);      // 16 px en mobile, 20 px en desktop.
-    font-weight: var(--graisse-extra-grasse); // Extra Bold.
-    line-height: var(--interligne-titre);     // Interligne serré des titres.
+    margin: var(--espace-8) 0;
+    font-family: var(--police-texte);
+    font-size: var(--taille-sous-titre);
+    font-weight: var(--graisse-extra-grasse);
+    line-height: var(--interligne-titre);
 }
 
 .document-vedette__date {
-    margin: 0;                                // Retire la marge par défaut d'un paragraphe.
-    font-size: var(--taille-legende);         // 12 px.
+    margin: 0;
+    font-size: var(--taille-legende);
 }
 
 .document-vedette__bas {
-    display: flex;                            // Boîte flexible pour empiler la description et le bouton.
-    flex-direction: column;                   // La description au-dessus, le bouton dessous.
-    gap: var(--espace-16);                    // 16 px entre la description et le bouton.
-    padding: var(--espace-24);                // 24 px de marge intérieure.
-    background-color: var(--couleur-creme);   // Partie du bas crème, comme le bloc gris de la maquette.
-    color: var(--couleur-noir-texte);         // Texte noir.
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-16);
+    padding: var(--espace-24);
+    background-color: var(--couleur-creme);
+    color: var(--couleur-noir-texte);
 }
 
 .document-vedette__description {
-    margin: 0;                                // Retire la marge par défaut d'un paragraphe.
+    margin: 0;
 }
 
 /* Gabarit Documents — Bouton Consulter */
 .bouton-document {
-    display: inline-flex;                     // Boîte flexible en ligne pour aligner le texte et l'icône.
-    align-self: flex-end;                     // Le bouton se place à droite de la carte, comme dans la maquette.
-    align-items: center;                      // Centre le texte et l'icône verticalement.
-    gap: var(--espace-8);                     // 8 px entre le texte et l'icône.
-    min-height: var(--hauteur-bouton);        // 44 px de haut : facile à viser au doigt.
-    padding: 0 var(--espace-16);              // 16 px de chaque côté.
-    border-radius: var(--rayon-pilule);       // Forme de pilule.
-    background-color: var(--couleur-accent);  // Jaune, la couleur des éléments cliquables.
-    color: var(--couleur-texte-accent);       // Texte noir sur le jaune.
-    font-size: var(--taille-bouton);          // 14 px.
-    font-weight: var(--graisse-grasse);       // Bold.
-    text-decoration: none;                    // Retire le soulignement du lien.
+    display: inline-flex;
+    align-self: flex-end;
+    align-items: center;
+    gap: var(--espace-8);
+    min-height: var(--hauteur-bouton);
+    padding: 0 var(--espace-16);
+    border-radius: var(--rayon-pilule);
+    background-color: var(--couleur-accent);
+    color: var(--couleur-texte-accent);
+    font-size: var(--taille-bouton);
+    font-weight: var(--graisse-grasse);
+    text-decoration: none;
 
-    &:hover {                                 // Souris sur le bouton.
-        background-color: var(--couleur-accent-survol); // Jaune plus foncé.
+    &:hover {
+        background-color: var(--couleur-accent-survol);
     }
 
-    &:active {                                // Pendant le clic.
-        background-color: var(--couleur-accent-appuye); // Jaune encore plus foncé.
+    &:active {
+        background-color: var(--couleur-accent-appuye);
     }
 
-    &:focus-visible {                         // Bouton atteint avec la touche Tab.
-        outline: var(--epaisseur-focus) solid var(--couleur-noir-texte); // Contour noir, visible sur le crème et sur le rouge.
-        outline-offset: 2px;                  // Décalé de 2 px autour du bouton.
+    &:focus-visible {
+        outline: var(--epaisseur-focus) solid var(--couleur-noir-texte);
+        outline-offset: 2px;
     }
 }
 
 /* Gabarit Documents — Ligne de document */
 .document-ligne__lien {
-    display: flex;                            // Boîte flexible pour placer le titre, la date et l'icône sur une ligne.
-    align-items: center;                      // Centre le tout verticalement.
-    gap: var(--espace-16);                    // 16 px entre le titre, la date et l'icône.
-    min-height: 48px;                         // Hauteur de la ligne dans la maquette.
-    padding: var(--espace-8) var(--espace-24); // 8 px en haut et en bas, 24 px sur les côtés.
-    border-radius: var(--rayon-liste);        // Coins arrondis de 6 px.
-    background-color: var(--couleur-surface); // Ligne blanche sur le panneau rouge.
-    color: var(--couleur-noir-texte);         // Texte noir.
-    font-size: var(--taille-paragraphe);      // Taille des paragraphes.
-    text-decoration: none;                    // Retire le soulignement du lien.
+    display: flex;
+    align-items: center;
+    gap: var(--espace-16);
+    min-height: 48px;
+    padding: var(--espace-8) var(--espace-24);
+    border-radius: var(--rayon-liste);
+    background-color: var(--couleur-surface);
+    color: var(--couleur-noir-texte);
+    font-size: var(--taille-paragraphe);
+    text-decoration: none;
 
-    &:hover {                                 // Souris sur la ligne.
-        background-color: var(--couleur-accent); // Jaune : toute la ligne est cliquable.
+    &:hover {
+        background-color: var(--couleur-accent);
     }
 
-    &:focus-visible {                         // Ligne atteinte avec la touche Tab.
-        outline: var(--epaisseur-focus) solid var(--couleur-noir-texte); // Contour noir, visible sur le rouge.
-        outline-offset: 2px;                  // Décalé de 2 px autour de la ligne.
+    &:focus-visible {
+        outline: var(--epaisseur-focus) solid var(--couleur-noir-texte);
+        outline-offset: 2px;
     }
 }
 
 .document-ligne__titre {
-    flex: 1;                                  // Le titre prend toute la place libre et pousse la date et l'icône à droite.
+    flex: 1;
 }
 
 .document-ligne__date {
-    font-size: var(--taille-legende);         // 12 px : la date est secondaire.
-    white-space: nowrap;                      // La date reste sur une ligne.
+    font-size: var(--taille-legende);
+    white-space: nowrap;
 }
 
 /* Gabarit Documents — Icône */
 .icone-document {
-    flex-shrink: 0;                           // L'icône garde sa taille même si le titre est long.
-    width: 18px;                              // Largeur de l'icône, comme dans la maquette.
-    height: 18px;                             // Hauteur de l'icône.
-    fill: none;                               // Dessin au trait, sans remplissage.
-    stroke: currentColor;                     // Trait de la couleur du texte du lien.
-    stroke-width: 2;                          // Épaisseur du trait.
-    stroke-linecap: round;                    // Bouts du trait arrondis.
-    stroke-linejoin: round;                   // Coins du trait arrondis.
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
 
-@media (min-width: rupture.$desktop) { // Règles pour les écrans de 1200 px et plus.
+@media (min-width: rupture.$desktop) {
     .documents {
-        grid-template-columns: 1fr 1fr;       // Deux colonnes de même largeur : la grande carte à gauche, les sections à droite.
-        align-items: start;                   // Chaque colonne garde sa propre hauteur.
-        gap: var(--grille-gouttiere);         // 20 px entre les colonnes, comme dans la maquette.
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+        gap: var(--grille-gouttiere);
     }
 
     .documents--sans-vedette {
-        grid-template-columns: 1fr;           // Sans grande carte : les sections prennent toute la largeur.
+        grid-template-columns: 1fr;
     }
 
     .documents--sans-vedette .documents__liste {
-        grid-template-columns: 1fr 1fr;       // Les lignes se placent sur deux colonnes, comme les tuiles de la maquette Relations de travail.
-        column-gap: var(--grille-gouttiere);  // 20 px entre les deux colonnes.
+        grid-template-columns: 1fr 1fr;
+        column-gap: var(--grille-gouttiere);
     }
 }

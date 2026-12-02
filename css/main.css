@@ -2605,10 +2605,6 @@ img {
   margin-top: var(--espace-8);
 }
 
-p.carte-comite__points {
-  padding-left: 0;
-}
-
 .carte-comite__mandat.est-replie .carte-comite__points {
   display: -webkit-box;
   -webkit-box-orient: vertical;
