@@ -2316,3 +2316,152 @@ img {
     column-gap: var(--espace-64);
   }
 }
+/* Gabarit Documents — Mise en page */
+.documents {
+  display: grid;
+  gap: var(--espace-sections);
+}
+
+.documents__sections {
+  display: grid;
+  gap: var(--espace-bloc-titre);
+}
+
+.documents__liste {
+  display: grid;
+  gap: var(--espace-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.documents__vide {
+  margin: 0;
+  font-size: var(--taille-sous-titre);
+}
+
+/* Gabarit Documents — Grande carte */
+.document-vedette {
+  overflow: hidden;
+  border-radius: var(--rayon-tuile);
+}
+
+.document-vedette__haut {
+  padding: var(--espace-24);
+  background-color: var(--couleur-surface);
+  color: var(--couleur-noir-texte);
+}
+
+.document-vedette__etiquette {
+  margin: 0;
+  font-size: var(--taille-legende);
+}
+
+.document-vedette__titre {
+  margin: var(--espace-8) 0;
+  font-family: var(--police-texte);
+  font-size: var(--taille-sous-titre);
+  font-weight: var(--graisse-extra-grasse);
+  line-height: var(--interligne-titre);
+}
+
+.document-vedette__date {
+  margin: 0;
+  font-size: var(--taille-legende);
+}
+
+.document-vedette__bas {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-16);
+  padding: var(--espace-24);
+  background-color: var(--couleur-creme);
+  color: var(--couleur-noir-texte);
+}
+
+.document-vedette__description {
+  margin: 0;
+}
+
+/* Gabarit Documents — Bouton Télécharger */
+.bouton-document {
+  display: inline-flex;
+  align-self: flex-end;
+  align-items: center;
+  gap: var(--espace-8);
+  min-height: var(--hauteur-bouton);
+  padding: 0 var(--espace-16);
+  border-radius: var(--rayon-pilule);
+  background-color: var(--couleur-accent);
+  color: var(--couleur-texte-accent);
+  font-size: var(--taille-bouton);
+  font-weight: var(--graisse-grasse);
+  text-decoration: none;
+}
+.bouton-document:hover {
+  background-color: var(--couleur-accent-survol);
+}
+.bouton-document:active {
+  background-color: var(--couleur-accent-appuye);
+}
+.bouton-document:focus-visible {
+  outline: var(--epaisseur-focus) solid var(--couleur-noir-texte);
+  outline-offset: 2px;
+}
+
+/* Gabarit Documents — Ligne de document */
+.document-ligne__lien {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-16);
+  min-height: 48px;
+  padding: var(--espace-8) var(--espace-24);
+  border-radius: var(--rayon-liste);
+  background-color: var(--couleur-surface);
+  color: var(--couleur-noir-texte);
+  font-size: var(--taille-paragraphe);
+  text-decoration: none;
+}
+.document-ligne__lien:hover {
+  background-color: var(--couleur-accent);
+}
+.document-ligne__lien:focus-visible {
+  outline: var(--epaisseur-focus) solid var(--couleur-noir-texte);
+  outline-offset: 2px;
+}
+
+.document-ligne__titre {
+  flex: 1;
+}
+
+.document-ligne__date {
+  font-size: var(--taille-legende);
+  white-space: nowrap;
+}
+
+/* Gabarit Documents — Icône */
+.icone-document {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (min-width: 1200px) {
+  .documents {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: var(--grille-gouttiere);
+  }
+  .documents--sans-vedette {
+    grid-template-columns: 1fr;
+  }
+  .documents--sans-vedette .documents__liste {
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--grille-gouttiere);
+  }
+}
