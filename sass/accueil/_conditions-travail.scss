@@ -23,7 +23,6 @@
 
 .accueil-conditions-travail__titre {
     padding-left: var(--grille-marge);    // Titre aligné sur la marge de la grille, comme les titres des autres sections (30 px en mobile, 75 px en desktop).
-    text-decoration: underline;           // Titre souligné, comme les autres titres de l'accueil.
     margin: 0 0 var(--espace-titre-bloc); // Pas de marge en haut ; 24 px sous le titre.
 }
 

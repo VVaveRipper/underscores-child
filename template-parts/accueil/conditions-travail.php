@@ -10,7 +10,7 @@
  * Sans photo choisie dans l'admin, la photo du thème s'affiche à la place.
  * Sans texte ou sans page choisie, le texte ou le bouton ne s'affiche pas.
  *
- * Styles : sass/accueil/_conditions-travail.scss
+ * Styles : sass/accueil/_conditions-travai.scss
  */
 
 $champs = sppcm_champs_accueil();               // Champs ACF de la page d'accueil (fonction dans functions.php).

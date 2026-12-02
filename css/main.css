@@ -1657,6 +1657,74 @@ img {
     animation-fill-mode: forwards;
   }
 }
+/* Accueil — Vie syndicale */
+.accueil-vie-syndicale {
+  margin-bottom: 75px;
+}
+
+.accueil-vie-syndicale h2 {
+  margin: 0 var(--grille-marge);
+}
+
+.accueil-vie-syndicale > p {
+  margin: var(--espace-8) var(--grille-marge) 0;
+  border-bottom: solid black 1px;
+  padding-bottom: 16px;
+}
+
+.section-comite {
+  border: solid black 1px;
+  border-radius: 22px;
+  margin: 6%;
+}
+
+.section-comite-entete {
+  display: flex;
+  flex-direction: column;
+  margin-left: 5%;
+  margin-right: 5%;
+}
+
+.section-comite-entete > p {
+  margin-top: 0;
+}
+
+.section-comite-entete > h3 {
+  margin-bottom: 2%;
+}
+
+.section-comite-body {
+  background-color: #FFEABD;
+  border-top: solid black 1px;
+  border-end-end-radius: 22px;
+  border-bottom-left-radius: 22px;
+  display: flex;
+  flex-direction: column;
+  padding-left: 5%;
+  padding-right: 5%;
+  padding-bottom: 2%;
+}
+
+.section-comite-body button {
+  width: 150px;
+  background-color: var(--couleur-jaune-interactif);
+  border-radius: 22px;
+  border: none;
+}
+
+.section-comite-body button:hover {
+  background-color: var(--couleur-jaune-survol);
+}
+
+.section-comite-body button:active {
+  background-color: var(--couleur-jaune-appuye);
+}
+
+.section-comite-body div {
+  display: flex;
+  justify-content: right;
+}
+
 .accueil {
   --pente-orange: 60px;
   --biais-bas-infolettres: var(--pente-orange);
@@ -1697,7 +1765,6 @@ img {
 
 .accueil-conditions-travail__titre {
   padding-left: var(--grille-marge);
-  text-decoration: underline;
   margin: 0 0 var(--espace-titre-bloc);
 }
 
@@ -1782,7 +1849,6 @@ img {
 }
 
 .accueil-qui-nous-representons__titre {
-  text-decoration: underline;
   margin: 0 0 var(--espace-titre-bloc);
 }
 
