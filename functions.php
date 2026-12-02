@@ -81,6 +81,9 @@ function underscores_child_retirer_id_menu_mobile( $id, $item, $args ) {
 add_filter( 'nav_menu_item_id', 'underscores_child_retirer_id_menu_mobile', 10, 3 );
 
 
+require get_stylesheet_directory() . '/inc/gabarits.php'; // Fonctions des gabarits des pages intérieures : extrait des pages, rubriques et onglets, documents.
+
+
 /**
  * [ALTERNATIVE — désactivée] Enregistre et charge main.js via l'API classique wp_enqueue_script().
  *

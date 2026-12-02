@@ -1,0 +1,185 @@
+@use '../settings/points-de-rupture' as rupture; // Importe les points de rupture (tablette, desktop) sous le nom « rupture ».
+
+// Pages intérieures · En-tête de page et onglets de rubrique — mobile d'abord, puis tablette et desktop.
+// Gabarits : template-parts/page/entete.php et template-parts/page/onglets.php
+// Même langage que le héro de l'accueil (_hero.scss) : photo sous un voile crème, hachures rouges, formes orange et jaune.
+
+/* Pages intérieures — En-tête de page */
+.entete-page {
+    position: relative;                       // Repère des éléments placés en absolu : la photo, le voile et les formes.
+    isolation: isolate;                       // Crée une pile à part : la photo en z-index négatif reste au-dessus du fond crème.
+    display: flex;                            // Boîte flexible pour empiler le texte et les onglets.
+    flex-direction: column;                   // Du haut vers le bas.
+    justify-content: flex-end;                // Pousse le texte et les onglets vers le bas de l'en-tête.
+    min-height: 460px;                        // Hauteur sur mobile.
+    overflow: hidden;                         // Coupe la photo et les formes qui dépassent.
+    background-color: var(--couleur-creme);   // Fond crème, visible seulement si la photo ne charge pas.
+
+    &::before {                               // Voile crème posé sur la photo, comme dans le héro.
+        content: "";                          // Élément décoratif vide.
+        position: absolute;                   // Placé par rapport à l'en-tête.
+        inset: 0;                             // Couvre tout l'en-tête.
+        background-color: color-mix(in srgb, var(--couleur-creme) 28%, transparent); // Crème à 28 % : adoucit la photo sous les formes.
+    }
+}
+
+.entete-page__photo {
+    position: absolute;                       // Sort la photo du flux pour la mettre en fond.
+    inset: 0;                                 // La photo remplit tout l'en-tête.
+    z-index: -1;                              // Sous le voile, les formes et le texte.
+    width: 100%;                              // Toute la largeur de l'en-tête.
+    height: 100%;                             // Toute la hauteur de l'en-tête.
+    object-fit: cover;                        // Recadre la photo pour remplir l'en-tête, sans la déformer.
+}
+
+.entete-page__forme {
+    position: absolute;                       // Sort la forme du flux pour la poser sur la photo.
+    inset: 0;                                 // La forme couvre tout l'en-tête ; clip-path n'en garde qu'une partie.
+    pointer-events: none;                     // Les formes ne bloquent jamais un clic.
+}
+
+.entete-page__forme--hachures {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='26' viewBox='0 0 16 26'%3E%3Cpath d='M3.5 22.5 12.5 3.5' stroke='%23ff3d2e' stroke-width='5' stroke-linecap='round' opacity='.56'/%3E%3C/svg%3E"); // Même tiret rouge que le héro, répété en hachures.
+    background-size: 16px 26px;               // Le tiret se répète tous les 16 px en largeur et 26 px en hauteur.
+    clip-path: polygon(56% 0, 100% 0, 100% 22%, 40% 9%); // Mobile : hachures en haut à droite, bord du bas en pente.
+}
+
+.entete-page__forme--jaune {
+    background-color: color-mix(in srgb, var(--couleur-jaune-interactif) 47%, transparent); // Jaune à 47 % : la photo reste visible dessous.
+    clip-path: polygon(0 36%, 100% 74%, 100% 84%, 0 46%); // Mobile : bande jaune juste au-dessus de la forme orange, parallèle à son bord.
+}
+
+.entete-page__forme--orange {
+    background-color: color-mix(in srgb, var(--couleur-orange-vif) 64%, transparent); // Orange vif à 64 %, comme dans le héro.
+    clip-path: polygon(0 46%, 100% 84%, 100% 100%, 0 100%); // Mobile : panneau orange sous le titre, bord du haut en pente.
+}
+
+.entete-page__texte {
+    position: relative;                       // Placé dans la pile de l'en-tête, au-dessus du voile et des formes.
+    padding: 0 var(--grille-marge) var(--espace-32); // Marges de la grille sur les côtés, 32 px sous le texte.
+}
+
+.entete-page__titre {
+    display: flex;                            // Boîte flexible pour empiler la rubrique et le nom de la page.
+    flex-direction: column;                   // La rubrique au-dessus, le nom de la page dessous.
+    margin: 0;                                // Retire la marge par défaut d'un titre.
+    font-family: var(--police-titre);         // Poppins, comme les titres du site.
+    font-size: var(--taille-titre-page);      // 36 px en mobile, 42 en tablette, 56 en desktop.
+    font-weight: var(--graisse-grasse);       // Bold.
+    line-height: var(--interligne-titre);     // Interligne serré des titres.
+    color: var(--couleur-noir-texte);         // Noir, lisible sur l'orange.
+}
+
+.entete-page__nom {
+    margin-top: var(--espace-8);              // 8 px entre la rubrique et le nom de la page.
+    font-family: var(--police-texte);         // Inter, comme dans la maquette.
+    font-size: var(--taille-sous-titre);      // 16 px en mobile, plus grand en tablette et desktop.
+    font-weight: var(--graisse-extra-grasse); // Extra Bold.
+    text-transform: uppercase;                // En majuscules, comme « RÉGIE » dans la maquette.
+    letter-spacing: 0.04em;                   // Lettres un peu espacées : les majuscules se lisent mieux.
+}
+
+.entete-page__introduction {
+    max-width: var(--largeur-ligne-max);      // Pas plus de 75 caractères par ligne en desktop.
+    margin: var(--espace-8) 0 0;              // 8 px au-dessus de l'introduction.
+    padding-bottom: var(--espace-8);          // 8 px entre le texte et son soulignement.
+    border-bottom: 2px solid var(--couleur-noir-texte); // Le trait sous « Description supplémentaire » dans les maquettes.
+    font-size: var(--taille-sous-titre);      // Un peu plus grand qu'un paragraphe.
+    color: var(--couleur-noir-texte);         // Noir, lisible sur l'orange.
+}
+
+/* Pages intérieures — Onglets de rubrique */
+.onglets {
+    position: relative;                       // Placé dans la pile de l'en-tête, au-dessus du voile et des formes.
+    min-width: 0;                             // Dans l'en-tête (boîte flexible), la rangée ne s'élargit jamais au-delà de l'écran.
+}
+
+.onglets__liste {
+    display: flex;                            // Les onglets côte à côte.
+    flex-wrap: wrap;                          // Mobile : les onglets passent à la ligne, tous restent visibles, l'onglet actif aussi.
+    align-items: flex-end;                    // Alignés sur leur bas : l'onglet actif, plus haut, dépasse vers le haut.
+    margin: 0;                                // Retire la marge par défaut d'une liste.
+    padding: 0;                               // Retire le retrait par défaut d'une liste.
+    list-style: none;                         // Retire les puces.
+}
+
+.onglets__element {
+    display: flex;                            // Le lien remplit tout l'onglet.
+    flex: 1 0 auto;                           // Les onglets se partagent la largeur, sans rétrécir sous leur texte.
+}
+
+.onglets__lien {
+    display: flex;                            // Boîte flexible pour centrer le texte.
+    flex: 1;                                  // Le lien prend toute la largeur de l'onglet.
+    align-items: center;                      // Centre le texte verticalement.
+    justify-content: center;                  // Centre le texte horizontalement.
+    min-height: var(--hauteur-bouton);        // 44 px : assez haut pour viser au doigt.
+    padding: var(--espace-8) var(--espace-16); // 8 px en haut et en bas, 16 px sur les côtés.
+    border-right: 1px solid color-mix(in srgb, var(--couleur-noir-texte) 20%, transparent); // Fin séparateur entre deux onglets.
+    background-color: var(--couleur-creme);   // Onglet inactif : crème.
+    color: var(--couleur-noir-texte);         // Texte noir.
+    font-size: var(--taille-bouton);          // 14 px, la taille des boutons.
+    font-weight: var(--graisse-grasse);       // Bold, comme dans la maquette.
+    text-align: center;                       // Centre le texte s'il passe sur deux lignes.
+    text-decoration: none;                    // Retire le soulignement du lien.
+
+    &:hover {                                 // Souris sur un onglet inactif.
+        background-color: var(--couleur-accent); // Jaune, la couleur des éléments cliquables.
+    }
+
+    &:focus-visible {                         // Onglet atteint avec la touche Tab.
+        outline: var(--epaisseur-focus) solid var(--couleur-focus); // Contour bordeaux bien visible.
+        outline-offset: -3px;                 // Dessiné à l'intérieur : l'onglet voisin ne le cache pas.
+    }
+
+    &.est-actif {                             // Onglet de la page affichée.
+        min-height: 56px;                     // Plus haut que les autres : il ressort.
+        border-right: none;                   // Pas de séparateur : il se fond dans le panneau.
+        border-radius: var(--rayon-onglet) var(--rayon-onglet) 0 0; // Coins du haut arrondis (6 px).
+        background-color: var(--couleur-fond-dominant); // Même rouge que le panneau du dessous.
+    }
+}
+
+@media (min-width: rupture.$tablette) { // Règles pour les écrans de 768 px et plus.
+    .entete-page {
+        min-height: 520px;                    // En-tête un peu plus haut en tablette.
+    }
+
+    .entete-page__forme--orange {
+        clip-path: polygon(0 34%, 72% 100%, 0 100%); // Tablette : forme orange à gauche seulement, la photo reste visible à droite.
+    }
+
+    .entete-page__forme--jaune {
+        clip-path: polygon(0 26%, 80% 100%, 72% 100%, 0 34%); // Tablette : bande jaune parallèle au bord de l'orange.
+    }
+
+    .onglets__liste {
+        flex-wrap: nowrap;                    // Tablette et desktop : tous les onglets sur une seule rangée.
+    }
+
+    .onglets__lien {
+        padding-inline: var(--espace-24);     // Plus d'air sur les côtés.
+    }
+}
+
+@media (min-width: rupture.$desktop) { // Règles pour les écrans de 1200 px et plus.
+    .entete-page {
+        min-height: 600px;                    // En-tête du desktop.
+    }
+
+    .entete-page__forme--hachures {
+        clip-path: polygon(50% 0, 100% 0, 100% 18%, 30% 44%); // Desktop : hachures plus larges, même pente.
+    }
+
+    .entete-page__nom {
+        padding-left: var(--espace-64);       // Desktop : nom de la page décalé sous la rubrique, comme dans la maquette.
+    }
+
+    .onglets__element {
+        flex: 1 1 0;                          // Desktop : onglets de même largeur, sur toute la largeur de la page.
+    }
+
+    .onglets__lien {
+        font-size: var(--taille-paragraphe);  // 16 px : les onglets ont la place d'être plus grands.
+    }
+}

@@ -1,0 +1,111 @@
+@use '../settings/points-de-rupture' as rupture; // Importe les points de rupture (tablette, desktop) sous le nom « rupture ».
+
+// Pages intérieures · Panneau et feuille de texte — mobile d'abord, puis tablette et desktop.
+// Gabarits : page.php (gabarit Texte), page-documents.php, page-vie-syndicale.php, 404.php
+// Le panneau est rouge (préréglage .fond-dominant), comme le fond des sections dans « Design: Mobile-infolettre ».
+
+/* Pages intérieures — Page */
+.page-interieure.site-main {
+    padding-bottom: 0;                        // Le panneau rouge descend jusqu'au pied de page : sa pointe en V laisse voir le rouge, pas du blanc.
+}
+
+/* Pages intérieures — Panneau */
+.panneau {
+    padding: var(--espace-48) var(--grille-marge) calc(var(--espace-avant-pied) + var(--hauteur-pointe-pied)); // 48 px en haut, marges de la grille, et en bas la place de la pointe du pied de page.
+    background-color: var(--couleur-fond);    // Rouge du préréglage .fond-dominant.
+    color: var(--couleur-texte);              // Texte noir du préréglage.
+}
+
+.panneau__contenu {
+    max-width: 1290px;                        // Même largeur utile que les maquettes desktop (1440 px moins deux marges de 75 px).
+    margin-inline: auto;                      // Centre le contenu sur un très grand écran.
+}
+
+.panneau__titre {
+    margin: 0 0 var(--espace-titre-bloc);     // 24 px entre un titre de section et son premier bloc.
+    font-family: var(--police-titre);         // Poppins.
+    font-size: var(--taille-titre-section);   // 24 px en mobile, 28 en tablette, 36 en desktop.
+    font-weight: var(--graisse-grasse);       // Bold.
+    line-height: var(--interligne-titre);     // Interligne serré des titres.
+    color: var(--couleur-titre);              // Couleur des titres du préréglage.
+}
+
+/* Pages intérieures — Feuille de texte (gabarit Texte) */
+.feuille {
+    padding: var(--espace-24);                // 24 px entre le texte et le bord de la feuille.
+    border-radius: 0 25px;                    // Coins arrondis en haut à droite et en bas à gauche, comme les cartes de l'accueil.
+    background-color: var(--couleur-surface); // Feuille blanche : un long texte se lit mieux sur du blanc que sur du rouge.
+    color: var(--couleur-noir-texte);         // Texte noir.
+}
+
+.texte-page {
+    font-size: var(--taille-paragraphe);      // Taille des paragraphes du site.
+    line-height: var(--interligne-texte);     // Interligne confortable pour lire.
+    overflow-wrap: break-word;                // Un long lien sans espace passe à la ligne au lieu de dépasser de la feuille.
+
+    > :first-child {                          // Premier élément du texte.
+        margin-top: 0;                        // Pas d'espace vide en haut de la feuille.
+    }
+
+    h2 {                                      // Titres de section écrits dans l'éditeur.
+        margin: var(--espace-bloc-titre) 0 var(--espace-16); // 32 px au-dessus, 16 px dessous.
+        font-family: var(--police-titre);     // Poppins.
+        font-size: var(--taille-titre-section); // Taille des titres de section.
+        line-height: var(--interligne-titre); // Interligne serré.
+        text-decoration: underline;           // Souligné, comme dans la maquette Avantages sociaux.
+        text-decoration-color: var(--couleur-rouge-primaire); // Soulignement rouge.
+        text-decoration-thickness: 3px;       // Trait épais.
+        text-underline-offset: 6px;           // Trait un peu sous le texte.
+        break-after: avoid;                   // En deux colonnes, un titre ne reste jamais seul en bas d'une colonne.
+    }
+
+    h3 {                                      // Sous-titres écrits dans l'éditeur.
+        margin: var(--espace-24) 0 var(--espace-8); // 24 px au-dessus, 8 px dessous.
+        font-family: var(--police-texte);     // Inter.
+        font-size: var(--taille-sous-titre);  // Taille des sous-titres.
+        font-weight: var(--graisse-extra-grasse); // Extra Bold.
+        break-after: avoid;                   // Pas de sous-titre seul en bas d'une colonne.
+    }
+
+    p,
+    li {
+        break-inside: avoid;                  // En deux colonnes, un paragraphe n'est pas coupé en deux.
+    }
+
+    a {                                       // Liens dans le texte.
+        color: var(--couleur-bordeaux-fond-secondaire); // Bordeaux, lisible sur le blanc.
+        text-decoration-thickness: 2px;       // Soulignement bien visible.
+
+        &:hover {                             // Souris sur le lien.
+            color: var(--couleur-rouge-primaire); // Rouge.
+        }
+
+        &:focus-visible {                     // Lien atteint avec la touche Tab.
+            outline: var(--epaisseur-focus) solid var(--couleur-focus); // Contour bien visible.
+            outline-offset: 2px;              // Décalé de 2 px autour du lien.
+        }
+    }
+
+    img {                                     // Images dans le texte (ex. : icônes PDF de l'ancien site).
+        max-width: 100%;                      // Jamais plus larges que la colonne.
+        height: auto;                         // Garde leurs proportions.
+    }
+
+    // Le texte copié de l'ancien site garde des styles écrits dans le HTML (police Arial, tailles en pt).
+    // !important est le seul moyen de passer devant un style écrit dans la balise elle-même.
+    [style] {
+        font-family: inherit !important;      // La police du site au lieu d'Arial.
+        font-size: inherit !important;        // La taille du site au lieu des tailles en pt.
+    }
+}
+
+@media (min-width: rupture.$desktop) { // Règles pour les écrans de 1200 px et plus.
+    .feuille {
+        padding: var(--espace-48);            // Plus d'air dans la feuille en desktop.
+    }
+
+    .texte-page {
+        column-count: 2;                      // Le texte en deux colonnes, comme dans la maquette Avantages sociaux.
+        column-gap: var(--espace-64);         // 64 px entre les colonnes.
+    }
+}
