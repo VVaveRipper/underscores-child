@@ -59,13 +59,30 @@
     background: none;
     border: none;
     cursor: pointer;
-    filter: invert(100%) sepia(100%) saturate(1352%) hue-rotate(0deg) brightness(500%) contrast(500%);
-}
-
-.site-header .menu-toggle img{
+    position: relative;
     width: 3.5rem;
     height: 3.5rem;
-    z-index: 0;
+    padding: 0;
+}
+
+// Trois traits blancs arrondis, alignés à droite, de plus en plus courts (mêmes proportions que l'ancienne icône SVG, grille de 24).
+// En s'ouvrant ils se croisent en X : 300 % = 6 unités de la grille, soit l'écart entre deux traits.
+.site-header .menu-toggle span {
+    position: absolute;
+    height: 8%;
+    border-radius: 1rem;
+    background-color: #fff;
+    transition: transform 0.3s ease, opacity 0.3s ease, left 0.3s ease, width 0.3s ease;
+
+    &:nth-child(1) { top: 20%; left: 12%;  width: 75%; }
+    &:nth-child(2) { top: 45%; left: 29%; width: 58%; }
+    &:nth-child(3) { top: 70%; left: 54%; width: 33%; }
+}
+
+.site-header .menu-toggle[aria-expanded="true"] span {
+    &:nth-child(1) { left: 20%; width: 58%; transform: translateY(300%) rotate(45deg); }
+    &:nth-child(2) { opacity: 0; }
+    &:nth-child(3) { left: 20%; width: 58%; transform: translateY(-300%) rotate(-45deg); }
 }
 
 // Boutons au-dessus du panneau : le X reste cliquable quand le menu est ouvert.
@@ -75,21 +92,6 @@
     display: flex;
     align-items: center;
     gap: 1.5rem;
-}
-
-// Burger quand le menu est fermé, X quand il est ouvert (état lu dans aria-expanded par js/Navigation.js).
-.site-header .menu-toggle .burger-fermer {
-    display: none;
-}
-
-.site-header .menu-toggle[aria-expanded="true"] {
-    .burger-menu {
-        display: none;
-    }
-
-    .burger-fermer {
-        display: block;
-    }
 }
 
 // Menu ouvert : le X remplace la loupe (la recherche est dans le panneau), sa place est conservée.
@@ -200,7 +202,7 @@ display: none;
     overflow-y: auto;
     background-color: var(--couleur-bordeaux-fonce);
     clip-path: polygon(0 0, 100% 0, 100% calc(100% - 3rem), 50% 100%, 0 calc(100% - 3rem));
-    // transform: translateY(-100%);
+    transform: translateY(-100%);   // Fermé : remonté hors écran ; la transition ci-dessous le fait glisser.
     visibility: hidden;
     transition: transform 0.35s ease, visibility 0s linear 0.35s;
 }
