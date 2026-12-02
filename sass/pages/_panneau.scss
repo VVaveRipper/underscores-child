@@ -1,12 +1,42 @@
 @use '../settings/points-de-rupture' as rupture; // Importe les points de rupture (tablette, desktop) sous le nom « rupture ».
 
 // Pages intérieures · Panneau et feuille de texte — mobile d'abord, puis tablette et desktop.
-// Gabarits : page.php (gabarit Texte), page-documents.php, page-vie-syndicale.php, 404.php
+// Gabarits : page-templates/texte.php, page-templates/documents.php, page-templates/vie-syndicale.php
 // Le panneau est rouge (préréglage .fond-dominant), comme le fond des sections dans « Design: Mobile-infolettre ».
 
 /* Pages intérieures — Page */
+.page-interieure.site-main,
+.page-sans-gabarit.site-main {                // Pages avec gabarit, et onglets sans gabarit (page.php, ex. : Comité exécutif).
+    --remontee-pointe: 70px;                  // La bande rouge remonte de 70 px sur la photo de l'en-tête, comme Actualités sur le héro (sass/accueil/_actualites.scss).
+    --hauteur-pointe: var(--espace-64);       // Le centre de la pointe monte 64 px plus haut que les côtés, comme sur l'accueil.
+}
+
 .page-interieure.site-main {
     padding-bottom: 0;                        // Le panneau rouge descend jusqu'au pied de page : sa pointe en V laisse voir le rouge, pas du blanc.
+}
+
+.page-sans-gabarit .onglets {
+    padding-bottom: var(--espace-32);         // Sans panneau dessous, la bande rouge s'arrête 32 px sous les onglets ; le contenu d'origine suit, sans design.
+}
+
+/* Pages intérieures — Pointe sous l'en-tête (même forme que le haut de la section Actualités de l'accueil) */
+.entete-page + .panneau,
+.entete-page + .onglets {                     // La bande rouge qui suit l'en-tête : les onglets s'il y en a, sinon le panneau.
+    position: relative;                       // Passe devant la photo de l'en-tête qu'elle recouvre.
+    margin-top: calc(-1 * var(--remontee-pointe)); // Remonte de 70 px sur la photo : on la voit de chaque côté de la pointe.
+    clip-path: polygon(50% 0, 100% var(--hauteur-pointe), 100% 100%, 0 100%, 0 var(--hauteur-pointe)); // Haut en pointe : le centre monte 64 px au-dessus des côtés.
+}
+
+.entete-page + .panneau {
+    padding-top: calc(var(--hauteur-pointe) + var(--espace-48)); // Sous la pointe, 48 px avant le contenu, comme sur l'accueil.
+}
+
+.entete-page + .onglets {
+    padding-top: calc(var(--hauteur-pointe) + var(--espace-24)); // Sous la pointe, 24 px avant les onglets.
+}
+
+.onglets + .panneau {
+    padding-top: var(--espace-48);            // 48 px entre les onglets et le contenu du panneau.
 }
 
 /* Pages intérieures — Panneau */

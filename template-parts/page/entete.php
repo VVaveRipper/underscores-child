@@ -8,12 +8,14 @@
  * et page « Design 2 » (Design: Mobile-infolettre) pour les couleurs.
  *
  * - Page rangée dans un sous-menu (ex. : Régie interne sous À propos) : grand titre de la rubrique,
- *   nom de la page en dessous, puis les onglets de la rubrique.
+ *   nom de la page en dessous, puis les onglets de la rubrique, juste sous l'en-tête.
+ * - Bas de l'en-tête : la bande rouge qui suit (onglets ou panneau) monte en pointe sur la photo,
+ *   comme la section Actualités sur le héro de l'accueil (styles : sass/pages/_panneau.scss).
  * - Autre page (ex. : Contact) : titre de la page, puis son extrait comme introduction.
  * - Photo : l'image mise en avant de la page ; sans image, une photo du thème.
  *
  * Arguments facultatifs ($args), pour une page qui n'est pas une page WordPress (ex. : 404) :
- * 'titre' et 'introduction'.
+ * 'titre', 'introduction' et 'bouton' ( [ 'url' => adresse, 'texte' => texte du bouton ] ).
  *
  * Styles : sass/pages/_entete-page.scss
  */
@@ -23,8 +25,9 @@ $rubrique     = $id_page ? sppcm_rubrique_de_la_page( $id_page ) : null;        
 $titre        = $args['titre'] ?? get_the_title( $id_page );                     // Titre reçu en argument, sinon le titre de la page.
 $introduction = $args['introduction'] ?? ( has_excerpt( $id_page ) ? get_the_excerpt( $id_page ) : '' ); // Introduction reçue, sinon l'extrait de la page s'il est rempli.
 $id_image     = $id_page ? get_post_thumbnail_id( $id_page ) : 0;                // Image mise en avant de la page ; 0 s'il n'y en a pas.
+$bouton       = $args['bouton'] ?? null;                                          // Bouton reçu en argument (ex. : retour à l'accueil de la 404) ; null sinon.
 ?>
-<header class="entete-page<?php echo $rubrique ? ' entete-page--onglets' : ''; ?>"><?php // L'en-tête ; la variante --onglets laisse la place aux onglets en bas. ?>
+<header class="entete-page"><?php // L'en-tête : photo, formes et titre. ?>
 
 	<?php if ( $id_image ) : // Vérifie que la page a une image mise en avant. ?>
 		<?php echo wp_get_attachment_image( $id_image, 'full', false, [ 'class' => 'entete-page__photo', 'alt' => '', 'sizes' => '100vw' ] ); // Photo de la page, avec srcset ; alt vide, car elle est décorative. ?>
@@ -48,10 +51,13 @@ $id_image     = $id_page ? get_post_thumbnail_id( $id_page ) : 0;               
 		<?php if ( $introduction ) : // Vérifie qu'il y a une introduction à afficher. ?>
 			<p class="entete-page__introduction"><?php echo esc_html( $introduction ); ?></p><?php // Introduction soulignée, comme « Description supplémentaire » dans les maquettes. ?>
 		<?php endif; // Fin de l'introduction. ?>
+		<?php if ( $bouton ) : // Vérifie qu'un bouton est demandé. ?>
+			<a class="entete-page__bouton" href="<?php echo esc_url( $bouton['url'] ); ?>"><?php echo esc_html( $bouton['texte'] ); ?></a><?php // Bouton jaune sous l'introduction. ?>
+		<?php endif; // Fin du bouton. ?>
 	</div><?php // Fin du titre et de l'introduction. ?>
 
-	<?php if ( $rubrique ) : // La page a des onglets. ?>
-		<?php get_template_part( 'template-parts/page/onglets', null, $rubrique ); // Onglets de la rubrique, collés au bas de l'en-tête. ?>
-	<?php endif; // Fin des onglets. ?>
-
 </header><?php // Fin de l'en-tête de page. ?>
+
+<?php if ( $rubrique ) : // La page a des onglets. ?>
+	<?php get_template_part( 'template-parts/page/onglets', null, $rubrique ); // Onglets de la rubrique, juste sous l'en-tête : leur bande rouge monte en pointe sur la photo, comme la section Actualités de l'accueil. ?>
+<?php endif; // Fin des onglets. ?>

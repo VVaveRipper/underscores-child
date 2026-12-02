@@ -11,7 +11,8 @@
     display: flex;                            // Boîte flexible pour empiler le texte et les onglets.
     flex-direction: column;                   // Du haut vers le bas.
     justify-content: flex-end;                // Pousse le texte et les onglets vers le bas de l'en-tête.
-    min-height: 460px;                        // Hauteur sur mobile.
+    --hauteur-entete: 460px;                  // Hauteur sur mobile.
+    min-height: calc(var(--hauteur-entete) + var(--rallonge-entete, 0px)); // La hauteur, plus une rallonge en bas s'il y en a une (ex. : la 404, sass/pages/_erreur-404.scss).
     overflow: hidden;                         // Coupe la photo et les formes qui dépassent.
     background-color: var(--couleur-creme);   // Fond crème, visible seulement si la photo ne charge pas.
 
@@ -56,7 +57,7 @@
 
 .entete-page__texte {
     position: relative;                       // Placé dans la pile de l'en-tête, au-dessus du voile et des formes.
-    padding: 0 var(--grille-marge) var(--espace-32); // Marges de la grille sur les côtés, 32 px sous le texte.
+    padding: 0 var(--grille-marge) calc(var(--espace-32) + var(--remontee-pointe, 0px)); // Marges de la grille sur les côtés ; sous le texte, 32 px plus la hauteur dont la bande rouge remonte sur la photo (0 sur la 404).
 }
 
 .entete-page__titre {
@@ -88,17 +89,46 @@
     color: var(--couleur-noir-texte);         // Noir, lisible sur l'orange.
 }
 
+.entete-page__bouton {                        // Bouton facultatif sous l'introduction (ex. : « Retour à la page d'accueil » de la 404).
+    display: inline-flex;                     // Boîte flexible en ligne pour centrer le texte.
+    align-items: center;                      // Centre le texte verticalement.
+    min-height: var(--hauteur-bouton);        // 44 px de haut : facile à viser au doigt.
+    margin-top: var(--espace-24);             // 24 px sous l'introduction.
+    padding: 0 var(--espace-24);              // 24 px de chaque côté.
+    border-radius: var(--rayon-pilule);       // Forme de pilule.
+    background-color: var(--couleur-accent);  // Jaune, la couleur des éléments cliquables.
+    color: var(--couleur-texte-accent);       // Texte noir sur le jaune.
+    font-size: var(--taille-bouton);          // 14 px.
+    font-weight: var(--graisse-grasse);       // Bold.
+    text-decoration: none;                    // Retire le soulignement du lien.
+
+    &:hover {                                 // Souris sur le bouton.
+        background-color: var(--couleur-accent-survol); // Jaune plus foncé.
+    }
+
+    &:active {                                // Pendant le clic.
+        background-color: var(--couleur-accent-appuye); // Jaune encore plus foncé.
+    }
+
+    &:focus-visible {                         // Bouton atteint avec la touche Tab.
+        outline: var(--epaisseur-focus) solid var(--couleur-noir-texte); // Contour noir, visible sur la photo et l'orange.
+        outline-offset: 2px;                  // Décalé de 2 px autour du bouton.
+    }
+}
+
 /* Pages intérieures — Onglets de rubrique */
+// Les onglets sont dans la bande rouge qui monte en pointe sous l'en-tête (pointe : sass/pages/_panneau.scss).
 .onglets {
-    position: relative;                       // Placé dans la pile de l'en-tête, au-dessus du voile et des formes.
-    min-width: 0;                             // Dans l'en-tête (boîte flexible), la rangée ne s'élargit jamais au-delà de l'écran.
+    padding: 0 var(--grille-marge);           // Marges de la grille sur les côtés ; le haut (la pointe) est réglé dans _panneau.scss.
+    background-color: var(--couleur-fond-dominant); // Même rouge que le panneau du dessous : les deux forment une seule bande.
 }
 
 .onglets__liste {
     display: flex;                            // Les onglets côte à côte.
     flex-wrap: wrap;                          // Mobile : les onglets passent à la ligne, tous restent visibles, l'onglet actif aussi.
-    align-items: flex-end;                    // Alignés sur leur bas : l'onglet actif, plus haut, dépasse vers le haut.
-    margin: 0;                                // Retire la marge par défaut d'une liste.
+    gap: var(--espace-8);                     // 8 px entre deux onglets.
+    max-width: 1290px;                        // Même largeur que le contenu du panneau.
+    margin: 0 auto;                           // Centrée, alignée sur le contenu du panneau.
     padding: 0;                               // Retire le retrait par défaut d'une liste.
     list-style: none;                         // Retire les puces.
 }
@@ -115,7 +145,7 @@
     justify-content: center;                  // Centre le texte horizontalement.
     min-height: var(--hauteur-bouton);        // 44 px : assez haut pour viser au doigt.
     padding: var(--espace-8) var(--espace-16); // 8 px en haut et en bas, 16 px sur les côtés.
-    border-right: 1px solid color-mix(in srgb, var(--couleur-noir-texte) 20%, transparent); // Fin séparateur entre deux onglets.
+    border-radius: var(--rayon-liste);        // Coins arrondis de 6 px, comme les lignes de documents.
     background-color: var(--couleur-creme);   // Onglet inactif : crème.
     color: var(--couleur-noir-texte);         // Texte noir.
     font-size: var(--taille-bouton);          // 14 px, la taille des boutons.
@@ -128,21 +158,23 @@
     }
 
     &:focus-visible {                         // Onglet atteint avec la touche Tab.
-        outline: var(--epaisseur-focus) solid var(--couleur-focus); // Contour bordeaux bien visible.
-        outline-offset: -3px;                 // Dessiné à l'intérieur : l'onglet voisin ne le cache pas.
+        outline: var(--epaisseur-focus) solid var(--couleur-noir-texte); // Contour noir, visible sur le rouge.
+        outline-offset: 2px;                  // Décalé de 2 px autour de l'onglet.
     }
 
     &.est-actif {                             // Onglet de la page affichée.
-        min-height: 56px;                     // Plus haut que les autres : il ressort.
-        border-right: none;                   // Pas de séparateur : il se fond dans le panneau.
-        border-radius: var(--rayon-onglet) var(--rayon-onglet) 0 0; // Coins du haut arrondis (6 px).
-        background-color: var(--couleur-fond-dominant); // Même rouge que le panneau du dessous.
+        background-color: var(--couleur-bordeaux-fond-secondaire); // Bordeaux, comme l'en-tête du site : on voit où on est.
+        color: var(--couleur-surface);        // Texte blanc sur le bordeaux.
+
+        &:hover {                             // Souris sur l'onglet de la page affichée.
+            background-color: var(--couleur-bordeaux-fond-secondaire); // Reste bordeaux : ce n'est pas un lien vers une autre page.
+        }
     }
 }
 
 @media (min-width: rupture.$tablette) { // Règles pour les écrans de 768 px et plus.
     .entete-page {
-        min-height: 520px;                    // En-tête un peu plus haut en tablette.
+        --hauteur-entete: 520px;              // En-tête un peu plus haut en tablette.
     }
 
     .entete-page__forme--orange {
@@ -164,7 +196,7 @@
 
 @media (min-width: rupture.$desktop) { // Règles pour les écrans de 1200 px et plus.
     .entete-page {
-        min-height: 600px;                    // En-tête du desktop.
+        --hauteur-entete: 600px;              // En-tête du desktop.
     }
 
     .entete-page__forme--hachures {

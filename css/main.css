@@ -2064,7 +2064,8 @@ img {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  min-height: 460px;
+  --hauteur-entete: 460px;
+  min-height: calc(var(--hauteur-entete) + var(--rallonge-entete, 0px));
   overflow: hidden;
   background-color: var(--couleur-creme);
 }
@@ -2108,7 +2109,7 @@ img {
 
 .entete-page__texte {
   position: relative;
-  padding: 0 var(--grille-marge) var(--espace-32);
+  padding: 0 var(--grille-marge) calc(var(--espace-32) + var(--remontee-pointe, 0px));
 }
 
 .entete-page__titre {
@@ -2140,17 +2141,42 @@ img {
   color: var(--couleur-noir-texte);
 }
 
+.entete-page__bouton {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--hauteur-bouton);
+  margin-top: var(--espace-24);
+  padding: 0 var(--espace-24);
+  border-radius: var(--rayon-pilule);
+  background-color: var(--couleur-accent);
+  color: var(--couleur-texte-accent);
+  font-size: var(--taille-bouton);
+  font-weight: var(--graisse-grasse);
+  text-decoration: none;
+}
+.entete-page__bouton:hover {
+  background-color: var(--couleur-accent-survol);
+}
+.entete-page__bouton:active {
+  background-color: var(--couleur-accent-appuye);
+}
+.entete-page__bouton:focus-visible {
+  outline: var(--epaisseur-focus) solid var(--couleur-noir-texte);
+  outline-offset: 2px;
+}
+
 /* Pages intérieures — Onglets de rubrique */
 .onglets {
-  position: relative;
-  min-width: 0;
+  padding: 0 var(--grille-marge);
+  background-color: var(--couleur-fond-dominant);
 }
 
 .onglets__liste {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-end;
-  margin: 0;
+  gap: var(--espace-8);
+  max-width: 1290px;
+  margin: 0 auto;
   padding: 0;
   list-style: none;
 }
@@ -2167,7 +2193,7 @@ img {
   justify-content: center;
   min-height: var(--hauteur-bouton);
   padding: var(--espace-8) var(--espace-16);
-  border-right: 1px solid color-mix(in srgb, var(--couleur-noir-texte) 20%, transparent);
+  border-radius: var(--rayon-liste);
   background-color: var(--couleur-creme);
   color: var(--couleur-noir-texte);
   font-size: var(--taille-bouton);
@@ -2179,19 +2205,20 @@ img {
   background-color: var(--couleur-accent);
 }
 .onglets__lien:focus-visible {
-  outline: var(--epaisseur-focus) solid var(--couleur-focus);
-  outline-offset: -3px;
+  outline: var(--epaisseur-focus) solid var(--couleur-noir-texte);
+  outline-offset: 2px;
 }
 .onglets__lien.est-actif {
-  min-height: 56px;
-  border-right: none;
-  border-radius: var(--rayon-onglet) var(--rayon-onglet) 0 0;
-  background-color: var(--couleur-fond-dominant);
+  background-color: var(--couleur-bordeaux-fond-secondaire);
+  color: var(--couleur-surface);
+}
+.onglets__lien.est-actif:hover {
+  background-color: var(--couleur-bordeaux-fond-secondaire);
 }
 
 @media (min-width: 768px) {
   .entete-page {
-    min-height: 520px;
+    --hauteur-entete: 520px;
   }
   .entete-page__forme--orange {
     clip-path: polygon(0 34%, 72% 100%, 0 100%);
@@ -2208,7 +2235,7 @@ img {
 }
 @media (min-width: 1200px) {
   .entete-page {
-    min-height: 600px;
+    --hauteur-entete: 600px;
   }
   .entete-page__forme--hachures {
     clip-path: polygon(50% 0, 100% 0, 100% 18%, 30% 44%);
@@ -2224,8 +2251,38 @@ img {
   }
 }
 /* Pages intérieures — Page */
+.page-interieure.site-main,
+.page-sans-gabarit.site-main {
+  --remontee-pointe: 70px;
+  --hauteur-pointe: var(--espace-64);
+}
+
 .page-interieure.site-main {
   padding-bottom: 0;
+}
+
+.page-sans-gabarit .onglets {
+  padding-bottom: var(--espace-32);
+}
+
+/* Pages intérieures — Pointe sous l'en-tête (même forme que le haut de la section Actualités de l'accueil) */
+.entete-page + .panneau,
+.entete-page + .onglets {
+  position: relative;
+  margin-top: calc(-1 * var(--remontee-pointe));
+  clip-path: polygon(50% 0, 100% var(--hauteur-pointe), 100% 100%, 0 100%, 0 var(--hauteur-pointe));
+}
+
+.entete-page + .panneau {
+  padding-top: calc(var(--hauteur-pointe) + var(--espace-48));
+}
+
+.entete-page + .onglets {
+  padding-top: calc(var(--hauteur-pointe) + var(--espace-24));
+}
+
+.onglets + .panneau {
+  padding-top: var(--espace-48);
 }
 
 /* Pages intérieures — Panneau */
@@ -2383,7 +2440,7 @@ img {
   margin: 0;
 }
 
-/* Gabarit Documents — Bouton Télécharger */
+/* Gabarit Documents — Bouton Consulter */
 .bouton-document {
   display: inline-flex;
   align-self: flex-end;
@@ -2464,4 +2521,207 @@ img {
     grid-template-columns: 1fr 1fr;
     column-gap: var(--grille-gouttiere);
   }
+}
+/* Gabarit Vie syndicale — Mise en page */
+.vie-syndicale {
+  display: grid;
+  gap: var(--espace-sections);
+}
+
+.vie-syndicale__grille {
+  display: grid;
+  gap: var(--grille-gouttiere);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vie-syndicale__element {
+  display: flex;
+}
+
+.vie-syndicale__vide {
+  margin: 0;
+  font-size: var(--taille-sous-titre);
+}
+
+/* Gabarit Vie syndicale — Carte d'un comité */
+.carte-comite {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--rayon-tuile);
+}
+
+.carte-comite__haut {
+  padding: var(--espace-24);
+  background-color: var(--couleur-surface);
+  color: var(--couleur-noir-texte);
+}
+
+.carte-comite__image {
+  display: block;
+  width: calc(100% + 2 * var(--espace-24));
+  height: auto;
+  margin: calc(-1 * var(--espace-24)) calc(-1 * var(--espace-24)) var(--espace-16);
+  aspect-ratio: 16/9;
+  object-fit: cover;
+}
+
+.carte-comite__titre {
+  margin: 0;
+  font-family: var(--police-texte);
+  font-size: var(--taille-sous-titre);
+  font-weight: var(--graisse-extra-grasse);
+  line-height: var(--interligne-titre);
+}
+
+.carte-comite__responsable {
+  margin: var(--espace-8) 0 0;
+  font-size: var(--taille-legende);
+}
+
+.carte-comite__bas {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--espace-16);
+  padding: var(--espace-24);
+  background-color: var(--couleur-creme);
+  color: var(--couleur-noir-texte);
+}
+
+.carte-comite__mandat {
+  font-size: var(--taille-paragraphe);
+  line-height: var(--interligne-texte);
+}
+
+.carte-comite__points {
+  margin: 0;
+  padding-left: 1.25em;
+}
+.carte-comite__points li + li {
+  margin-top: var(--espace-8);
+}
+
+p.carte-comite__points {
+  padding-left: 0;
+}
+
+.carte-comite__mandat.est-replie .carte-comite__points {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+  padding-left: 0;
+}
+.carte-comite__mandat.est-replie .carte-comite__points li {
+  display: inline;
+}
+.carte-comite__mandat.est-replie .carte-comite__points li + li {
+  margin-top: 0;
+}
+
+/* Gabarit Vie syndicale — Bouton Afficher plus */
+.carte-comite__bouton {
+  display: inline-flex;
+  align-self: flex-end;
+  align-items: center;
+  gap: var(--espace-8);
+  min-height: var(--hauteur-bouton);
+  margin-top: auto;
+  padding: 0 var(--espace-16);
+  border: 0;
+  border-radius: var(--rayon-pilule);
+  background-color: var(--couleur-accent);
+  color: var(--couleur-texte-accent);
+  font-family: var(--police-texte);
+  font-size: var(--taille-bouton);
+  font-weight: var(--graisse-grasse);
+  cursor: pointer;
+}
+.carte-comite__bouton[hidden] {
+  display: none;
+}
+.carte-comite__bouton:hover {
+  background-color: var(--couleur-accent-survol);
+}
+.carte-comite__bouton:active {
+  background-color: var(--couleur-accent-appuye);
+}
+.carte-comite__bouton:focus-visible {
+  outline: var(--epaisseur-focus) solid var(--couleur-noir-texte);
+  outline-offset: 2px;
+}
+.carte-comite__bouton[aria-expanded=true] .carte-comite__chevron {
+  transform: rotate(180deg);
+}
+
+.carte-comite__chevron {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Gabarit Vie syndicale — Pagination */
+.pagination {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--espace-32);
+}
+.pagination ul.page-numbers {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-8);
+  margin: 0;
+  padding: var(--espace-8);
+  list-style: none;
+  border-radius: var(--rayon-liste);
+  background-color: var(--couleur-surface);
+}
+.pagination li > .page-numbers {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--hauteur-bouton);
+  min-height: var(--hauteur-bouton);
+  padding: 0 var(--espace-16);
+  border-radius: var(--rayon-liste);
+  color: var(--couleur-noir-texte);
+  font-size: var(--taille-bouton);
+  text-decoration: none;
+}
+.pagination a.page-numbers:hover {
+  background-color: var(--couleur-accent);
+}
+.pagination a.page-numbers:focus-visible {
+  outline: var(--epaisseur-focus) solid var(--couleur-noir-texte);
+  outline-offset: 2px;
+}
+.pagination .current {
+  background-color: var(--couleur-creme);
+  font-weight: var(--graisse-grasse);
+}
+
+@media (min-width: 768px) {
+  .vie-syndicale__grille {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+/* Page 404 — Page */
+.page-erreur.site-main {
+  padding-bottom: 0;
+}
+
+/* Page 404 — En-tête prolongé */
+.page-erreur .entete-page {
+  --rallonge-entete: calc(var(--espace-avant-pied) + var(--hauteur-pointe-pied));
+  padding-bottom: var(--rallonge-entete);
 }

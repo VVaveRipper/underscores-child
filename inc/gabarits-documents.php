@@ -10,7 +10,7 @@
  * document_fichier (Fichier), document_lien (URL), document_date (Mise à jour),
  * document_description (Description), document_section (Section), document_vedette (Mettre en avant).
  *
- * Chargé par functions.php ; utilisé par page-documents.php et template-parts/page/document-*.php.
+ * Chargé par functions.php ; utilisé par page-templates/documents.php et template-parts/page/document-*.php.
  */
 
 /**

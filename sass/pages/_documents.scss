@@ -1,7 +1,7 @@
 @use '../settings/points-de-rupture' as rupture; // Importe les points de rupture (tablette, desktop) sous le nom « rupture ».
 
 // Gabarit Documents — mobile d'abord, puis tablette et desktop.
-// Gabarits : page-documents.php, template-parts/page/document-vedette.php, document-ligne.php, icone-document.php
+// Gabarits : page-templates/documents.php, template-parts/page/document-vedette.php, document-ligne.php, icone-document.php
 // Maquette : Figma, « Desktop - À propos — Régie interne » : grande carte à gauche, lignes à droite.
 
 /* Gabarit Documents — Mise en page */
@@ -71,7 +71,7 @@
     margin: 0;                                // Retire la marge par défaut d'un paragraphe.
 }
 
-/* Gabarit Documents — Bouton Télécharger */
+/* Gabarit Documents — Bouton Consulter */
 .bouton-document {
     display: inline-flex;                     // Boîte flexible en ligne pour aligner le texte et l'icône.
     align-self: flex-end;                     // Le bouton se place à droite de la carte, comme dans la maquette.

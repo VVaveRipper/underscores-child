@@ -6,7 +6,7 @@
  * Maquette : Figma, « Desktop - À propos — Régie interne » (carte « Statuts et règlements »).
  *
  * Argument ($args) : 'document', l'entrée du type « document » à afficher.
- * Appelé par page-documents.php.
+ * Appelé par page-templates/documents.php.
  * Styles : sass/pages/_documents.scss
  */
 
@@ -30,9 +30,9 @@ $titre       = get_the_title( $document );                             // Titre 
 			<p class="document-vedette__description"><?php echo esc_html( $description ); ?></p><?php // Description du document. ?>
 		<?php endif; // Fin de la description. ?>
 		<?php if ( $adresse['url'] ) : // Vérifie que le document a un fichier ou un lien. ?>
-			<a class="bouton-document" href="<?php echo esc_url( $adresse['url'] ); ?>"<?php echo $adresse['externe'] ? ' target="_blank" rel="noopener"' : ' download'; ?>><?php // Bouton : télécharge le fichier du site, ou ouvre l'autre site dans un nouvel onglet. ?>
-				<?php echo $adresse['externe'] ? 'Consulter' : 'Télécharger'; // Texte du bouton selon le cas. ?>
-				<span class="screen-reader-text"><?php echo esc_html( ' : ' . $titre . ( $adresse['externe'] ? ' (nouvel onglet)' : '' ) ); ?></span><?php // Complète le bouton pour le lecteur d'écran : quel document, et s'il s'ouvre ailleurs. ?>
+			<a class="bouton-document" href="<?php echo esc_url( $adresse['url'] ); ?>" target="_blank" rel="noopener"><?php // Bouton : ouvre le document dans un nouvel onglet, comme le demandent les critères d'acceptation des archives (US133, US142). ?>
+				Consulter<?php // Texte du bouton : le document s'ouvre, on peut ensuite le télécharger depuis l'onglet. ?>
+				<span class="screen-reader-text"><?php echo esc_html( ' : ' . $titre . ' (s’ouvre dans un nouvel onglet)' ); ?></span><?php // Complète le bouton pour le lecteur d'écran : quel document, et qu'il s'ouvre dans un nouvel onglet. ?>
 				<?php get_template_part( 'template-parts/page/icone-document', null, [ 'externe' => $adresse['externe'] ] ); // Icône : flèche de téléchargement ou flèche vers un autre site. ?>
 			</a>
 		<?php endif; // Fin du bouton. ?>

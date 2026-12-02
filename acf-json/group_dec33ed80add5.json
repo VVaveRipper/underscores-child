@@ -4,7 +4,7 @@
     "fields": [
         {
             "key": "field_c96145be4e075",
-            "label": "Présenté par",
+            "label": "Responsable",
             "name": "comite_responsable",
             "aria-label": "",
             "type": "text",
@@ -24,11 +24,11 @@
         },
         {
             "key": "field_033e8b260c47e",
-            "label": "Description",
+            "label": "Mandat",
             "name": "comite_description",
             "aria-label": "",
             "type": "textarea",
-            "instructions": "La mission et les activités du comité.",
+            "instructions": "Un point du mandat par ligne. La carte montre les trois premières lignes ; le bouton « Afficher plus » montre la suite.",
             "required": 1,
             "conditional_logic": false,
             "wrapper": {
@@ -37,7 +37,7 @@
                 "id": ""
             },
             "rows": 4,
-            "new_lines": "wpautop",
+            "new_lines": "",
             "default_value": "",
             "maxlength": "",
             "placeholder": ""
@@ -89,5 +89,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1796223628
+    "modified": 1796224433
 }
