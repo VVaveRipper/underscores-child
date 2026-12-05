@@ -79,7 +79,7 @@
 .vec-Apropos-2 {
     position: absolute;                               // Forme posée derrière le contenu de la section.
     inset: 0;                                         // Couvre exactement la section : la forme ne déborde plus sur « Nos associés ».
-    background-color: var(--couleur-rouge-primaire);  // Rouge primaire du site.
+    background-color: var(--couleur-blanc-fond-principal);  // Rouge primaire du site.
     clip-path: polygon(0 var(--rouge-haut-gauche), 100% var(--rouge-haut-droite), 100% calc(100% - var(--rouge-bas-droite)), 0 calc(100% - var(--rouge-bas-gauche))); // Bande rouge, parallèle aux bords orange : les deux bandes orange gardent la même épaisseur partout.
     z-index: -1;                                      // Devant la bande orange, derrière le texte et l'image.
 }

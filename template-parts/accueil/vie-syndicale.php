@@ -35,14 +35,53 @@
                 </div>
             </div>
         </section>
-        <section class="accueil-vie-syndicale-comite-deux">
-            
+        <section class="accueil-vie-syndicale-comite-deux section-comite">
+            <div class="section-comite-entete">
+                <h3>Comité sur la diversité et inclusion</h3>
+                <p>Présenté par Patrick Lafontaine</p>
+            </div>
+            <div class="section-comite-body">
+                <p>
+                    Participez à des activités liées à la reconnaissance des 
+                    diversités, ainsi que pour mieux comprendre la réalité des 
+                    minorités...
+                </p>
+                <div>
+                    <button>Afficher plus v</button>
+                </div>
+            </div>
         </section>
-        <section class="accueil-vie-syndicale-comite-trois">
-            
+        <section class="accueil-vie-syndicale-comite-trois section-comite">
+            <div class="section-comite-entete">
+                <h3>Comité vert</h3>
+                <p>Présenté par Julie Beauchamp</p>
+            </div>
+            <div class="section-comite-body">
+                <p>
+                    Participez à des campagnes d’appui, et soyez à l’affut de 
+                    toute information pertinente quant aux enjeux 
+                    environnementaux...
+                </p>
+                <div>
+                    <button>Afficher plus v</button>
+                </div>
+            </div>
         </section>
-        <section class="accueil-vie-syndicale-comite-quatre">
-            
+        <section class="accueil-vie-syndicale-comite-quatre section-comite">
+            <div class="section-comite-entete">
+                <h3>Comité social</h3>
+                <p>Présenté par Julie Beauchamp</p>
+            </div>
+            <div class="section-comite-body">
+                <p>
+                    Organisation d’activités et évènements variés du  SPPCM, tel
+                     que le party de fin d’année, les activités sociales, les
+                     organisations, ...
+                </p>
+                <div>
+                    <button>Afficher plus v</button>
+                </div>
+            </div>
         </section>
     </div>
 </section>

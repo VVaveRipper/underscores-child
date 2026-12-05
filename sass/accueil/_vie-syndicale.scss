@@ -5,7 +5,10 @@
 
 /* Accueil — Vie syndicale */
 .accueil-vie-syndicale {
-    margin-bottom: 75px;
+    margin-top: -10%;
+    padding-top: 15%;
+    padding-bottom: 100px;
+    background-color: white;
 }
 
 .accueil-vie-syndicale h2 {
@@ -69,4 +72,33 @@
 .section-comite-body div {
     display: flex;
     justify-content: right;
+}
+
+.accueil-vie-syndicale-comite-quatre {
+    display: none;
+}
+
+
+@media (min-width: rupture.$tablette) {
+    .accueil-vie-syndicale-comite-quatre {
+        display: block;
+    }
+
+    .accueil-vie-syndicale-contenu {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    .section-comite {
+        width: 35%;
+        margin: 2%;
+        flex-grow: 1;
+    }
+}
+
+@media (min-width: rupture.$desktop) {
+    .accueil-vie-syndicale-contenu {
+        margin-left: 4%;
+        margin-right: 4%;
+    }
 }
