@@ -263,6 +263,7 @@ img {
 .accueil-infolettres__titre,
 .accueil-conditions-travail__titre,
 .accueil-qui-nous-representons__titre,
+.accueil-vie-syndicale__titre,
 .accueil-associes__titre {
   font-size: var(--taille-titre-section);
 }
@@ -1690,7 +1691,7 @@ img {
 
 .section-comite {
   border: solid black 1px;
-  border-radius: 22px;
+  border-radius: 0 25px;
   margin: 6%;
 }
 
@@ -1712,8 +1713,7 @@ img {
 .section-comite-body {
   background-color: #FFEABD;
   border-top: solid black 1px;
-  border-end-end-radius: 22px;
-  border-bottom-left-radius: 22px;
+  border-bottom-left-radius: 25px;
   display: flex;
   flex-direction: column;
   padding-left: 5%;

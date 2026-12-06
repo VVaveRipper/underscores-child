@@ -23,7 +23,7 @@
 
 .section-comite {
     border: solid black 1px;
-    border-radius: 22px;
+    border-radius: 0 25px; // Coins arrondis en haut à droite et en bas à gauche, comme les cartes des actualités
     margin: 6%;
 }
 
@@ -45,8 +45,7 @@
 .section-comite-body {
     background-color: #FFEABD;
     border-top: solid black 1px;
-    border-end-end-radius: 22px;
-    border-bottom-left-radius: 22px;
+    border-bottom-left-radius: 25px;
     display: flex;
     flex-direction: column;
     padding-left: 5%;
