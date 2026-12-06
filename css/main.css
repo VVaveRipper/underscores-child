@@ -872,6 +872,7 @@ img {
 }
 
 .pied-de-page__lien-logo--rond img {
+  height: 44px;
   border-radius: 50%;
 }
 
@@ -2002,7 +2003,7 @@ img {
     max-width: 32em;
   }
 }
-/* Accueil — Nos associés */
+/* Accueil — Nos affiliations */
 .accueil-associes {
   padding: var(--espace-sections) var(--grille-marge) 0;
 }
