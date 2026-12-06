@@ -22,6 +22,14 @@
     padding-right: calc(var(--ratio-image) * 100vw + var(--espace-16)); // Mobile : le titre et le texte s'arrêtent 16 px avant l'image ; le titre passe sur deux lignes.
 }
 
+// Filet sous le titre, de la largeur du texte (comme dans les autres sections)
+.accueil-conditions-travail__titre::after {
+    content: "";
+    display: block;
+    margin-top: var(--espace-16);
+    border-bottom: solid black 1px;
+}
+
 .accueil-conditions-travail__titre {
     padding-left: var(--grille-marge);    // Titre aligné sur la marge de la grille, comme les titres des autres sections (30 px en mobile, 75 px en desktop).
     margin: 0 0 var(--espace-titre-bloc); // Pas de marge en haut ; 24 px sous le titre.

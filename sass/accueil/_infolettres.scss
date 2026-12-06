@@ -22,7 +22,6 @@
 }
 
 .accueil-infolettres h2:not(.accueil-infolettres__date) {
-    border-top: solid black 1px;
     padding-top: 61px;
 }
 
@@ -37,10 +36,17 @@
 
 #accueil-infolettres-texte {
     margin-top: var(--espace-8);
+    padding-bottom: var(--espace-16);
+    border-bottom: solid black 1px; // Filet sous le titre et le texte d'intro, comme dans les autres sections
     margin-bottom: calc(var(--espace-titre-bloc) - 10px); // 24 px jusqu'aux cartes comme dans Actualités (les cartes ont déjà 10 px de marge)
 }
 
+.accueil-infolettres__voir-plus::after {
+    content: "→" / "";
+}
+
 .accueil-infolettres__voir-plus {
+    gap: var(--espace-8);
     width: 110px;
     height: 32px;
     align-self: center;
@@ -49,7 +55,7 @@
     justify-content: center;
     margin-top: 40px;
     background-color: var(--couleur-jaune-interactif);
-    border-radius: 5px;
+    border-radius: var(--rayon-pilule);
     align-items: center;
     text-decoration: none;
 }
@@ -189,7 +195,7 @@
         width: 110*1.5px;
         height: 32*1.5px;
         margin-top: 40px;
-        border-radius: 5px;
+        border-radius: var(--rayon-pilule);
 
     }
 

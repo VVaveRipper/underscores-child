@@ -12,8 +12,8 @@
 // avec le trait de la maquette en dessous.
 .accueil-associes__titre {
   margin: 0;
-  padding-bottom: var(--espace-8);
-  border-bottom: 1px solid var(--couleur-texte);
+  padding-bottom: var(--espace-16);
+  border-bottom: solid black 1px;
   font-size: var(--taille-titre-section);
 }
 

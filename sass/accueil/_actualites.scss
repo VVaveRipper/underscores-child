@@ -55,8 +55,13 @@
 
 }
 
+.accueil-actualite__bouton::after {
+    content: "→" / ""; // Même flèche que les boutons « Voir page »
+}
+
 .accueil-actualite__bouton {
     display: inline-flex; // Boîte flexible en ligne, pour aligner le texte et la flèche.
+    gap: var(--espace-8);
     align-items: center; // Centre le texte et la flèche verticalement.
     height: 22%;
     margin: auto 30px auto 0;

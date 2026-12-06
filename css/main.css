@@ -1406,8 +1406,13 @@ img {
   user-select: none;
 }
 
+.accueil-actualite__bouton::after {
+  content: "→"/"";
+}
+
 .accueil-actualite__bouton {
   display: inline-flex;
+  gap: var(--espace-8);
   align-items: center;
   height: 22%;
   margin: auto 30px auto 0;
@@ -1501,7 +1506,6 @@ img {
 }
 
 .accueil-infolettres h2:not(.accueil-infolettres__date) {
-  border-top: solid black 1px;
   padding-top: 61px;
 }
 
@@ -1516,10 +1520,17 @@ img {
 
 #accueil-infolettres-texte {
   margin-top: var(--espace-8);
+  padding-bottom: var(--espace-16);
+  border-bottom: solid black 1px;
   margin-bottom: calc(var(--espace-titre-bloc) - 10px);
 }
 
+.accueil-infolettres__voir-plus::after {
+  content: "→"/"";
+}
+
 .accueil-infolettres__voir-plus {
+  gap: var(--espace-8);
   width: 110px;
   height: 32px;
   align-self: center;
@@ -1528,7 +1539,7 @@ img {
   justify-content: center;
   margin-top: 40px;
   background-color: var(--couleur-jaune-interactif);
-  border-radius: 5px;
+  border-radius: var(--rayon-pilule);
   align-items: center;
   text-decoration: none;
 }
@@ -1645,7 +1656,7 @@ img {
     width: 165px;
     height: 48px;
     margin-top: 40px;
-    border-radius: 5px;
+    border-radius: var(--rayon-pilule);
   }
   #accueil-infolettres-carte-liste {
     flex-direction: row;
@@ -1722,10 +1733,18 @@ img {
 }
 
 .section-comite-body button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espace-8);
   width: 150px;
   background-color: var(--couleur-jaune-interactif);
-  border-radius: 22px;
+  border-radius: var(--rayon-pilule);
   border: none;
+}
+
+.section-comite-body button::after {
+  content: "↓"/"";
 }
 
 .section-comite-body button:hover {
@@ -1803,6 +1822,13 @@ img {
 .accueil-conditions-travail__titre,
 .accueil-conditions-travail-contenu {
   padding-right: calc(var(--ratio-image) * 100vw + var(--espace-16));
+}
+
+.accueil-conditions-travail__titre::after {
+  content: "";
+  display: block;
+  margin-top: var(--espace-16);
+  border-bottom: solid black 1px;
 }
 
 .accueil-conditions-travail__titre {
@@ -1902,6 +1928,13 @@ img {
   padding-right: var(--grille-marge);
 }
 
+.accueil-qui-nous-representons__titre::after {
+  content: "";
+  display: block;
+  margin-top: var(--espace-16);
+  border-bottom: solid black 1px;
+}
+
 .accueil-qui-nous-representons__titre {
   margin: 0 0 var(--espace-titre-bloc);
 }
@@ -1976,8 +2009,8 @@ img {
 
 .accueil-associes__titre {
   margin: 0;
-  padding-bottom: var(--espace-8);
-  border-bottom: 1px solid var(--couleur-texte);
+  padding-bottom: var(--espace-16);
+  border-bottom: solid black 1px;
   font-size: var(--taille-titre-section);
 }
 
