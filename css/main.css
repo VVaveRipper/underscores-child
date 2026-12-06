@@ -549,6 +549,14 @@ img {
   transition: transform 0.25s ease;
 }
 
+.sous-menu-bouton[aria-expanded=true] + .sub-menu {
+  display: block;
+}
+
+.sous-menu-bouton[aria-expanded=true] svg {
+  transform: rotate(180deg);
+}
+
 .menu-panneau a:focus-visible,
 .menu-panneau button:focus-visible,
 .menu-panneau input:focus-visible {
@@ -1503,6 +1511,11 @@ img {
 
 .accueil-infolettres p:not(#voir-page, #accueil-infolettres-texte) {
   margin: auto 30px 30px;
+}
+
+#accueil-infolettres-texte {
+  margin-top: var(--espace-8);
+  margin-bottom: calc(var(--espace-titre-bloc) - 10px);
 }
 
 .accueil-infolettres__voir-plus {

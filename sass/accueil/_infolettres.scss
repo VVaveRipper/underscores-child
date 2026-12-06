@@ -35,6 +35,11 @@
     margin: auto 30px 30px;
 }
 
+#accueil-infolettres-texte {
+    margin-top: var(--espace-8);
+    margin-bottom: calc(var(--espace-titre-bloc) - 10px); // 24 px jusqu'aux cartes comme dans Actualités (les cartes ont déjà 10 px de marge)
+}
+
 .accueil-infolettres__voir-plus {
     width: 110px;
     height: 32px;
