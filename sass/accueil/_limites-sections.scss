@@ -15,6 +15,8 @@
     --hauteur-sections: clamp(420px, calc(830px - 54vw), 630px); // Mobile : hauteur visible commune, plus grande sur un écran étroit (le texte y prend plus de lignes) ; environ 630 px à 375 px de large, 530 px à 560 px, jamais moins de 420 px ni plus de 630 px.
     --taille-texte-sections: clamp(var(--taille-paragraphe), calc(0.5rem + 0.85vw), 1.5rem); // Texte de « Conditions de travail » et de « Qui nous représentons » : grandit avec l'écran (16 px en tablette, environ 20 px à 1440 px, 24 px au plus).
     --taille-bouton-sections: clamp(var(--taille-bouton), calc(0.3rem + 0.75vw), 1.125rem); // Bouton « Voir page » des deux sections : grandit un peu avec le texte (14 px, environ 16 px à 1440 px, 18 px au plus).
+
+    background-color: var(--couleur-rouge-primaire);
 }
 
 @media (min-width: rupture.$tablette) { // Règles pour les écrans de 768 px et plus.

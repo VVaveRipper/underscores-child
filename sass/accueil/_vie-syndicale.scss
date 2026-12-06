@@ -1,0 +1,104 @@
+@use '../settings/points-de-rupture' as rupture;
+
+// Accueil · Vie syndicale — mobile d'abord, puis tablette et desktop.
+// Gabarit : template-parts/accueil/vie-syndicale.php
+
+/* Accueil — Vie syndicale */
+.accueil-vie-syndicale {
+    margin-top: -10%;
+    padding-top: 15%;
+    padding-bottom: 100px;
+    background-color: white;
+}
+
+.accueil-vie-syndicale h2 {
+    margin: 0 var(--grille-marge); // Pas de marge en haut ni en bas ; la marge de la grille à gauche et à droite.
+}
+
+.accueil-vie-syndicale > p {
+    margin: var(--espace-8) var(--grille-marge) 0; // 8 px sous le titre ; la marge de la grille à gauche et à droite.
+    border-bottom: solid black 1px;
+    padding-bottom: 16px;
+}
+
+.section-comite {
+    border: solid black 1px;
+    border-radius: 22px;
+    margin: 6%;
+}
+
+.section-comite-entete {
+    display: flex;
+    flex-direction: column;
+    margin-left: 5%;
+    margin-right: 5%;
+}
+
+.section-comite-entete > p {
+    margin-top: 0;
+}
+
+.section-comite-entete > h3 {
+    margin-bottom: 2%;
+}
+
+.section-comite-body {
+    background-color: #FFEABD;
+    border-top: solid black 1px;
+    border-end-end-radius: 22px;
+    border-bottom-left-radius: 22px;
+    display: flex;
+    flex-direction: column;
+    padding-left: 5%;
+    padding-right: 5%;
+    padding-bottom: 2%;
+}
+
+.section-comite-body button {
+    width: 150px;
+    background-color: var(--couleur-jaune-interactif);
+    border-radius: 22px;
+    border: none;
+}
+
+.section-comite-body button:hover {
+    background-color: var(--couleur-jaune-survol);
+}
+
+.section-comite-body button:active {
+    background-color: var(--couleur-jaune-appuye);
+}
+
+.section-comite-body div {
+    display: flex;
+    justify-content: right;
+}
+
+.accueil-vie-syndicale-comite-quatre {
+    display: none;
+}
+
+
+@media (min-width: rupture.$tablette) {
+    .accueil-vie-syndicale-comite-quatre {
+        display: block;
+    }
+
+    .accueil-vie-syndicale-contenu {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    .section-comite {
+        width: 35%;
+        margin: 2%;
+        flex-grow: 1;
+    }
+}
+
+@media (min-width: rupture.$desktop) {
+    .accueil-vie-syndicale-contenu {
+        margin-left: 4%;
+        margin-right: 4%;
+    }
+}
