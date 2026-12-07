@@ -52,6 +52,13 @@ export class Navigation {
             lien.after(bouton);                                               // Place le bouton juste après le lien.
 
             bouton.addEventListener('click', () => this.basculerSousMenu(bouton)); // Clic : ouvre ou ferme ce sous-menu.
+
+            // En mobile et tablette, toucher le texte ouvre le sous-menu au lieu d'aller sur la page.
+            lien.addEventListener('click', (evenement) => {
+                if (this.formatDesktop.matches) return;
+                evenement.preventDefault();
+                this.basculerSousMenu(bouton);
+            });
         });
     }
 

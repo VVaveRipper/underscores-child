@@ -77,15 +77,15 @@
 .vec-hero-1 {
     position: absolute;                                                               // Sort la forme du flux pour la poser par-dessus les photos.
     inset: 0;                                                                         // La forme couvre tout le héro ; clip-path n'en garde qu'une partie.
-    background-color: color-mix(in srgb, var(--couleur-orange-vif) 82%, transparent); // Orange vif à 82 %, comme dans la maquette.
-    clip-path: polygon(0 46%, 100% 58%, 100% 100%, 0 100%);                          // Mobile : panneau orange sur toute la largeur, sous le texte, avec un bord du haut en pente.
+    background-color: color-mix(in srgb, var(--couleur-orange-vif) 64%, transparent); // Orange vif à 82 %, comme dans la maquette.
+    clip-path: polygon(0 34%, 100% 101.6%, 0 101.6%);                          // Mobile : panneau orange sur toute la largeur, sous le texte, avec un bord du haut en pente.
 }
 
 .vec-hero-2 {
     position: absolute;                                                                   // Sort la forme du flux pour la poser par-dessus les photos.
     inset: 0;                                                                             // La forme couvre tout le héro ; clip-path n'en garde qu'une partie.
     background-color: color-mix(in srgb, var(--couleur-jaune-interactif) 47%, transparent); // Jaune à 47 % : la photo reste visible dessous.
-    clip-path: polygon(0 41%, 100% 53%, 100% 58%, 0 46%);                                // Mobile : bande jaune de 32 px collée au-dessus de l'orange, parallèle à son bord.
+    clip-path: polygon(0 74.8%, 86.7% 58.5%, 100% 91.1%, 100% 100%, 0 100%);                                // Mobile : bande jaune de 32 px collée au-dessus de l'orange, parallèle à son bord.
 }
 
 .vec-hero-3 {
@@ -224,49 +224,49 @@
         padding-left: max(5%, calc(var(--espace-8) + 36px + var(--espace-16))); // À gauche, au moins 60 px (8 px de bord, 36 px de flèche, 16 px d'espace) : le titre ne passe jamais sous la flèche gauche.
     }
 
-    .accueil-hero__titre {
+    .accueil-hero__titre, .accueil-hero__sous-titre {
         width: 50%; // Le titre occupe la moitié de la largeur.
     }
 
-    .accueil-hero__sous-titre {
-        width: 50%; // Le sous-titre occupe la moitié de la largeur.
+    .accueil-hero__titre, .accueil-hero__sous-titre, .les-boutons {
+        position: relative;
+        top: 100px;
     }
 
-    .vec-hero-1 {
-        clip-path: polygon(0 32%, 58% 46.4%, 74% 100%, 0 100%); // Tablette : panneau orange à gauche seulement, sous le texte ; la photo reste visible à droite.
-    }
+    // .vec-hero-1 {
+    //     clip-path: polygon(0 32%, 58% 46.4%, 74% 100%, 0 100%); // Tablette : panneau orange à gauche seulement, sous le texte ; la photo reste visible à droite.
+    // }
 
-    .vec-hero-2 {
-        clip-path: polygon(0 27%, 56.4% 41%, 58% 46.4%, 0 32%); // Tablette : bande jaune au-dessus de l'orange, arrêtée sur le prolongement de son bord droit.
-    }
+    // .vec-hero-2 {
+    //     clip-path: polygon(0 27%, 56.4% 41%, 58% 46.4%, 0 32%); // Tablette : bande jaune au-dessus de l'orange, arrêtée sur le prolongement de son bord droit.
+    // }
 
-    .vec-hero-3 {
-        clip-path: polygon(72% 0, 100% 0, 100% 16%, 60% 6%);    // Tablette : hachures en haut à droite, bord du bas parallèle au haut de l'orange.
-    }
+    // .vec-hero-3 {
+    //     clip-path: polygon(72% 0, 100% 0, 100% 16%, 60% 6%);    // Tablette : hachures en haut à droite, bord du bas parallèle au haut de l'orange.
+    // }
 }
 
 @media (min-width: rupture.$desktop) { // Règles pour les écrans de 1200 px et plus.
-    .accueil-hero {
-        height: 550px; // Héro moins haut sur grand écran.
-    }
 
     .accueil-hero__carrousel {
         padding: 10%; // Marge intérieure de 10 % de chaque côté, en bas aussi.
     }
+
+
 
     .slide-dots {
         top: max(0px, calc(10vw - var(--espace-sous-points))); // Desktop : la marge du bas du bloc texte n'est plus que de 10 % de la largeur.
     }
 
     .vec-hero-1 {
-        clip-path: polygon(0 22%, 58% 51.5%, 66% 100%, 0 100%); // Desktop : panneau orange à gauche, plus haut parce que le héro est moins haut ; même pente en pixels.
+        clip-path: polygon(0 10%, 80% 101.6%, 0 101.6%); // Desktop : panneau orange à gauche, plus haut parce que le héro est moins haut ; même pente en pixels.
     }
 
     .vec-hero-2 {
-        clip-path: polygon(0 17%, 57.1% 46%, 58% 51.5%, 0 22%); // Desktop : bande jaune de 28 px au-dessus de l'orange.
+        clip-path: polygon(0 80%, 70% 62%, 100% 88%, 100% 100%, 0 100%); // Desktop : bande jaune de 28 px au-dessus de l'orange.
     }
 
     .vec-hero-3 {
-        clip-path: polygon(74% 0, 100% 0, 100% 23.3%, 62% 4%);  // Desktop : hachures en haut à droite, bord du bas parallèle au haut de l'orange.
+        clip-path: polygon(50% 0, 100% 0, 100% 14%, 28% 52%);  // Desktop : hachures en haut à droite, bord du bas parallèle au haut de l'orange.
     }
 }

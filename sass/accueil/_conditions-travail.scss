@@ -14,6 +14,7 @@
     position: relative;     // Repère de l'image en position absolue. Pas de z-index : « Qui nous représentons », plus bas dans la page, reste par-dessus et coupe le bas de l'image.
     padding-block: var(--espace-32) var(--espace-40); // Mobile : 32 px en haut, 40 px en bas, pour une section moins haute (48 et 64 px à partir de la tablette).
     min-height: calc(var(--hauteur-sections) - (var(--biais-bas-infolettres) + var(--biais-haut-qui)) / 2); // Hauteur visible au milieu de l'écran = --hauteur-sections, comme « Qui nous représentons » (les deux obliques orange agrandissent la partie visible).
+    background-color: var(--couleur-rouge-primaire);
 }
 
 .accueil-conditions-travail__titre,
@@ -21,9 +22,16 @@
     padding-right: calc(var(--ratio-image) * 100vw + var(--espace-16)); // Mobile : le titre et le texte s'arrêtent 16 px avant l'image ; le titre passe sur deux lignes.
 }
 
+// Filet sous le titre, de la largeur du texte (comme dans les autres sections)
+.accueil-conditions-travail__titre::after {
+    content: "";
+    display: block;
+    margin-top: var(--espace-16);
+    border-bottom: solid black 1px;
+}
+
 .accueil-conditions-travail__titre {
     padding-left: var(--grille-marge);    // Titre aligné sur la marge de la grille, comme les titres des autres sections (30 px en mobile, 75 px en desktop).
-    text-decoration: underline;           // Titre souligné, comme les autres titres de l'accueil.
     margin: 0 0 var(--espace-titre-bloc); // Pas de marge en haut ; 24 px sous le titre.
 }
 
@@ -61,6 +69,14 @@
     );
 }
 
+.vec-CondTrav-1 {
+    position: absolute;
+    inset: -18%;
+    background-color: #FFAF40;
+    clip-path: polygon(0 6%, 100% 0, 100% 10%, 0 17%);
+    z-index: 1; 
+}
+
 @media (min-width: rupture.$tablette) { // Règles pour les écrans de 768 px et plus.
     .accueil-conditions-travail {
         --ratio-image: 0.45;                                    // Tablette : l'image occupe 45 % de la largeur de l'écran.
@@ -74,6 +90,11 @@
     .accueil-conditions-travail__titre,
     .accueil-conditions-travail-contenu {
         padding-right: calc(var(--ratio-image) * 100vw + var(--espace-24)); // Tablette : 24 px entre le texte et l'image.
+    }
+
+    .vec-CondTrav-1 {
+        clip-path: polygon(0 6%, 100% 0, 100% 7%, 0 13%);
+        inset: -12%;
     }
 }
 
