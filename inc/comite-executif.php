@@ -1,30 +1,3 @@
-<?php
-/**
- * Template Name: Comité exécutif
- */
-get_header();
-$membres = new WP_Query( array(
-    'post_type'      => 'membre',
-    'posts_per_page' => -1,
-    'orderby'        => 'menu_order',
-    'order'          => 'ASC',
-) );
-?>
-<main id="primary" class="site-main page-interieure">
-    <?php get_template_part( 'template-parts/page/entete' ); ?>
-    <div class="panneau fond-dominant">
-        <ul class="comite-executif__grille">
-            <?php while ( $membres->have_posts() ) : $membres->the_post(); ?>
-                <?php get_template_part( 'template-parts/page/carte-membre' ); ?>
-            <?php endwhile; ?>
-        </ul>
-        <?php wp_reset_postdata(); ?>
-    </div>
-</main>
-<?php 
-get_footer();
-?>
-
 <?php 
 /** 
  * Comité exécutif : taille des photos, titre des membres et colonne Rôle dans l'admin. 
