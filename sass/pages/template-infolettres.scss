@@ -5,11 +5,22 @@
     height: 260vh;
 background-color: var(--couleur-rouge-primaire);
   clip-path: polygon(50% 8%, 100% 10%, 100% 100%, 0% 100%, 0% 10%);
-  margin-top: -317px;
+  margin-top: -340px;
   padding: 0;
 }
 
 #template-infolettres #accueil-infolettres-carte-liste {
     position: relative;
     top: 400px
+}
+
+
+@media (min-width: rupture.$desktop) {
+
+#template-infolettres #accueil-infolettres-carte-liste {
+display: grid;
+grid-template-columns: auto auto auto;
+justify-items: center;
+}
+
 }
