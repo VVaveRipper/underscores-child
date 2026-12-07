@@ -47,11 +47,19 @@ $pied_de_page_reseaux = array(
 );
 
 $pied_de_page_college = array(
-	'url'     => 'https://www.cmaisonneuve.qc.ca/',
-	'image'   => 'logo-college-maisonneuve.png',
-	'nom'     => 'Site du Collège de Maisonneuve',
-	'largeur' => 30,
-	'classe'  => 'pied-de-page__lien-logo--agrandir',
+	'url'   => 'https://www.cmaisonneuve.qc.ca/', // Adresse du site du Collège.
+	'image' => 'logo-college-maisonneuve.png', // Logo carré, 180 px de côté.
+	'nom'   => 'Collège de Maisonneuve', // Texte visible à côté du logo : c'est le nom du lien.
+	'titre' => 'Aller au site du Collège de Maisonneuve', // Infobulle au survol (attribut title).
+);
+
+// Crédits : l'équipe qui a conçu et programmé le site, dans l'ordre alphabétique des prénoms.
+// Chaque nom mène au profil LinkedIn de la personne ; sans adresse (''), le nom s'affiche sans lien.
+$pied_de_page_equipe = array(
+	array( 'nom' => 'Batoul', 'linkedin' => 'https://www.linkedin.com/in/batoul-fakih-369452438/' ), // Nom affiché et adresse LinkedIn de Batoul.
+	array( 'nom' => 'Joshua Ouellette', 'linkedin' => 'https://www.linkedin.com/in/joshua-ouellette-6406341a3/' ), // Nom affiché et adresse LinkedIn de Joshua.
+	array( 'nom' => 'Olivier Paulin', 'linkedin' => 'https://www.linkedin.com/in/olivier-paulin-16b753350/' ), // Nom affiché et adresse LinkedIn d'Olivier Paulin.
+	array( 'nom' => 'Olivier Vernet', 'linkedin' => 'https://www.linkedin.com/in/oliviervernet/' ), // Nom affiché et adresse LinkedIn d'Olivier Vernet.
 );
 
 // Adresse web du dossier d'images du pied de page, dans le thème enfant.
@@ -59,7 +67,7 @@ $pied_de_page_images = get_stylesheet_directory_uri() . '/images/pied-de-page/';
 
 /**
  * Affiche un logo cliquable du pied de page.
- * Une fonction évite de répéter le même balisage pour les filiales, les réseaux et le Collège.
+ * Une fonction évite de répéter le même balisage pour les affiliations syndicales et les réseaux.
  *
  * @param array  $lien    Un élément des tableaux ci-dessus (url, image, nom, largeur, classe).
  * @param string $dossier Adresse web du dossier d'images.
@@ -96,8 +104,8 @@ endif;
 				</address>
 			</section>
 
-			<section class="pied-de-page__filiales" aria-labelledby="pied-de-page-titre-filiales">
-				<h2 id="pied-de-page-titre-filiales" class="pied-de-page__titre">Filiale</h2>
+			<section class="pied-de-page__filiales" aria-labelledby="pied-de-page-titre-affiliations"><?php // Logos de la FNEEQ et de la CSN. ?>
+				<h2 id="pied-de-page-titre-affiliations" class="pied-de-page__titre">Affiliations syndicales</h2><?php // Titre demandé par la cliente. ?>
 				<ul class="pied-de-page__liste-logos">
 					<?php foreach ( $pied_de_page_filiales as $pied_de_page_lien ) : ?>
 						<li><?php pied_de_page_afficher_logo( $pied_de_page_lien, $pied_de_page_images ); ?></li>
@@ -115,13 +123,39 @@ endif;
 			</section>
 
 			<div class="pied-de-page__bas">
-				<?php pied_de_page_afficher_logo( $pied_de_page_college, $pied_de_page_images ); ?>
-				<p class="pied-de-page__droits">
-					<?php
-					// wp_date( 'Y' ) : l'année courante, selon le fuseau horaire réglé dans WordPress.
-					echo esc_html( '© ' . wp_date( 'Y' ) . ' SPPCM, le Syndicat des professeures et professeurs du Collège de Maisonneuve. Tous droits réservés.' );
-					?>
-				</p>
+				<a class="pied-de-page__college" href="<?php echo esc_url( $pied_de_page_college['url'] ); ?>" title="<?php echo esc_attr( $pied_de_page_college['titre'] ); ?>"><?php // Lien vers le site du Collège, avec une infobulle. ?>
+					<img src="<?php echo esc_url( $pied_de_page_images . $pied_de_page_college['image'] ); ?>" alt="" width="44" height="44" loading="lazy" decoding="async"><?php // alt vide : le nom écrit à côté suffit au lecteur d'écran. ?>
+					<span class="pied-de-page__college-nom"><?php echo esc_html( $pied_de_page_college['nom'] ); ?></span><?php // Nom du Collège affiché à côté du logo. ?>
+				</a>
+				<div class="pied-de-page__mentions"><?php // Droits d'auteur, puis crédits de l'équipe dessous. ?>
+					<p class="pied-de-page__droits">
+						<?php
+						// wp_date( 'Y' ) : l'année courante, selon le fuseau horaire réglé dans WordPress.
+						echo esc_html( '© ' . wp_date( 'Y' ) . ' SPPCM, le Syndicat des professeures et professeurs du Collège de Maisonneuve. Tous droits réservés.' );
+						?>
+					</p>
+					<p class="pied-de-page__credits"><?php // Crédits : une phrase avec les noms de l'équipe, chacun cliquable vers son LinkedIn. ?>
+						<?php
+						$pied_de_page_nombre_membres = count( $pied_de_page_equipe ); // Nombre de noms à afficher.
+						echo esc_html( 'Site conçu et programmé par ' ); // Début de la phrase.
+						foreach ( $pied_de_page_equipe as $position => $membre ) : // Passe chaque membre de l'équipe, dans l'ordre du tableau.
+							if ( $position > 0 ) : // À partir du deuxième nom, il faut un séparateur avant le nom.
+								echo esc_html( $pied_de_page_nombre_membres - 1 === $position ? ' et ' : ', ' ); // « et » avant le dernier nom, une virgule avant les autres.
+							endif; // Fin du séparateur.
+							if ( $membre['linkedin'] ) : // La personne a une adresse LinkedIn : son nom devient un lien.
+								printf(
+									'<a href="%1$s">%2$s<span class="screen-reader-text"> (profil LinkedIn)</span></a>', // Lien : le nom visible, plus une précision lue seulement par les lecteurs d'écran.
+									esc_url( $membre['linkedin'] ), // Adresse du profil LinkedIn, nettoyée.
+									esc_html( $membre['nom'] ) // Nom de la personne, nettoyé.
+								); // Fin du lien.
+							else : // Pas encore d'adresse LinkedIn pour cette personne.
+								echo esc_html( $membre['nom'] ); // Le nom s'affiche en texte simple.
+							endif; // Fin du choix entre lien et texte.
+						endforeach; // Fin de la liste des membres.
+						echo esc_html( '.' ); // Point final de la phrase.
+						?>
+					</p>
+				</div>
 			</div>
 
 		</div><!-- .pied-de-page__contenu -->

@@ -18,6 +18,9 @@ $requete_actualites = new WP_Query( [
 ] );
 
 $intro_actualites = sppcm_champs_accueil()['actualites_intro'] ?? ''; // Texte d'intro écrit dans l'admin (page d'accueil, champ actualites_intro) ; vide s'il n'est pas rempli.
+
+$categorie_actualites = get_category_by_slug( 'actualite' ); // Catégorie « Actualités », la même que l'item « Actualités » du menu ; trouvée par son slug, qui ne change pas d'une BD à l'autre.
+$lien_actualites      = $categorie_actualites ? get_category_link( $categorie_actualites ) : home_url( '/' ); // Adresse de la page des actualités ; l'accueil si la catégorie n'existe pas.
 ?>
 <section class="accueil-actualites" aria-labelledby="accueil-actualites-titre"><?php // La section ; les lecteurs d'écran l'annoncent avec le titre h2. ?>
 	<h2 id="accueil-actualites-titre" class="accueil-actualites__titre">Actualités</h2><?php // Titre de la section. ?>
@@ -45,15 +48,16 @@ $intro_actualites = sppcm_champs_accueil()['actualites_intro'] ?? ''; // Texte d
 				
 				
 			<?php endwhile; // Fin de la boucle : on repart au début avec la nouvelle suivante. ?>
-			<a class="bouton accueil-actualite__bouton" href="<?php echo esc_url( $champs['actualites_lien'] ); ?>">Voir plus</a>
+			<a class="bouton accueil-actualite__bouton" href="<?php echo esc_url( $lien_actualites ); ?>">Voir plus<span class="screen-reader-text"> d'actualités</span></a><?php // Bouton au bout du carrousel : mène à la page des actualités ; le texte caché précise la destination au lecteur d'écran. ?>
 			</div>
 		</div><?php // Fin de la rangée de cartes. ?>
 		<?php wp_reset_postdata(); // Remet la page dans son état normal après la boucle. ?>
-	<?php endif; // Fin du « s'il y a au moins une nouvelle ». ?>
-
-<!-- Si aucun article n'a été trouvé, afficher un message qu'il y a aucun article. (à tester) -->
-	<?php if ( ! $requete_actualites->have_posts() ) : ?>
-		<?php echo '<p>Aucune actualité n\a été trouvée.</p>'; ?>
-	<?php endif; ?>
+	<?php else : // Aucune nouvelle trouvée (catégorie vide, renommée ou supprimée) : on affiche l'état d'erreur 404 de la maquette. ?>
+		<div class="accueil-actualites__erreur"><?php // Bloc d'erreur, à la place du carrousel. ?>
+			<p class="accueil-actualites__erreur-titre">Erreur 404&nbsp;:</p><?php // Grand titre de la maquette ; le Sass le met en majuscules ; l'espace insécable garde le deux-points collé au 404. ?>
+			<p class="accueil-actualites__erreur-texte">Aucune actualité à afficher pour le moment.</p><?php // Phrase courte qui explique au visiteur pourquoi la section est vide. ?>
+			<a class="bouton accueil-actualites__erreur-bouton" href="<?php echo esc_url( $lien_actualites ); ?>">Voir toutes les actualités</a><?php // Mène à la page des actualités, comme l'item « Actualités » du menu. ?>
+		</div><?php // Fin du bloc d'erreur. ?>
+	<?php endif; // Fin du choix : les cartes ou le message d'erreur. ?>
 
 </section><?php // Fin de la section Actualités. ?>

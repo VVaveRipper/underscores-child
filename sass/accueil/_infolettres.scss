@@ -4,7 +4,7 @@
 
 /* Accueil — Infolettres */
 .accueil-infolettres {
-    --biais-infolettres: 120px; // Le bas de la section monte de 120 px de la gauche vers la droite.
+    --biais-infolettres: var(--pente-orange); // Le bas de la section monte de la gauche vers la droite, avec la pente commune des lignes orange (_limites-sections.scss).
     background-color: var(--couleur-rouge-primaire);
     clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--biais-infolettres)), 0 100%); // Bas de la section en biais : plus haut à droite qu'à gauche.
     position: relative; // Repère des formes décoratives, placées en bas de la section.
@@ -64,18 +64,16 @@
 
 
     
-    transition: background-color 300ms, font-size 300ms ;
+    transition: background-color 300ms; // Seul le fond change en douceur au survol : la tuile garde sa taille.
 }
 
 
 .accueil-infolettres article:hover {
     background-color: var(--couleur-jaune-interactif);
-    font-size: larger;
-
 }
 
 .accueil-infolettres article:first-of-type {
-   border: black solid 3px;
+   box-shadow: inset 0 0 0 3px black; // Contour noir de 3 px dessiné à l'intérieur de la tuile : il ne l'élargit pas, donc les trois tuiles gardent la même taille.
 }
 
 .accueil-infolettres article li {
@@ -114,8 +112,15 @@
     align-self: flex-end;
 }
 
+// Le navigateur range la date, les sujets et « Voir page » dans un lien qu'il crée en tête de la tuile (un lien ne peut pas en contenir un autre).
+.accueil-infolettres__carte > a:first-child {
+    display: flex;          // Ce lien range son contenu en colonne…
+    flex-direction: column; // …de haut en bas : date, sujets, « Voir page ».
+    flex-grow: 1;           // Il prend toute la hauteur libre de la tuile.
+}
+
 #voir-page {
-    margin: 0;
+    margin: auto 0 0; // La marge du haut prend tout l'espace libre : « Voir page » tombe au bas de la tuile, à la même hauteur dans les trois tuiles.
     text-align: end;
     opacity: 0;
     font-size: larger;
@@ -126,12 +131,12 @@
 // DECO //
 #vec-orange {
     position: absolute; // Posée sur la section, sans prendre de place dans le contenu.
-    bottom: 22px; // Collée au bas de la section.
+    bottom: 0; // Collée au bas de la section.
     left: 0; // Collée au bord gauche.
-    clip-path: polygon(0 0, 0% 100%, 100% 43%); // Triangle : la pointe de droite est à 43 % de la hauteur.
+    clip-path: polygon(0 0, 0% 100%, 100% calc(var(--biais-infolettres) / 2)); // Triangle : sa pointe tombe pile sur le haut de la bande jaune ; son bord du haut a le même angle que les autres lignes orange, en miroir.
     background-color: var(--couleur-orange-doux);
-    width: 25%;
-    height: 90px; // Triangle orange en bas à gauche, par-dessus la bande jaune.
+    width: 50%; // Le triangle couvre la moitié gauche : sur cette largeur, la pente commune lui donne une hauteur visible égale à la pente (80 px en desktop).
+    height: calc(var(--biais-infolettres) + 40px); // Hauteur de la boîte : la pente, plus l'épaisseur de la bande jaune (40 px) qui cache le bas du triangle.
 }
 
 #vec-jaune {
@@ -140,8 +145,8 @@
     bottom: 0; // Collée au bas de la section.
     left: 0; // Collée au bord gauche.
     background-color: var(--couleur-orange-clair);
-    clip-path: polygon(0% 83%, 100% 0%, 100% 100%, 0% 102%);
-    height: calc(var(--biais-infolettres) + 78px); // Hauteur du biais, plus l'épaisseur de la bande.
+    clip-path: polygon(0 calc(100% - 40px), 100% calc(100% - var(--biais-infolettres) - 40px), 100% 100%, 0% 100%); // Bande de 40 px qui suit le bas en biais de la section, avec la pente commune des lignes orange.
+    height: calc(var(--biais-infolettres) + 40px); // Hauteur du biais, plus l'épaisseur de la bande.
 }
 
 @keyframes slideInUp {
@@ -165,10 +170,6 @@
 
 @media (min-width: rupture.$desktop) {
     //1200px
-
-    .accueil-infolettres {
-        --biais-infolettres: 160px; // Sur grand écran, le biais du bas monte un peu plus (160 px), à l'échelle de la largeur.
-    }
 
     .accueil-infolettres h2:not(.accueil-infolettres__date),
     .accueil-infolettres p {
@@ -194,9 +195,8 @@
 }
 
     .accueil-infolettres article {
-        width: 80%;
-        
-        
+        flex: 1 1 0;           // Desktop : les trois tuiles se partagent la largeur à parts égales, peu importe la longueur de leur texte.
+        align-self: stretch;   // Desktop : chaque tuile s'étire à la hauteur de la plus haute ; elles sont alignées en haut et en bas.
         padding: 30px 75px;
     }
 
@@ -221,15 +221,4 @@
 }
 
 }
-
-    // DECO //
-
-    #vec-orange {
-        height: 140px; // Triangle orange plus grand sur grand écran.
-         bottom: 0;
-    }
-
-    #vec-jaune {
-        height: calc(var(--biais-infolettres) + 100px);
-    }
 }

@@ -1,0 +1,15 @@
+@use '../settings/points-de-rupture' as rupture;
+// Gabarit : template-infolettres.php
+
+#template-infolettres .accueil-infolettres{
+    height: 260vh;
+background-color: var(--couleur-rouge-primaire);
+  clip-path: polygon(50% 8%, 100% 10%, 100% 100%, 0% 100%, 0% 10%);
+  margin-top: -317px;
+  padding: 0;
+}
+
+#template-infolettres #accueil-infolettres-carte-liste {
+    position: relative;
+    top: 400px
+}
