@@ -283,6 +283,15 @@ display: none;
     }
 }
 
+// Mobile et tablette : le sous-menu s'affiche quand sa flèche est ouverte.
+.sous-menu-bouton[aria-expanded="true"] + .sub-menu {
+    display: block;
+}
+
+.sous-menu-bouton[aria-expanded="true"] svg {
+    transform: rotate(180deg);
+}
+
 .menu-panneau {
     a:focus-visible,
     button:focus-visible,

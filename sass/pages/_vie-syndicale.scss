@@ -1,0 +1,206 @@
+@use '../settings/points-de-rupture' as rupture;
+
+// Gabarit Vie syndicale (script du bouton « Afficher plus » : js/AfficherPlus.js)
+
+/* Gabarit Vie syndicale — Mise en page */
+.vie-syndicale {
+    display: grid;
+    gap: var(--espace-sections);
+}
+
+.vie-syndicale__grille {
+    display: grid;
+    gap: var(--grille-gouttiere);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.vie-syndicale__element {
+    display: flex;
+}
+
+.vie-syndicale__vide {
+    margin: 0;
+    font-size: var(--taille-sous-titre);
+}
+
+/* Gabarit Vie syndicale — Carte d'un comité */
+.carte-comite {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    overflow: hidden;
+    border-radius: var(--rayon-tuile);
+}
+
+.carte-comite__haut {
+    padding: var(--espace-24);
+    background-color: var(--couleur-surface);
+    color: var(--couleur-noir-texte);
+}
+
+.carte-comite__image {
+    display: block;
+    width: calc(100% + 2 * var(--espace-24));
+    height: auto;
+    margin: calc(-1 * var(--espace-24)) calc(-1 * var(--espace-24)) var(--espace-16);
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+.carte-comite__titre {
+    margin: 0;
+    font-family: var(--police-texte);
+    font-size: var(--taille-sous-titre);
+    font-weight: var(--graisse-extra-grasse);
+    line-height: var(--interligne-titre);
+}
+
+.carte-comite__responsable {
+    margin: var(--espace-8) 0 0;
+    font-size: var(--taille-legende);
+}
+
+.carte-comite__bas {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--espace-16);
+    padding: var(--espace-24);
+    background-color: var(--couleur-creme);
+    color: var(--couleur-noir-texte);
+}
+
+.carte-comite__mandat {
+    font-size: var(--taille-paragraphe);
+    line-height: var(--interligne-texte);
+}
+
+.carte-comite__points {
+    margin: 0;
+    padding-left: 1.25em;
+
+    li + li {
+        margin-top: var(--espace-8);
+    }
+}
+
+.carte-comite__mandat.est-replie .carte-comite__points {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    overflow: hidden;
+    padding-left: 0;
+
+    li {
+        display: inline;
+    }
+
+    li + li {
+        margin-top: 0;
+    }
+}
+
+/* Gabarit Vie syndicale — Bouton Afficher plus */
+.carte-comite__bouton {
+    display: inline-flex;
+    align-self: flex-end;
+    align-items: center;
+    gap: var(--espace-8);
+    min-height: var(--hauteur-bouton);
+    margin-top: auto;
+    padding: 0 var(--espace-16);
+    border: 0;
+    border-radius: var(--rayon-pilule);
+    background-color: var(--couleur-accent);
+    color: var(--couleur-texte-accent);
+    font-family: var(--police-texte);
+    font-size: var(--taille-bouton);
+    font-weight: var(--graisse-grasse);
+    cursor: pointer;
+
+    &[hidden] {
+        display: none;
+    }
+
+    &:hover {
+        background-color: var(--couleur-accent-survol);
+    }
+
+    &:active {
+        background-color: var(--couleur-accent-appuye);
+    }
+
+    &:focus-visible {
+        outline: var(--epaisseur-focus) solid var(--couleur-noir-texte);
+        outline-offset: 2px;
+    }
+
+    &[aria-expanded="true"] .carte-comite__chevron {
+        transform: rotate(180deg);
+    }
+}
+
+.carte-comite__chevron {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Gabarit Vie syndicale — Pagination */
+.pagination {
+    display: flex;
+    justify-content: center;
+    margin-top: var(--espace-32);
+
+    ul.page-numbers {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--espace-8);
+        margin: 0;
+        padding: var(--espace-8);
+        list-style: none;
+        border-radius: var(--rayon-liste);
+        background-color: var(--couleur-surface);
+    }
+
+    li > .page-numbers {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: var(--hauteur-bouton);
+        min-height: var(--hauteur-bouton);
+        padding: 0 var(--espace-16);
+        border-radius: var(--rayon-liste);
+        color: var(--couleur-noir-texte);
+        font-size: var(--taille-bouton);
+        text-decoration: none;
+    }
+
+    a.page-numbers:hover {
+        background-color: var(--couleur-accent);
+    }
+
+    a.page-numbers:focus-visible {
+        outline: var(--epaisseur-focus) solid var(--couleur-noir-texte);
+        outline-offset: 2px;
+    }
+
+    .current {
+        background-color: var(--couleur-creme);
+        font-weight: var(--graisse-grasse);
+    }
+}
+
+@media (min-width: rupture.$tablette) {
+    .vie-syndicale__grille {
+        grid-template-columns: 1fr 1fr;
+    }
+}

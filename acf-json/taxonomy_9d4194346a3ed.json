@@ -1,0 +1,69 @@
+{
+    "key": "taxonomy_9d4194346a3ed",
+    "title": "Rubriques",
+    "menu_order": 0,
+    "active": true,
+    "taxonomy": "rubrique",
+    "object_type": [
+        "document"
+    ],
+    "advanced_configuration": true,
+    "import_source": "",
+    "import_date": "",
+    "labels": {
+        "name": "Rubriques",
+        "singular_name": "Rubrique",
+        "menu_name": "Rubriques",
+        "all_items": "Toutes les rubriques",
+        "edit_item": "Modifier la rubrique",
+        "view_item": "Voir la rubrique",
+        "update_item": "Mettre à jour la rubrique",
+        "add_new_item": "Ajouter une rubrique",
+        "new_item_name": "Nom de la nouvelle rubrique",
+        "parent_item": "Rubrique parente",
+        "search_items": "Rechercher une rubrique",
+        "not_found": "Aucune rubrique trouvée",
+        "back_to_items": "← Retour aux rubriques"
+    },
+    "description": "Page où le document s’affiche : la rubrique doit porter le même nom que la page.",
+    "capabilities": {
+        "manage_terms": "manage_categories",
+        "edit_terms": "manage_categories",
+        "delete_terms": "manage_categories",
+        "assign_terms": "edit_posts"
+    },
+    "public": true,
+    "publicly_queryable": false,
+    "hierarchical": true,
+    "show_ui": true,
+    "show_in_menu": true,
+    "show_in_nav_menus": false,
+    "show_in_rest": true,
+    "rest_base": "",
+    "rest_namespace": "wp\/v2",
+    "rest_controller_class": "WP_REST_Terms_Controller",
+    "show_tagcloud": true,
+    "show_in_quick_edit": true,
+    "show_admin_column": true,
+    "rewrite": {
+        "permalink_rewrite": "taxonomy_key",
+        "slug": "",
+        "with_front": true,
+        "rewrite_hierarchical": false
+    },
+    "query_var": "taxonomy_key",
+    "query_var_name": "",
+    "default_term": {
+        "default_term_enabled": false,
+        "default_term_name": "",
+        "default_term_slug": "",
+        "default_term_description": ""
+    },
+    "sort": null,
+    "meta_box": "default",
+    "meta_box_cb": "",
+    "meta_box_sanitize_cb": "",
+    "allow_ai_access": false,
+    "ai_description": "",
+    "modified": 1796223628
+}

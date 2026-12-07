@@ -31,7 +31,7 @@
                     auxquels il est affilié...
                 </p>
                 <div>
-                    <button>Afficher plus v</button>
+                    <button type="button">Afficher plus</button>
                 </div>
             </div>
         </section>
@@ -47,7 +47,7 @@
                     minorités...
                 </p>
                 <div>
-                    <button>Afficher plus v</button>
+                    <button type="button">Afficher plus</button>
                 </div>
             </div>
         </section>
@@ -63,7 +63,7 @@
                     environnementaux...
                 </p>
                 <div>
-                    <button>Afficher plus v</button>
+                    <button type="button">Afficher plus</button>
                 </div>
             </div>
         </section>
@@ -79,7 +79,7 @@
                      organisations, ...
                 </p>
                 <div>
-                    <button>Afficher plus v</button>
+                    <button type="button">Afficher plus</button>
                 </div>
             </div>
         </section>
