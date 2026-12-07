@@ -2211,4 +2211,667 @@ img {
   font-size: var(--taille-paragraphe);
 }
 
-/*# sourceMappingURL=main.css.map */
+/* Pages intérieures — En-tête de page */
+.entete-page {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  --hauteur-entete: 460px;
+  min-height: calc(var(--hauteur-entete) + var(--rallonge-entete, 0px));
+  overflow: hidden;
+  background-color: var(--couleur-creme);
+}
+.entete-page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: color-mix(in srgb, var(--couleur-creme) 28%, transparent);
+}
+
+.entete-page__photo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.entete-page__forme {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.entete-page__forme--hachures {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='26' viewBox='0 0 16 26'%3E%3Cpath d='M3.5 22.5 12.5 3.5' stroke='%23ff3d2e' stroke-width='5' stroke-linecap='round' opacity='.56'/%3E%3C/svg%3E");
+  background-size: 16px 26px;
+  clip-path: polygon(56% 0, 100% 0, 100% 22%, 40% 9%);
+}
+
+.entete-page__forme--jaune {
+  background-color: color-mix(in srgb, var(--couleur-jaune-interactif) 47%, transparent);
+  clip-path: polygon(0 36%, 100% 74%, 100% 84%, 0 46%);
+}
+
+.entete-page__forme--orange {
+  background-color: color-mix(in srgb, var(--couleur-orange-vif) 64%, transparent);
+  clip-path: polygon(0 46%, 100% 84%, 100% 100%, 0 100%);
+}
+
+.entete-page__texte {
+  position: relative;
+  padding: 0 var(--grille-marge) calc(var(--espace-32) + var(--remontee-pointe, 0px));
+}
+
+.entete-page__titre {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  font-family: var(--police-titre);
+  font-size: var(--taille-titre-page);
+  font-weight: var(--graisse-grasse);
+  line-height: var(--interligne-titre);
+  color: var(--couleur-noir-texte);
+}
+
+.entete-page__nom {
+  margin-top: var(--espace-8);
+  font-family: var(--police-texte);
+  font-size: var(--taille-sous-titre);
+  font-weight: var(--graisse-extra-grasse);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.entete-page__introduction {
+  max-width: var(--largeur-ligne-max);
+  margin: var(--espace-8) 0 0;
+  padding-bottom: var(--espace-8);
+  border-bottom: 2px solid var(--couleur-noir-texte);
+  font-size: var(--taille-sous-titre);
+  color: var(--couleur-noir-texte);
+}
+
+.entete-page__bouton {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--hauteur-bouton);
+  margin-top: var(--espace-24);
+  padding: 0 var(--espace-24);
+  border-radius: var(--rayon-pilule);
+  background-color: var(--couleur-accent);
+  color: var(--couleur-texte-accent);
+  font-size: var(--taille-bouton);
+  font-weight: var(--graisse-grasse);
+  text-decoration: none;
+}
+.entete-page__bouton:hover {
+  background-color: var(--couleur-accent-survol);
+}
+.entete-page__bouton:active {
+  background-color: var(--couleur-accent-appuye);
+}
+.entete-page__bouton:focus-visible {
+  outline: var(--epaisseur-focus) solid var(--couleur-noir-texte);
+  outline-offset: 2px;
+}
+
+/* Pages intérieures — Onglets de rubrique */
+.onglets {
+  padding: 0 var(--grille-marge);
+  background-color: var(--couleur-fond-dominant);
+}
+
+.onglets__liste {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-8);
+  max-width: 1290px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.onglets__element {
+  display: flex;
+  flex: 1 0 auto;
+}
+
+.onglets__lien {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--hauteur-bouton);
+  padding: var(--espace-8) var(--espace-16);
+  border-radius: var(--rayon-liste);
+  background-color: var(--couleur-creme);
+  color: var(--couleur-noir-texte);
+  font-size: var(--taille-bouton);
+  font-weight: var(--graisse-grasse);
+  text-align: center;
+  text-decoration: none;
+}
+.onglets__lien:hover {
+  background-color: var(--couleur-accent);
+}
+.onglets__lien:focus-visible {
+  outline: var(--epaisseur-focus) solid var(--couleur-noir-texte);
+  outline-offset: 2px;
+}
+.onglets__lien.est-actif {
+  background-color: var(--couleur-bordeaux-fond-secondaire);
+  color: var(--couleur-surface);
+}
+.onglets__lien.est-actif:hover {
+  background-color: var(--couleur-bordeaux-fond-secondaire);
+}
+
+@media (min-width: 768px) {
+  .entete-page {
+    --hauteur-entete: 520px;
+  }
+  .entete-page__forme--orange {
+    clip-path: polygon(0 34%, 72% 100%, 0 100%);
+  }
+  .entete-page__forme--jaune {
+    clip-path: polygon(0 26%, 80% 100%, 72% 100%, 0 34%);
+  }
+  .onglets__liste {
+    flex-wrap: nowrap;
+  }
+  .onglets__lien {
+    padding-inline: var(--espace-24);
+  }
+}
+@media (min-width: 1200px) {
+  .entete-page {
+    --hauteur-entete: 600px;
+  }
+  .entete-page__forme--hachures {
+    clip-path: polygon(50% 0, 100% 0, 100% 18%, 30% 44%);
+  }
+  .entete-page__nom {
+    padding-left: var(--espace-64);
+  }
+  .onglets__element {
+    flex: 1 1 0;
+  }
+  .onglets__lien {
+    font-size: var(--taille-paragraphe);
+  }
+}
+/* Pages intérieures — Page */
+.page-interieure.site-main,
+.page-sans-gabarit.site-main {
+  --remontee-pointe: 70px;
+  --hauteur-pointe: var(--espace-64);
+}
+
+.page-interieure.site-main {
+  padding-bottom: 0;
+}
+
+.page-sans-gabarit .onglets {
+  padding-bottom: var(--espace-32);
+}
+
+/* Pages intérieures — Pointe sous l'en-tête (même forme que le haut de la section Actualités de l'accueil) */
+.entete-page + .panneau,
+.entete-page + .onglets {
+  position: relative;
+  margin-top: calc(-1 * var(--remontee-pointe));
+  clip-path: polygon(50% 0, 100% var(--hauteur-pointe), 100% 100%, 0 100%, 0 var(--hauteur-pointe));
+}
+
+.entete-page + .panneau {
+  padding-top: calc(var(--hauteur-pointe) + var(--espace-48));
+}
+
+.entete-page + .onglets {
+  padding-top: calc(var(--hauteur-pointe) + var(--espace-24));
+}
+
+.onglets + .panneau {
+  padding-top: var(--espace-48);
+}
+
+/* Pages intérieures — Panneau */
+.panneau {
+  padding: var(--espace-48) var(--grille-marge) calc(var(--espace-avant-pied) + var(--hauteur-pointe-pied));
+  background-color: var(--couleur-fond);
+  color: var(--couleur-texte);
+}
+
+.panneau__contenu {
+  max-width: 1290px;
+  margin-inline: auto;
+}
+
+.panneau__titre {
+  margin: 0 0 var(--espace-titre-bloc);
+  font-family: var(--police-titre);
+  font-size: var(--taille-titre-section);
+  font-weight: var(--graisse-grasse);
+  line-height: var(--interligne-titre);
+  color: var(--couleur-titre);
+}
+
+/* Pages intérieures — Feuille de texte (gabarit Texte) */
+.feuille {
+  padding: var(--espace-24);
+  border-radius: 0 25px;
+  background-color: var(--couleur-surface);
+  color: var(--couleur-noir-texte);
+}
+
+.texte-page {
+  font-size: var(--taille-paragraphe);
+  line-height: var(--interligne-texte);
+  overflow-wrap: break-word;
+}
+.texte-page > :first-child {
+  margin-top: 0;
+}
+.texte-page h2 {
+  margin: var(--espace-bloc-titre) 0 var(--espace-16);
+  font-family: var(--police-titre);
+  font-size: var(--taille-titre-section);
+  line-height: var(--interligne-titre);
+  text-decoration: underline;
+  text-decoration-color: var(--couleur-rouge-primaire);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+  break-after: avoid;
+}
+.texte-page h3 {
+  margin: var(--espace-24) 0 var(--espace-8);
+  font-family: var(--police-texte);
+  font-size: var(--taille-sous-titre);
+  font-weight: var(--graisse-extra-grasse);
+  break-after: avoid;
+}
+.texte-page p,
+.texte-page li {
+  break-inside: avoid;
+}
+.texte-page a {
+  color: var(--couleur-bordeaux-fond-secondaire);
+  text-decoration-thickness: 2px;
+}
+.texte-page a:hover {
+  color: var(--couleur-rouge-primaire);
+}
+.texte-page a:focus-visible {
+  outline: var(--epaisseur-focus) solid var(--couleur-focus);
+  outline-offset: 2px;
+}
+.texte-page img {
+  max-width: 100%;
+  height: auto;
+}
+.texte-page [style] {
+  font-family: inherit !important;
+  font-size: inherit !important;
+}
+
+@media (min-width: 1200px) {
+  .feuille {
+    padding: var(--espace-48);
+  }
+  .texte-page {
+    column-count: 2;
+    column-gap: var(--espace-64);
+  }
+}
+/* Gabarit Documents — Mise en page */
+.documents {
+  display: grid;
+  gap: var(--espace-sections);
+}
+
+.documents__sections {
+  display: grid;
+  gap: var(--espace-bloc-titre);
+}
+
+.documents__liste {
+  display: grid;
+  gap: var(--espace-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.documents__vide {
+  margin: 0;
+  font-size: var(--taille-sous-titre);
+}
+
+/* Gabarit Documents — Grande carte */
+.document-vedette {
+  overflow: hidden;
+  border-radius: var(--rayon-tuile);
+}
+
+.document-vedette__haut {
+  padding: var(--espace-24);
+  background-color: var(--couleur-surface);
+  color: var(--couleur-noir-texte);
+}
+
+.document-vedette__etiquette {
+  margin: 0;
+  font-size: var(--taille-legende);
+}
+
+.document-vedette__titre {
+  margin: var(--espace-8) 0;
+  font-family: var(--police-texte);
+  font-size: var(--taille-sous-titre);
+  font-weight: var(--graisse-extra-grasse);
+  line-height: var(--interligne-titre);
+}
+
+.document-vedette__date {
+  margin: 0;
+  font-size: var(--taille-legende);
+}
+
+.document-vedette__bas {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-16);
+  padding: var(--espace-24);
+  background-color: var(--couleur-creme);
+  color: var(--couleur-noir-texte);
+}
+
+.document-vedette__description {
+  margin: 0;
+}
+
+/* Gabarit Documents — Bouton Consulter */
+.bouton-document {
+  display: inline-flex;
+  align-self: flex-end;
+  align-items: center;
+  gap: var(--espace-8);
+  min-height: var(--hauteur-bouton);
+  padding: 0 var(--espace-16);
+  border-radius: var(--rayon-pilule);
+  background-color: var(--couleur-accent);
+  color: var(--couleur-texte-accent);
+  font-size: var(--taille-bouton);
+  font-weight: var(--graisse-grasse);
+  text-decoration: none;
+}
+.bouton-document:hover {
+  background-color: var(--couleur-accent-survol);
+}
+.bouton-document:active {
+  background-color: var(--couleur-accent-appuye);
+}
+.bouton-document:focus-visible {
+  outline: var(--epaisseur-focus) solid var(--couleur-noir-texte);
+  outline-offset: 2px;
+}
+
+/* Gabarit Documents — Ligne de document */
+.document-ligne__lien {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-16);
+  min-height: 48px;
+  padding: var(--espace-8) var(--espace-24);
+  border-radius: var(--rayon-liste);
+  background-color: var(--couleur-surface);
+  color: var(--couleur-noir-texte);
+  font-size: var(--taille-paragraphe);
+  text-decoration: none;
+}
+.document-ligne__lien:hover {
+  background-color: var(--couleur-accent);
+}
+.document-ligne__lien:focus-visible {
+  outline: var(--epaisseur-focus) solid var(--couleur-noir-texte);
+  outline-offset: 2px;
+}
+
+.document-ligne__titre {
+  flex: 1;
+}
+
+.document-ligne__date {
+  font-size: var(--taille-legende);
+  white-space: nowrap;
+}
+
+/* Gabarit Documents — Icône */
+.icone-document {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (min-width: 1200px) {
+  .documents {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: var(--grille-gouttiere);
+  }
+  .documents--sans-vedette {
+    grid-template-columns: 1fr;
+  }
+  .documents--sans-vedette .documents__liste {
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--grille-gouttiere);
+  }
+}
+/* Gabarit Vie syndicale — Mise en page */
+.vie-syndicale {
+  display: grid;
+  gap: var(--espace-sections);
+}
+
+.vie-syndicale__grille {
+  display: grid;
+  gap: var(--grille-gouttiere);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vie-syndicale__element {
+  display: flex;
+}
+
+.vie-syndicale__vide {
+  margin: 0;
+  font-size: var(--taille-sous-titre);
+}
+
+/* Gabarit Vie syndicale — Carte d'un comité */
+.carte-comite {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--rayon-tuile);
+}
+
+.carte-comite__haut {
+  padding: var(--espace-24);
+  background-color: var(--couleur-surface);
+  color: var(--couleur-noir-texte);
+}
+
+.carte-comite__image {
+  display: block;
+  width: calc(100% + 2 * var(--espace-24));
+  height: auto;
+  margin: calc(-1 * var(--espace-24)) calc(-1 * var(--espace-24)) var(--espace-16);
+  aspect-ratio: 16/9;
+  object-fit: cover;
+}
+
+.carte-comite__titre {
+  margin: 0;
+  font-family: var(--police-texte);
+  font-size: var(--taille-sous-titre);
+  font-weight: var(--graisse-extra-grasse);
+  line-height: var(--interligne-titre);
+}
+
+.carte-comite__responsable {
+  margin: var(--espace-8) 0 0;
+  font-size: var(--taille-legende);
+}
+
+.carte-comite__bas {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--espace-16);
+  padding: var(--espace-24);
+  background-color: var(--couleur-creme);
+  color: var(--couleur-noir-texte);
+}
+
+.carte-comite__mandat {
+  font-size: var(--taille-paragraphe);
+  line-height: var(--interligne-texte);
+}
+
+.carte-comite__points {
+  margin: 0;
+  padding-left: 1.25em;
+}
+.carte-comite__points li + li {
+  margin-top: var(--espace-8);
+}
+
+.carte-comite__mandat.est-replie .carte-comite__points {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+  padding-left: 0;
+}
+.carte-comite__mandat.est-replie .carte-comite__points li {
+  display: inline;
+}
+.carte-comite__mandat.est-replie .carte-comite__points li + li {
+  margin-top: 0;
+}
+
+/* Gabarit Vie syndicale — Bouton Afficher plus */
+.carte-comite__bouton {
+  display: inline-flex;
+  align-self: flex-end;
+  align-items: center;
+  gap: var(--espace-8);
+  min-height: var(--hauteur-bouton);
+  margin-top: auto;
+  padding: 0 var(--espace-16);
+  border: 0;
+  border-radius: var(--rayon-pilule);
+  background-color: var(--couleur-accent);
+  color: var(--couleur-texte-accent);
+  font-family: var(--police-texte);
+  font-size: var(--taille-bouton);
+  font-weight: var(--graisse-grasse);
+  cursor: pointer;
+}
+.carte-comite__bouton[hidden] {
+  display: none;
+}
+.carte-comite__bouton:hover {
+  background-color: var(--couleur-accent-survol);
+}
+.carte-comite__bouton:active {
+  background-color: var(--couleur-accent-appuye);
+}
+.carte-comite__bouton:focus-visible {
+  outline: var(--epaisseur-focus) solid var(--couleur-noir-texte);
+  outline-offset: 2px;
+}
+.carte-comite__bouton[aria-expanded=true] .carte-comite__chevron {
+  transform: rotate(180deg);
+}
+
+.carte-comite__chevron {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Gabarit Vie syndicale — Pagination */
+.pagination {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--espace-32);
+}
+.pagination ul.page-numbers {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-8);
+  margin: 0;
+  padding: var(--espace-8);
+  list-style: none;
+  border-radius: var(--rayon-liste);
+  background-color: var(--couleur-surface);
+}
+.pagination li > .page-numbers {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--hauteur-bouton);
+  min-height: var(--hauteur-bouton);
+  padding: 0 var(--espace-16);
+  border-radius: var(--rayon-liste);
+  color: var(--couleur-noir-texte);
+  font-size: var(--taille-bouton);
+  text-decoration: none;
+}
+.pagination a.page-numbers:hover {
+  background-color: var(--couleur-accent);
+}
+.pagination a.page-numbers:focus-visible {
+  outline: var(--epaisseur-focus) solid var(--couleur-noir-texte);
+  outline-offset: 2px;
+}
+.pagination .current {
+  background-color: var(--couleur-creme);
+  font-weight: var(--graisse-grasse);
+}
+
+@media (min-width: 768px) {
+  .vie-syndicale__grille {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+/* Page 404 — Page */
+.page-erreur.site-main {
+  padding-bottom: 0;
+}
+
+/* Page 404 — En-tête prolongé */
+.page-erreur .entete-page {
+  --rallonge-entete: calc(var(--espace-avant-pied) + var(--hauteur-pointe-pied));
+  padding-bottom: var(--rallonge-entete);
+}

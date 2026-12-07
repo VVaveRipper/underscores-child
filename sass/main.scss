@@ -48,3 +48,8 @@
 @use "accueil/associes";
 
 @use "pages/recherche"; // Page des résultats de recherche (search.php).
+@use "pages/entete-page"; // En-tête de page et onglets de rubrique, communs aux pages intérieures.
+@use "pages/panneau"; // Panneau rouge et feuille de texte des pages intérieures (gabarit Texte).
+@use "pages/documents"; // Gabarit Documents : grande carte et lignes de documents.
+@use "pages/vie-syndicale" as page-vie-syndicale; // Gabarit Vie syndicale : cartes de comités et pagination ; l'alias évite le conflit de nom avec accueil/vie-syndicale (section de l'accueil).
+@use "pages/erreur-404"; // Page 404 : la photo de l'en-tête descend jusqu'au pied de page.
