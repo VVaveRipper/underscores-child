@@ -16,6 +16,7 @@ get_header();
     get_template_part( 'template-parts/accueil/hero' );
     get_template_part( 'template-parts/accueil/actualites' );
     get_template_part( 'template-parts/accueil/infolettres' );
+    get_template_part( 'template-parts/accueil/vie-syndicale' );
     get_template_part( 'template-parts/accueil/conditions-travail' );
     get_template_part( 'template-parts/accueil/qui-nous-representons' );
     get_template_part( 'template-parts/accueil/associes' );

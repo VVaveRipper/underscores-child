@@ -39,7 +39,7 @@ $intro_infolettres       = sppcm_champs_accueil()['infolettres_intro'] ?? ''; //
 		
 			
 				
-					<a href="<?php echo esc_url( $champs['infolettre_lien'] ); ?>">
+					<a href="<?php echo esc_url( $champs['infolettre_lien'] ); ?>" target="_blank" rel="noopener">
 					
 				<article class="accueil-infolettres__carte"><?php // La carte de la dernière infolettre. ?>
 				<h2 class="accueil-infolettres__date"><time datetime="<?php echo esc_attr( get_the_date( 'Y-m-d' ) ); ?>"><?php echo esc_html( get_the_date( 'j F Y' ) ); ?></time></h2><?php // La date sert de titre à la carte (ex. 4 juin 2026) ; <time> donne aussi la date en format machine (2026-06-04). ?>
@@ -56,11 +56,11 @@ $intro_infolettres       = sppcm_champs_accueil()['infolettres_intro'] ?? ''; //
 					<p>. . .</p>
 				</ul><?php // Fin de la liste des sujets. ?>
 				<p id="voir-page">Voir page</p>
-				<a class="bouton accueil-infolettres__bouton carte__bouton" href="<?php echo esc_url( $champs['infolettre_lien'] ); ?>">Voir page
-				<span class="screen-reader-text"> : infolettre du <?php echo esc_html( get_the_date( 'j F Y' ) ); ?></span></a><?php // Lien vers l'infolettre complète sur Sway ; le texte caché dit au lecteur d'écran quelle infolettre il ouvre. ?>
+				<a class="bouton accueil-infolettres__bouton carte__bouton" href="<?php echo esc_url( $champs['infolettre_lien'] ); ?>" target="_blank" rel="noopener">Voir page
+				<span class="screen-reader-text"> : infolettre du <?php echo esc_html( get_the_date( 'j F Y' ) ); ?> (nouvel onglet)</span></a><?php // Lien vers l'infolettre complète sur Sway ; le texte caché dit au lecteur d'écran quelle infolettre il ouvre. ?>
 			</article><?php // Fin de la carte. ?>
 		
-				</a>
+				<span class="screen-reader-text">(nouvel onglet)</span></a>
 		<?php endwhile; // Fin de la boucle. ?>
 			
 		</div>

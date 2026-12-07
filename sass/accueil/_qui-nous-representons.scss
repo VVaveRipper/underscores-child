@@ -30,8 +30,15 @@
     padding-right: var(--grille-marge);                                // Marge de la grille à droite.
 }
 
+// Filet sous le titre, de la largeur du texte (comme dans les autres sections)
+.accueil-qui-nous-representons__titre::after {
+    content: "";
+    display: block;
+    margin-top: var(--espace-16);
+    border-bottom: solid black 1px;
+}
+
 .accueil-qui-nous-representons__titre {
-    text-decoration: underline;           // Titre souligné, comme les autres titres de l'accueil.
     margin: 0 0 var(--espace-titre-bloc); // Pas de marge en haut (l'espace vient du padding de la section) ; 24 px sous le titre.
 }
 
@@ -80,7 +87,7 @@
 .vec-Apropos-2 {
     position: absolute;                               // Forme posée derrière le contenu de la section.
     inset: 0;                                         // Couvre exactement la section : la forme ne déborde plus sur « Nos associés ».
-    background-color: var(--couleur-rouge-primaire);  // Rouge primaire du site.
+    background-color: var(--couleur-blanc-fond-principal);  // Rouge primaire du site.
     clip-path: polygon(0 var(--rouge-haut-gauche), 100% var(--rouge-haut-droite), 100% calc(100% - var(--rouge-bas-droite)), 0 calc(100% - var(--rouge-bas-gauche))); // Bande rouge, parallèle aux bords orange : les deux bandes orange gardent la même épaisseur partout.
     z-index: -1;                                      // Devant la bande orange, derrière le texte et l'image.
 }

@@ -10,7 +10,7 @@
  * Sans photo choisie dans l'admin, la photo du thème s'affiche à la place.
  * Sans texte ou sans page choisie, le texte ou le bouton ne s'affiche pas.
  *
- * Styles : sass/accueil/_conditions-travail.scss
+ * Styles : sass/accueil/_conditions-travai.scss
  */
 
 $champs = sppcm_champs_accueil();               // Champs ACF de la page d'accueil (fonction dans functions.php).
@@ -19,6 +19,7 @@ $image  = $champs['conditions_image'] ?? null;  // Photo choisie dans la médiat
 $lien   = $champs['conditions_page'] ?? '';     // Adresse de la page vers laquelle mène le bouton ; vide si aucune page n'est choisie.
 ?>
 <section class="accueil-conditions-travail" aria-labelledby="accueil-conditions-travail-titre">
+    <div class="vec-CondTrav-1"></div>
     <h2 id="accueil-conditions-travail-titre" class="accueil-conditions-travail__titre">Conditions de travail</h2>
     <div class="accueil-conditions-travail-contenu">
         <div class="accueil-conditions-travail-textes">

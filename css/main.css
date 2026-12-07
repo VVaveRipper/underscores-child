@@ -263,6 +263,7 @@ img {
 .accueil-infolettres__titre,
 .accueil-conditions-travail__titre,
 .accueil-qui-nous-representons__titre,
+.accueil-vie-syndicale__titre,
 .accueil-associes__titre {
   font-size: var(--taille-titre-section);
 }
@@ -547,6 +548,14 @@ img {
 }
 .sous-menu-bouton svg {
   transition: transform 0.25s ease;
+}
+
+.sous-menu-bouton[aria-expanded=true] + .sub-menu {
+  display: block;
+}
+
+.sous-menu-bouton[aria-expanded=true] svg {
+  transform: rotate(180deg);
 }
 
 .menu-panneau a:focus-visible,
@@ -869,6 +878,7 @@ img {
 }
 
 .pied-de-page__lien-logo--rond img {
+  height: 44px;
   border-radius: 50%;
 }
 
@@ -1403,8 +1413,13 @@ img {
   user-select: none;
 }
 
+.accueil-actualite__bouton::after {
+  content: "→"/"";
+}
+
 .accueil-actualite__bouton {
   display: inline-flex;
+  gap: var(--espace-8);
   align-items: center;
   height: 22%;
   margin: auto 30px auto 0;
@@ -1498,7 +1513,6 @@ img {
 }
 
 .accueil-infolettres h2:not(.accueil-infolettres__date) {
-  border-top: solid black 1px;
   padding-top: 61px;
 }
 
@@ -1511,7 +1525,19 @@ img {
   margin: auto 30px 30px;
 }
 
+#accueil-infolettres-texte {
+  margin-top: var(--espace-8);
+  padding-bottom: var(--espace-16);
+  border-bottom: solid black 1px;
+  margin-bottom: calc(var(--espace-titre-bloc) - 10px);
+}
+
+.accueil-infolettres__voir-plus::after {
+  content: "→"/"";
+}
+
 .accueil-infolettres__voir-plus {
+  gap: var(--espace-8);
   width: 110px;
   height: 32px;
   align-self: center;
@@ -1520,7 +1546,7 @@ img {
   justify-content: center;
   margin-top: 40px;
   background-color: var(--couleur-jaune-interactif);
-  border-radius: 5px;
+  border-radius: var(--rayon-pilule);
   align-items: center;
   text-decoration: none;
 }
@@ -1637,7 +1663,7 @@ img {
     width: 165px;
     height: 48px;
     margin-top: 40px;
-    border-radius: 5px;
+    border-radius: var(--rayon-pilule);
   }
   #accueil-infolettres-carte-liste {
     flex-direction: row;
@@ -1663,6 +1689,108 @@ img {
     animation-fill-mode: forwards;
   }
 }
+/* Accueil — Vie syndicale */
+.accueil-vie-syndicale {
+  margin-top: -10%;
+  padding-top: 15%;
+  padding-bottom: 100px;
+  background-color: white;
+}
+
+.accueil-vie-syndicale h2 {
+  margin: 0 var(--grille-marge);
+}
+
+.accueil-vie-syndicale > p {
+  margin: var(--espace-8) var(--grille-marge) 0;
+  border-bottom: solid black 1px;
+  padding-bottom: 16px;
+}
+
+.section-comite {
+  border: solid black 1px;
+  border-radius: 0 25px;
+  margin: 6%;
+}
+
+.section-comite-entete {
+  display: flex;
+  flex-direction: column;
+  margin-left: 5%;
+  margin-right: 5%;
+}
+
+.section-comite-entete > p {
+  margin-top: 0;
+}
+
+.section-comite-entete > h3 {
+  margin-bottom: 2%;
+}
+
+.section-comite-body {
+  background-color: #FFEABD;
+  border-top: solid black 1px;
+  border-bottom-left-radius: 25px;
+  display: flex;
+  flex-direction: column;
+  padding-left: 5%;
+  padding-right: 5%;
+  padding-bottom: 2%;
+}
+
+.section-comite-body button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espace-8);
+  width: 150px;
+  background-color: var(--couleur-jaune-interactif);
+  border-radius: var(--rayon-pilule);
+  border: none;
+}
+
+.section-comite-body button::after {
+  content: "↓"/"";
+}
+
+.section-comite-body button:hover {
+  background-color: var(--couleur-jaune-survol);
+}
+
+.section-comite-body button:active {
+  background-color: var(--couleur-jaune-appuye);
+}
+
+.section-comite-body div {
+  display: flex;
+  justify-content: right;
+}
+
+.accueil-vie-syndicale-comite-quatre {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .accueil-vie-syndicale-comite-quatre {
+    display: block;
+  }
+  .accueil-vie-syndicale-contenu {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .section-comite {
+    width: 35%;
+    margin: 2%;
+    flex-grow: 1;
+  }
+}
+@media (min-width: 1200px) {
+  .accueil-vie-syndicale-contenu {
+    margin-left: 4%;
+    margin-right: 4%;
+  }
+}
 .accueil {
   --pente-orange: 60px;
   --biais-bas-infolettres: var(--pente-orange);
@@ -1672,6 +1800,7 @@ img {
   --hauteur-sections: clamp(420px, calc(830px - 54vw), 630px);
   --taille-texte-sections: clamp(var(--taille-paragraphe), calc(0.5rem + 0.85vw), 1.5rem);
   --taille-bouton-sections: clamp(var(--taille-bouton), calc(0.3rem + 0.75vw), 1.125rem);
+  background-color: var(--couleur-rouge-primaire);
 }
 
 @media (min-width: 768px) {
@@ -1694,6 +1823,7 @@ img {
   position: relative;
   padding-block: var(--espace-32) var(--espace-40);
   min-height: calc(var(--hauteur-sections) - (var(--biais-bas-infolettres) + var(--biais-haut-qui)) / 2);
+  background-color: var(--couleur-rouge-primaire);
 }
 
 .accueil-conditions-travail__titre,
@@ -1701,9 +1831,15 @@ img {
   padding-right: calc(var(--ratio-image) * 100vw + var(--espace-16));
 }
 
+.accueil-conditions-travail__titre::after {
+  content: "";
+  display: block;
+  margin-top: var(--espace-16);
+  border-bottom: solid black 1px;
+}
+
 .accueil-conditions-travail__titre {
   padding-left: var(--grille-marge);
-  text-decoration: underline;
   margin: 0 0 var(--espace-titre-bloc);
 }
 
@@ -1734,6 +1870,14 @@ img {
   clip-path: polygon(0% calc(var(--biais-bas-infolettres) * var(--ratio-image) * 1), 100% 0, 100% 100%, 0 100%, 34% 46%);
 }
 
+.vec-CondTrav-1 {
+  position: absolute;
+  inset: -18%;
+  background-color: #FFAF40;
+  clip-path: polygon(0 6%, 100% 0, 100% 10%, 0 17%);
+  z-index: 1;
+}
+
 @media (min-width: 768px) {
   .accueil-conditions-travail {
     --ratio-image: 0.45;
@@ -1745,6 +1889,10 @@ img {
   .accueil-conditions-travail__titre,
   .accueil-conditions-travail-contenu {
     padding-right: calc(var(--ratio-image) * 100vw + var(--espace-24));
+  }
+  .vec-CondTrav-1 {
+    clip-path: polygon(0 6%, 100% 0, 100% 7%, 0 13%);
+    inset: -12%;
   }
 }
 @media (min-width: 1200px) {
@@ -1787,8 +1935,14 @@ img {
   padding-right: var(--grille-marge);
 }
 
+.accueil-qui-nous-representons__titre::after {
+  content: "";
+  display: block;
+  margin-top: var(--espace-16);
+  border-bottom: solid black 1px;
+}
+
 .accueil-qui-nous-representons__titre {
-  text-decoration: underline;
   margin: 0 0 var(--espace-titre-bloc);
 }
 
@@ -1828,7 +1982,7 @@ img {
 .vec-Apropos-2 {
   position: absolute;
   inset: 0;
-  background-color: var(--couleur-rouge-primaire);
+  background-color: var(--couleur-blanc-fond-principal);
   clip-path: polygon(0 var(--rouge-haut-gauche), 100% var(--rouge-haut-droite), 100% calc(100% - var(--rouge-bas-droite)), 0 calc(100% - var(--rouge-bas-gauche)));
   z-index: -1;
 }
@@ -1855,15 +2009,15 @@ img {
     max-width: 32em;
   }
 }
-/* Accueil — Nos associés */
+/* Accueil — Nos affiliations */
 .accueil-associes {
   padding: var(--espace-sections) var(--grille-marge) 0;
 }
 
 .accueil-associes__titre {
   margin: 0;
-  padding-bottom: var(--espace-8);
-  border-bottom: 1px solid var(--couleur-texte);
+  padding-bottom: var(--espace-16);
+  border-bottom: solid black 1px;
   font-size: var(--taille-titre-section);
 }
 
