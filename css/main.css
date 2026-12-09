@@ -1497,7 +1497,7 @@ img {
 .accueil-infolettres {
   --biais-infolettres: var(--pente-orange);
   background-color: var(--couleur-rouge-primaire);
-  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--biais-infolettres)), 0 100%);
+  clip-path: polygon(0 0, 100% 0, 100% calc(101% - var(--biais-infolettres)), 0 100%);
   position: relative;
   margin-top: -1px;
   padding-bottom: calc(var(--biais-infolettres) + var(--espace-64));
@@ -1625,7 +1625,7 @@ img {
   position: absolute;
   bottom: 0;
   left: 0;
-  clip-path: polygon(0 0, 0% 100%, 100% calc(var(--biais-infolettres) / 2));
+  clip-path: polygon(0 0, 0% 100%, 101% calc(var(--biais-infolettres) / 2));
   background-color: var(--couleur-orange-doux);
   width: 50%;
   height: calc(var(--biais-infolettres) + 40px);
@@ -2235,6 +2235,53 @@ img {
     display: grid;
     grid-template-columns: auto auto auto;
     justify-items: center;
+  }
+}
+#template-actualites .accueil-actualites {
+  height: 200vh;
+  background-color: var(--couleur-rouge-primaire);
+}
+
+#template-actualites .accueil-actualites__liste {
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 75px 5px;
+  cursor: auto;
+}
+
+#template-actualites .accueil-actualites__liste .carte {
+  width: 75%;
+  height: 350px;
+  justify-content: space-around;
+  align-items: baseline;
+}
+
+@media (min-width: 1200px) {
+  #template-actualites .accueil-actualites__liste .carte {
+    width: 42%;
+    height: 40%;
+    display: grid;
+    align-items: start;
+    justify-items: end;
+    grid-template-areas: "img titre" "date btn";
+  }
+  #template-actualites .accueil-actualites__liste .carte__bouton {
+    text-align: end;
+  }
+  #template-actualites .accueil-actualites__liste .carte img {
+    width: 170%;
+    grid-area: img;
+  }
+  #template-actualites .accueil-actualites__liste .carte__titre {
+    grid-area: titre;
+  }
+  #template-actualites .accueil-actualites__liste .carte__date {
+    grid-area: date;
+  }
+  #template-actualites .accueil-actualites__liste .carte__bouton {
+    width: auto;
+    grid-area: btn;
+    text-align: end;
   }
 }
 

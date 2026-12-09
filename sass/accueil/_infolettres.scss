@@ -6,7 +6,7 @@
 .accueil-infolettres {
     --biais-infolettres: var(--pente-orange); // Le bas de la section monte de la gauche vers la droite, avec la pente commune des lignes orange (_limites-sections.scss).
     background-color: var(--couleur-rouge-primaire);
-    clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--biais-infolettres)), 0 100%); // Bas de la section en biais : plus haut à droite qu'à gauche.
+    clip-path: polygon(0 0, 100% 0, 100% calc(101% - var(--biais-infolettres)), 0 100%); // Bas de la section en biais : plus haut à droite qu'à gauche.
     position: relative; // Repère des formes décoratives, placées en bas de la section.
     margin-top: -1px; // Chevauche la section précédente de 1 px pour cacher la ligne fine que le navigateur dessine entre deux formes en clip-path.
     padding-bottom: calc(var(--biais-infolettres) + var(--espace-64)); // La hauteur suit le contenu : 64 px sous le bouton « Voir plus », en plus de la place du biais.
@@ -144,7 +144,7 @@
     position: absolute; // Posée sur la section, sans prendre de place dans le contenu.
     bottom: 0; // Collée au bas de la section.
     left: 0; // Collée au bord gauche.
-    clip-path: polygon(0 0, 0% 100%, 100% calc(var(--biais-infolettres) / 2)); // Triangle : sa pointe tombe pile sur le haut de la bande jaune ; son bord du haut a le même angle que les autres lignes orange, en miroir.
+    clip-path: polygon(0 0, 0% 100%, 101% calc(var(--biais-infolettres) / 2)); // Triangle : sa pointe tombe pile sur le haut de la bande jaune ; son bord du haut a le même angle que les autres lignes orange, en miroir.
     background-color: var(--couleur-orange-doux);
     width: 50%; // Le triangle couvre la moitié gauche : sur cette largeur, la pente commune lui donne une hauteur visible égale à la pente (80 px en desktop).
     height: calc(var(--biais-infolettres) + 40px); // Hauteur de la boîte : la pente, plus l'épaisseur de la bande jaune (40 px) qui cache le bas du triangle.

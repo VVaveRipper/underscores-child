@@ -1,1 +1,62 @@
 @use '../settings/points-de-rupture' as rupture;
+
+#template-actualites .accueil-actualites{
+    height: 200vh;
+    background-color: var(--couleur-rouge-primaire);
+}
+
+
+#template-actualites .accueil-actualites__liste {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 75px 5px;
+    cursor: auto;
+}
+
+#template-actualites .accueil-actualites__liste .carte {
+    width: 75%;
+    height: 350px;
+    justify-content: space-around;
+    align-items: baseline;
+}
+
+
+@media (min-width: rupture.$desktop) {
+
+    #template-actualites .accueil-actualites__liste .carte {
+        width: 42%;
+        height: 40%;
+
+        display: grid;
+        align-items: start;
+        justify-items: end;
+
+        grid-template-areas:
+            "img titre"
+            "date btn";
+    }
+
+    #template-actualites .accueil-actualites__liste .carte__bouton {
+        text-align: end;
+    }
+
+    #template-actualites .accueil-actualites__liste .carte img {
+        width: 170%;
+        grid-area: img;
+    }
+
+    #template-actualites .accueil-actualites__liste .carte__titre {
+        grid-area: titre;
+    }
+
+    #template-actualites .accueil-actualites__liste .carte__date {
+        grid-area: date;
+    }
+
+    #template-actualites .accueil-actualites__liste .carte__bouton {
+        width: auto;
+        grid-area: btn;
+        text-align: end;
+    }
+
+}

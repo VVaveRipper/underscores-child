@@ -21,7 +21,7 @@ get_header();
 
     $requete_actualites = new WP_Query( [
         'category_name'  => 'nouvelles', // Slug de la catégorie « Nouvelles locales », comme dans la liste de l'accueil.
-        'posts_per_page' => 9,           // Neuf articles les plus récents.
+        'posts_per_page' => 10,           // Dix articles les plus récents.
         'no_found_rows'  => true,         // Pas de pagination ici : WordPress n'a pas besoin de compter le total.
 ] );
 
@@ -48,17 +48,16 @@ $lien_actualites      = $categorie_actualites ? get_category_link( $categorie_ac
 					<?php else : // Cas contraire : la nouvelle n'a pas d'image (c'est le cas des nouvelles importées de la FNEEQ). ?>
 						<img class="carte__image carte__image--logo" src="<?php echo esc_url( get_stylesheet_directory_uri() . '/images/cropped-sppcm_logo_rgb.png' ); ?>" alt=""><?php // Affiche le logo SPPCM en image de remplacement ; alt vide car elle est décorative. ?>
 					<?php endif; // Fin du choix de l'image. ?>
-					<h3 class="carte__titre"><?php the_title(); ?></h3><?php // Titre de la nouvelle, sous l'image. ?>
-					<div class="carte__bas"><?php // Ligne du bas de la carte : le Sass y place la date à gauche et le bouton à droite. ?>
+					<h3 class="carte__titre"><?php the_title(); ?></h3><?php // Titre de la nouvelle, sous l'image. ?> 
+					
 						<p class="carte__date"><?php echo esc_html( get_the_date( 'j / n / Y' ) ); ?></p><?php // Date de publication au format de la maquette (ex. 9 / 9 / 2026). ?>
 						<a class="bouton carte__bouton" href="<?php the_permalink(); ?>">Voir page<span class="screen-reader-text"> : <?php the_title(); ?></span></a><?php // Lien vers la page complète ; le texte caché dit au lecteur d'écran quelle nouvelle il ouvre. ?>
-					</div><?php // Fin de la ligne du bas. ?>
+				
 				</article><?php // Fin de la carte. ?>
 				
 				
 			<?php endwhile; // Fin de la boucle : on repart au début avec la nouvelle suivante. ?>
-			<a class="bouton accueil-actualite__bouton" href="<?php echo esc_url( $lien_actualites ); ?>">Voir plus<span class="screen-reader-text"> d'actualités</span></a><?php // Bouton au bout du carrousel : mène à la page des actualités ; le texte caché précise la destination au lecteur d'écran. ?>
-			
+
 		</div><?php // Fin de la rangée de cartes. ?>
 		<?php wp_reset_postdata(); // Remet la page dans son état normal après la boucle. ?>
 	<?php else : // Aucune nouvelle trouvée (catégorie vide, renommée ou supprimée) : on affiche l'état d'erreur 404 de la maquette. ?>

@@ -21,7 +21,7 @@ get_header();
 
     $requete_infolettres = new WP_Query( [
 	'post_type'      => 'infolettre', // Seulement les entrées du type de contenu « Infolettre ».
-	'posts_per_page' => 21,            // Neuf infolettres : les plus récentes, car WordPress trie par date de publication, de la plus récente à la plus ancienne.
+	'posts_per_page' => 9,            // Neuf infolettres : les plus récentes, car WordPress trie par date de publication, de la plus récente à la plus ancienne.
 	'no_found_rows'  => true,         // Pas de pagination ici : WordPress n'a pas besoin de compter le total.
 ] );
 
@@ -68,7 +68,6 @@ $intro_infolettres       = sppcm_champs_accueil()['infolettres_intro'] ?? ''; //
 			
 		</div>
 				
-			
 		<?php wp_reset_postdata(); // Remet la page dans son état normal après la boucle. ?>
 	<?php endif; // Fin du « s'il y a au moins une infolettre ». ?>
 
