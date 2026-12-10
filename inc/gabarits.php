@@ -102,3 +102,29 @@ function sppcm_rediriger_page_parent() {
 	exit;
 }
 add_action( 'template_redirect', 'sppcm_rediriger_page_parent' );
+
+/**
+ * Gabarit Texte : nettoie le texte venu de l'ancien site avant de l'afficher.
+ * Styles : sass/pages/_panneau.scss
+ */
+function sppcm_nettoyer_texte( $contenu ) {
+	if ( ! is_page_template( 'page-templates/texte.php' ) ) {
+		return $contenu;
+	}
+
+	// Retire les petites icônes de l'ancien site (PDF, Excel, globe) : elles sont brisées.
+	// Le lien qui ne contenait que l'icône devient vide : la ligne suivante le retire.
+	$contenu = preg_replace( '#<img [^>]*_mini\.png[^>]*>#', '', $contenu );
+
+	// Retire les liens vides (sans texte) en gardant leur saut de ligne.
+	$contenu = preg_replace( '#<a [^>]*>((\s|&nbsp;|\xc2\xa0|<br\s*/?>)*)</a>#', '$1', $contenu );
+
+	// Retire les paragraphes vides, faits seulement d'espaces ou de sauts de ligne.
+	$contenu = preg_replace( '#<p>(\s|&nbsp;|\xc2\xa0|<br\s*/?>)*</p>#', '', $contenu );
+
+	// Un paragraphe fait seulement d'un texte en gras devient un intertitre.
+	$contenu = preg_replace( '#<p><strong>([^<]+)</strong></p>#', '<p class="texte-page__intertitre"><strong>$1</strong></p>', $contenu );
+
+	return $contenu;
+}
+add_filter( 'the_content', 'sppcm_nettoyer_texte', 20 );

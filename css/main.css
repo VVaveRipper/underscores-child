@@ -2489,7 +2489,8 @@ img {
   break-after: avoid;
 }
 .texte-page h3,
-.texte-page h4 {
+.texte-page h4,
+.texte-page .texte-page__intertitre {
   margin: var(--espace-32) 0 var(--espace-8);
   font-family: var(--police-titre);
   font-size: var(--taille-sous-titre);
@@ -2498,7 +2499,8 @@ img {
   color: var(--couleur-bordeaux-fond-secondaire);
   break-after: avoid;
 }
-.texte-page h3::before {
+.texte-page h3::before,
+.texte-page .texte-page__intertitre::before {
   content: "";
   display: block;
   width: var(--espace-32);

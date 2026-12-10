@@ -90,7 +90,8 @@
     }
 
     h3,
-    h4 {
+    h4,
+    .texte-page__intertitre {
         margin: var(--espace-32) 0 var(--espace-8);
         font-family: var(--police-titre);
         font-size: var(--taille-sous-titre);
@@ -101,7 +102,8 @@
     }
 
     // Petit trait rouge au-dessus des intertitres.
-    h3::before {
+    h3::before,
+    .texte-page__intertitre::before {
         content: "";
         display: block;
         width: var(--espace-32);
