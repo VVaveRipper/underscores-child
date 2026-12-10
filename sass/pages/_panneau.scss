@@ -76,23 +76,40 @@
     }
 
     h2 {
-        margin: var(--espace-bloc-titre) 0 var(--espace-16);
+        margin: var(--espace-bloc-titre) 0 var(--espace-titre-bloc);
+        padding-bottom: var(--espace-16);
+        border-bottom: 1px solid var(--couleur-noir-texte); // Même filet que sous les titres des sections de l'accueil.
         font-family: var(--police-titre);
         font-size: var(--taille-titre-section);
         line-height: var(--interligne-titre);
-        text-decoration: underline;
-        text-decoration-color: var(--couleur-rouge-primaire);
-        text-decoration-thickness: 3px;
-        text-underline-offset: 6px;
         break-after: avoid;
     }
 
-    h3 {
-        margin: var(--espace-24) 0 var(--espace-8);
-        font-family: var(--police-texte);
+    h3,
+    h4 {
+        margin: var(--espace-32) 0 var(--espace-8);
+        font-family: var(--police-titre);
         font-size: var(--taille-sous-titre);
-        font-weight: var(--graisse-extra-grasse);
+        font-weight: var(--graisse-grasse);
+        line-height: var(--interligne-titre);
+        color: var(--couleur-bordeaux-fond-secondaire);
         break-after: avoid;
+    }
+
+    // Petit trait rouge au-dessus des intertitres.
+    h3::before {
+        content: "";
+        display: block;
+        width: var(--espace-32);
+        height: 4px;
+        margin-bottom: var(--espace-8);
+        border-radius: var(--rayon-pilule);
+        background-color: var(--couleur-rouge-primaire);
+    }
+
+    h4 {
+        font-family: var(--police-texte);
+        font-weight: var(--graisse-extra-grasse);
     }
 
     p,
