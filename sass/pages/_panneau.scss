@@ -75,6 +75,10 @@
         margin-top: 0;
     }
 
+    p {
+        margin: 0 0 var(--espace-16);
+    }
+
     h2 {
         margin: var(--espace-bloc-titre) 0 var(--espace-titre-bloc);
         padding-bottom: var(--espace-16);
@@ -117,12 +121,32 @@
         break-inside: avoid;
     }
 
+    ul,
+    ol {
+        margin: 0 0 var(--espace-16);
+        padding-left: var(--espace-24);
+    }
+
+    li + li {
+        margin-top: var(--espace-liste);
+    }
+
+    li::marker {
+        color: var(--couleur-rouge-primaire);
+    }
+
     a {
-        color: var(--couleur-bordeaux-fond-secondaire);
+        --couleur-lien: var(--couleur-bordeaux-fond-secondaire);
+        color: var(--couleur-lien);
         text-decoration-thickness: 2px;
+        text-underline-offset: 3px;
+
+        &[style] {
+            color: var(--couleur-lien) !important; // Les liens de l'ancien site ont une couleur écrite dans le HTML.
+        }
 
         &:hover {
-            color: var(--couleur-rouge-primaire);
+            --couleur-lien: var(--couleur-rouge-primaire);
         }
 
         &:focus-visible {
@@ -140,6 +164,7 @@
     [style] {
         font-family: inherit !important;
         font-size: inherit !important;
+        color: inherit !important;
     }
 }
 

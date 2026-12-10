@@ -2476,6 +2476,9 @@ img {
 .texte-page > :first-child {
   margin-top: 0;
 }
+.texte-page p {
+  margin: 0 0 var(--espace-16);
+}
 .texte-page h2 {
   margin: var(--espace-bloc-titre) 0 var(--espace-titre-bloc);
   padding-bottom: var(--espace-16);
@@ -2512,12 +2515,28 @@ img {
 .texte-page li {
   break-inside: avoid;
 }
+.texte-page ul,
+.texte-page ol {
+  margin: 0 0 var(--espace-16);
+  padding-left: var(--espace-24);
+}
+.texte-page li + li {
+  margin-top: var(--espace-liste);
+}
+.texte-page li::marker {
+  color: var(--couleur-rouge-primaire);
+}
 .texte-page a {
-  color: var(--couleur-bordeaux-fond-secondaire);
+  --couleur-lien: var(--couleur-bordeaux-fond-secondaire);
+  color: var(--couleur-lien);
   text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+.texte-page a[style] {
+  color: var(--couleur-lien) !important;
 }
 .texte-page a:hover {
-  color: var(--couleur-rouge-primaire);
+  --couleur-lien: var(--couleur-rouge-primaire);
 }
 .texte-page a:focus-visible {
   outline: var(--epaisseur-focus) solid var(--couleur-focus);
@@ -2530,6 +2549,7 @@ img {
 .texte-page [style] {
   font-family: inherit !important;
   font-size: inherit !important;
+  color: inherit !important;
 }
 
 @media (min-width: 1200px) {
