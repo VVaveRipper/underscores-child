@@ -12,6 +12,7 @@ export class Navigation {
         this.boutonRecherche = element.querySelector('.search-toggle');          // Bouton loupe.
         this.champRecherche = element.querySelector('.recherche__champ');        // Champ du formulaire de recherche.
         this.parentsSousMenu = element.querySelectorAll('.main-navigation .menu-item-has-children'); // Éléments du menu qui ont un sous-menu.
+        this.intitulesBarre = element.querySelectorAll('.header-navigation-right .menu-item-has-children > a'); // Intitulés à sous-menu de la barre desktop.
         this.formatDesktop = window.matchMedia('(min-width: 1200px)');           // Vrai à partir du format desktop (même largeur que $desktop dans le Sass).
         this.dernierBouton = null;                                               // Bouton qui a ouvert le panneau ou la recherche.
 
@@ -29,6 +30,11 @@ export class Navigation {
         this.element.addEventListener('focusout', (evenement) => this.gererSortie(evenement)); // Le focus quitte un élément de l'en-tête.
         document.addEventListener('click', (evenement) => this.gererClicDehors(evenement));   // Clic n'importe où dans la page.
         this.formatDesktop.addEventListener('change', () => this.toutFermer());               // Passage entre mobile et desktop : tout se referme.
+
+        // Barre desktop : cliquer sur l'intitulé n'ouvre pas sa page ; le sous-menu s'ouvre au survol et au clavier.
+        this.intitulesBarre.forEach((lien) => {
+            lien.addEventListener('click', (evenement) => evenement.preventDefault());
+        });
     }
 
     /**
