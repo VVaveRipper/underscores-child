@@ -159,7 +159,10 @@
 
     // Icône devant le lien : un masque qui prend la couleur du lien.
     .lien-telephone::before,
-    a[href^="mailto:"]::before {
+    a[href^="mailto:"]::before,
+    a[href$=".pdf"]::before,
+    a[href$=".xlsx"]::before,
+    a[href$=".docx"]::before {
         content: "";
         display: inline-block;
         width: 1em;
@@ -184,6 +187,22 @@
 
     a[href^="mailto:"] {
         --icone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='4' width='20' height='16' rx='2'/%3E%3Cpath d='m22 7-10 6L2 7'/%3E%3C/svg%3E");
+    }
+
+    a[href$=".pdf"],
+    a[href$=".xlsx"],
+    a[href$=".docx"] {
+        --icone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/%3E%3Cpath d='M14 2v6h6M8 13h8M8 17h5'/%3E%3C/svg%3E");
+    }
+
+    // L'ancien site soulignait le texte important ; souligné, il ressemble à un lien. On le surligne plutôt.
+    u {
+        text-decoration: none;
+        background: linear-gradient(transparent 55%, color-mix(in srgb, var(--couleur-jaune-interactif) 45%, transparent) 55%);
+    }
+
+    span[style*="underline"] {
+        text-decoration: none !important;
     }
 
     img {
