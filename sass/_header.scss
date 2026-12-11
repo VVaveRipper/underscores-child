@@ -100,6 +100,7 @@
 }
 
 .site-header .search-toggle {
+    flex-shrink: 0; // Le bouton garde sa taille, même quand les liens prennent toute la largeur.
     display: flex;
     align-items: center;
     justify-content: center;
@@ -116,6 +117,7 @@
 }
 
 .site-header .search-toggle img {
+    flex-shrink: 0;
     width: 2rem;
     height: 2rem;
 }
@@ -528,7 +530,12 @@ display: none;
     
 }
 
-
+// Entre 1200 et 1365 px, moins d'espace entre le logo et les liens pour que le bouton de recherche tienne.
+@media (min-width: $desktop) and (max-width: 1365px) {
+    .header-contenu {
+        gap: 2rem;
+    }
+}
 
 
 
