@@ -125,6 +125,14 @@ function sppcm_nettoyer_texte( $contenu ) {
 	// Un paragraphe fait seulement d'un texte en gras devient un intertitre.
 	$contenu = preg_replace( '#<p><strong>([^<]+)</strong></p>#', '<p class="texte-page__intertitre"><strong>$1</strong></p>', $contenu );
 
+	// Un numéro de téléphone devient un lien : sur un cellulaire, un toucher lance l'appel.
+	$contenu = preg_replace_callback( '/(1 )?\(?(\d{3})\)?[ -](\d{3})-(\d{4})/', 'sppcm_lien_telephone', $contenu );
+
 	return $contenu;
 }
 add_filter( 'the_content', 'sppcm_nettoyer_texte', 20 );
+
+// Lien tel: d'un numéro trouvé dans le texte : +1, puis les 10 chiffres.
+function sppcm_lien_telephone( $numero ) {
+	return '<a class="lien-telephone" href="tel:+1' . $numero[2] . $numero[3] . $numero[4] . '">' . $numero[0] . '</a>';
+}
