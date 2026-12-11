@@ -390,6 +390,7 @@ img {
 }
 
 .site-header .search-toggle {
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -406,6 +407,7 @@ img {
 }
 
 .site-header .search-toggle img {
+  flex-shrink: 0;
   width: 2rem;
   height: 2rem;
 }
@@ -753,6 +755,11 @@ img {
     height: calc(100% + var(--espace-16));
     background-color: var(--couleur-bordeaux-fonce);
     clip-path: polygon(0 0, 100% 0%, 100% 100%, 50% 90%, 0 100%);
+  }
+}
+@media (min-width: 1200px) and (max-width: 1365px) {
+  .header-contenu {
+    gap: 2rem;
   }
 }
 .site-main {
@@ -2875,3 +2882,5 @@ img {
   --rallonge-entete: calc(var(--espace-avant-pied) + var(--hauteur-pointe-pied));
   padding-bottom: var(--rallonge-entete);
 }
+
+/*# sourceMappingURL=main.css.map */
