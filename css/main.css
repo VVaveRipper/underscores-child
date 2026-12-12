@@ -2211,6 +2211,100 @@ img {
   font-size: var(--taille-paragraphe);
 }
 
+.comite-executif__grille {
+  list-style-type: none;
+  display: flex;
+  flex-direction: column;
+  margin: 10px;
+  padding: 0;
+}
+
+.comite-executif__element {
+  position: relative;
+}
+
+.carte-membre {
+  margin-bottom: 15%;
+}
+
+.carte-membre__texte {
+  background-color: var(--couleur-blanc-fond-principal);
+  padding: 5%;
+}
+
+.carte-membre__photo {
+  clip-path: polygon(33% 0%, 85% 11%, 100% 100%, 0% 100%, 8% 33%);
+  margin-bottom: -10px;
+}
+
+.carte-membre__nom {
+  margin-top: 0;
+}
+
+@media (min-width: 768px) {
+  .carte-membre__texte {
+    background-color: transparent;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    max-width: 60%;
+    justify-content: center;
+    z-index: 2;
+  }
+  .carte-membre {
+    display: flex;
+    justify-content: center;
+    justify-content: space-around;
+  }
+  .carte-membre__photo {
+    width: 35%;
+    clip-path: polygon(43% 0%, 87% 10%, 100% 81%, 51% 100%, 0% 80%, 6% 20%);
+    z-index: 2;
+  }
+  .carte-membre__role {
+    margin: 0;
+    margin-bottom: 20px;
+  }
+  .carte-membre__nom {
+    margin: 0;
+  }
+  .comite-executif__element:nth-child(even) .carte-membre {
+    flex-direction: row-reverse;
+  }
+  .comite-executif__element:nth-child(even) .vec-comiteExecutif-1 {
+    position: absolute;
+    inset: 0;
+    background-color: var(--couleur-blanc-fond-principal);
+    clip-path: polygon(100% 0%, 100% 100%, 0% 84%, 0% 16%);
+    z-index: 1;
+    width: 112%;
+    height: 100%;
+    left: -5%;
+    top: -13%;
+  }
+  .comite-executif__element:nth-child(even) .vec-comiteExecutif-2 {
+    position: absolute;
+    inset: 0;
+    background-color: var(--couleur-jaune-interactif);
+    clip-path: polygon(100% 0%, 100% 100%, 0% 84%, 0% 16%);
+    z-index: 0;
+    width: 112%;
+    height: 110%;
+    left: -5%;
+    top: -18%;
+  }
+}
+@media (min-width: 1200px) {
+  .comite-executif__element:nth-child(even) .vec-comiteExecutif-1 {
+    width: 115%;
+    left: -8%;
+  }
+  .comite-executif__element:nth-child(even) .vec-comiteExecutif-2 {
+    width: 115%;
+    left: -8%;
+  }
+}
 /* Pages intérieures — En-tête de page */
 .entete-page {
   position: relative;
@@ -2875,3 +2969,5 @@ img {
   --rallonge-entete: calc(var(--espace-avant-pied) + var(--hauteur-pointe-pied));
   padding-bottom: var(--rallonge-entete);
 }
+
+/*# sourceMappingURL=main.css.map */
