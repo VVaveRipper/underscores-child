@@ -112,6 +112,9 @@ function sppcm_nettoyer_texte( $contenu ) {
 		return $contenu;
 	}
 
+	// Retire les styles écrits dans le HTML de l'ancien site (police, taille, couleur, soulignement) : le thème s'en occupe.
+	$contenu = preg_replace( '# style="[^"]*"#', '', $contenu );
+
 	// Retire les petites icônes de l'ancien site (PDF, Excel, globe) : elles sont brisées.
 	// Le lien qui ne contenait que l'icône devient vide : la ligne suivante le retire.
 	$contenu = preg_replace( '#<img [^>]*_mini\.png[^>]*>#', '', $contenu );

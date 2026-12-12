@@ -2536,9 +2536,6 @@ img {
   text-decoration-thickness: 2px;
   text-underline-offset: 3px;
 }
-.texte-page a[style] {
-  color: var(--couleur-lien) !important;
-}
 .texte-page a:hover {
   --couleur-lien: var(--couleur-rouge-primaire);
 }
@@ -2582,17 +2579,9 @@ img {
   text-decoration: none;
   background: linear-gradient(transparent 55%, color-mix(in srgb, var(--couleur-jaune-interactif) 45%, transparent) 55%);
 }
-.texte-page span[style*=underline] {
-  text-decoration: none !important;
-}
 .texte-page img {
   max-width: 100%;
   height: auto;
-}
-.texte-page [style] {
-  font-family: inherit !important;
-  font-size: inherit !important;
-  color: inherit !important;
 }
 
 @media (min-width: 1200px) {

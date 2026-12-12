@@ -145,10 +145,6 @@
         text-decoration-thickness: 2px;
         text-underline-offset: 3px;
 
-        &[style] {
-            color: var(--couleur-lien) !important; // Les liens de l'ancien site ont une couleur écrite dans le HTML.
-        }
-
         &:hover {
             --couleur-lien: var(--couleur-rouge-primaire);
         }
@@ -203,20 +199,9 @@
         background: linear-gradient(transparent 55%, color-mix(in srgb, var(--couleur-jaune-interactif) 45%, transparent) 55%);
     }
 
-    span[style*="underline"] {
-        text-decoration: none !important;
-    }
-
     img {
         max-width: 100%;
         height: auto;
-    }
-
-    // Le texte de l'ancien site a des styles écrits dans le HTML, d'où les !important.
-    [style] {
-        font-family: inherit !important;
-        font-size: inherit !important;
-        color: inherit !important;
     }
 }
 
