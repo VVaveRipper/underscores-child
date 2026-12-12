@@ -39,8 +39,14 @@
 }
 
 .document-vedette__etiquette {
+    display: inline-block;
     margin: 0;
+    padding: 2px var(--espace-8);
+    border-radius: var(--rayon-pilule);
+    background-color: var(--couleur-bordeaux-fond-secondaire);
+    color: var(--couleur-contraste);
     font-size: var(--taille-legende);
+    font-weight: var(--graisse-grasse);
 }
 
 .document-vedette__titre {
@@ -104,7 +110,8 @@
     align-items: center;
     gap: var(--espace-16);
     min-height: 48px;
-    padding: var(--espace-8) var(--espace-24);
+    padding: var(--espace-8) var(--espace-16) var(--espace-8) var(--espace-24);
+    border-left: 4px solid var(--couleur-bordeaux-fond-secondaire);
     border-radius: var(--rayon-liste);
     background-color: var(--couleur-surface);
     color: var(--couleur-noir-texte);
@@ -126,8 +133,24 @@
 }
 
 .document-ligne__date {
+    padding: 2px var(--espace-8);
+    border-radius: var(--rayon-pilule);
+    background-color: var(--couleur-creme);
     font-size: var(--taille-legende);
     white-space: nowrap;
+}
+
+// Dans une ligne, l'icône est posée dans un rond crème ; au survol, le rond devient blanc.
+.document-ligne__lien .icone-document {
+    width: 32px;
+    height: 32px;
+    padding: 7px;
+    border-radius: 50%;
+    background-color: var(--couleur-creme);
+}
+
+.document-ligne__lien:hover .icone-document {
+    background-color: var(--couleur-surface);
 }
 
 /* Gabarit Documents — Icône */
