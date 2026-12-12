@@ -1702,6 +1702,8 @@ img {
 }
 
 .section-comite {
+  display: flex;
+  flex-direction: column;
   border: solid black 1px;
   border-radius: 0 25px;
   margin: 6%;
@@ -1728,9 +1730,12 @@ img {
   border-bottom-left-radius: 25px;
   display: flex;
   flex-direction: column;
-  padding-left: 5%;
-  padding-right: 5%;
-  padding-bottom: 2%;
+  flex: 1;
+  padding: var(--espace-16) 5%;
+}
+
+.section-comite-body .carte-comite__mandat {
+  margin-bottom: var(--espace-16);
 }
 
 .section-comite-body button {
@@ -1738,7 +1743,10 @@ img {
   align-items: center;
   justify-content: center;
   gap: var(--espace-8);
-  width: 150px;
+  align-self: flex-end;
+  min-width: 150px;
+  margin-top: auto;
+  white-space: nowrap;
   background-color: var(--couleur-jaune-interactif);
   border-radius: var(--rayon-pilule);
   border: none;
@@ -1746,6 +1754,10 @@ img {
 
 .section-comite-body button::after {
   content: "↓"/"";
+}
+
+.section-comite-body button[aria-expanded=true]::after {
+  content: "↑"/"";
 }
 
 .section-comite-body button:hover {
@@ -1756,18 +1768,13 @@ img {
   background-color: var(--couleur-jaune-appuye);
 }
 
-.section-comite-body div {
-  display: flex;
-  justify-content: right;
-}
-
 .accueil-vie-syndicale-comite-quatre {
   display: none;
 }
 
 @media (min-width: 768px) {
   .accueil-vie-syndicale-comite-quatre {
-    display: block;
+    display: flex;
   }
   .accueil-vie-syndicale-contenu {
     display: flex;
@@ -2773,6 +2780,9 @@ img {
 .carte-comite__mandat.est-replie .carte-comite__points li + li {
   margin-top: 0;
 }
+.carte-comite__mandat.est-replie .carte-comite__points li + li::before {
+  content: " ";
+}
 
 /* Gabarit Vie syndicale — Bouton Afficher plus */
 .carte-comite__bouton {
@@ -2875,3 +2885,5 @@ img {
   --rallonge-entete: calc(var(--espace-avant-pied) + var(--hauteur-pointe-pied));
   padding-bottom: var(--rallonge-entete);
 }
+
+/*# sourceMappingURL=main.css.map */
