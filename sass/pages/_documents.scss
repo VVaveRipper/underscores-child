@@ -29,7 +29,7 @@
 /* Gabarit Documents — Grande carte */
 .document-vedette {
     overflow: hidden;
-    border-radius: var(--rayon-tuile);
+    border-radius: 0 25px; // Coins arrondis en haut à droite et en bas à gauche, comme les autres cartes du site.
 }
 
 .document-vedette__haut {

@@ -2624,7 +2624,7 @@ img {
 /* Gabarit Documents — Grande carte */
 .document-vedette {
   overflow: hidden;
-  border-radius: var(--rayon-tuile);
+  border-radius: 0 25px;
 }
 
 .document-vedette__haut {
@@ -2797,7 +2797,7 @@ img {
   flex-direction: column;
   width: 100%;
   overflow: hidden;
-  border-radius: var(--rayon-tuile);
+  border-radius: 0 25px;
 }
 
 .carte-comite__haut {
