@@ -20,7 +20,7 @@ get_header();
     endwhile;
 
     $requete_actualites = new WP_Query( [
-        'category_name'  => 'nouvelles', // Slug de la catégorie « Nouvelles locales », comme dans la liste de l'accueil.
+        'category_name'  => 'actualite', // Slug de la catégorie « Actualités », comme dans la liste de l'accueil.
         'posts_per_page' => 10,           // Dix articles les plus récents.
         'no_found_rows'  => true,         // Pas de pagination ici : WordPress n'a pas besoin de compter le total.
 ] );

@@ -5,14 +5,14 @@
  * Maquette mobile : Figma, page Design 2.
  * Section : titre, courte description et carrousel horizontal de cartes.
  * Carte : image, titre, puis la date à gauche et le bouton « Voir page » à droite.
- * Les cartes viennent des 10 derniers articles de la catégorie « Nouvelles locales ».
+ * Les cartes viennent des 10 derniers articles de la catégorie « Actualités ».
  *
  * Styles : sass/accueil/_actualites.scss et sass/composants/_cartes.scss
  */
 
 // Prépare la liste des nouvelles à afficher.
 $requete_actualites = new WP_Query( [
-	'category_name'  => 'nouvelles', // Slug de la catégorie « Nouvelles locales » (pas son nom affiché).
+	'category_name'  => 'actualite', // Slug de la catégorie « Actualités » (pas son nom affiché) ; inclut aussi ses sous-catégories.
 	'posts_per_page' => 10,          // 10 cartes au maximum.
 	'no_found_rows'  => true,        // Pas de pagination ici : WordPress n'a pas besoin de compter le total.
 ] );
