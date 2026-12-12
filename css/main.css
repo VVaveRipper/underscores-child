@@ -245,6 +245,10 @@ body {
   background-color: var(--couleur-fond);
 }
 
+body.page {
+  margin-bottom: 0;
+}
+
 h1,
 h2,
 h3 {
