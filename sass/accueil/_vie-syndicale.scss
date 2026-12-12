@@ -22,6 +22,8 @@
 }
 
 .section-comite {
+    display: flex; // Carte en colonne : la zone jaune remplit le bas, même à côté d'une carte dépliée.
+    flex-direction: column;
     border: solid black 1px;
     border-radius: 0 25px; // Coins arrondis en haut à droite et en bas à gauche, comme les cartes des actualités
     margin: 6%;
@@ -48,9 +50,12 @@
     border-bottom-left-radius: 25px;
     display: flex;
     flex-direction: column;
-    padding-left: 5%;
-    padding-right: 5%;
-    padding-bottom: 2%;
+    flex: 1;
+    padding: var(--espace-16) 5%;
+}
+
+.section-comite-body .carte-comite__mandat {
+    margin-bottom: var(--espace-16);
 }
 
 .section-comite-body button {
@@ -58,7 +63,10 @@
     align-items: center;
     justify-content: center;
     gap: var(--espace-8);
-    width: 150px;
+    align-self: flex-end; // Bouton à droite, en bas de la carte.
+    min-width: 150px;
+    margin-top: auto;
+    white-space: nowrap; // « Afficher moins » reste sur une ligne.
     background-color: var(--couleur-jaune-interactif);
     border-radius: var(--rayon-pilule);
     border: none;
@@ -69,17 +77,17 @@
     content: "↓" / "";
 }
 
+// Mandat ouvert : la flèche pointe vers le haut.
+.section-comite-body button[aria-expanded="true"]::after {
+    content: "↑" / "";
+}
+
 .section-comite-body button:hover {
     background-color: var(--couleur-jaune-survol);
 }
 
 .section-comite-body button:active {
     background-color: var(--couleur-jaune-appuye);
-}
-
-.section-comite-body div {
-    display: flex;
-    justify-content: right;
 }
 
 .accueil-vie-syndicale-comite-quatre {
@@ -89,7 +97,7 @@
 
 @media (min-width: rupture.$tablette) {
     .accueil-vie-syndicale-comite-quatre {
-        display: block;
+        display: flex;
     }
 
     .accueil-vie-syndicale-contenu {
