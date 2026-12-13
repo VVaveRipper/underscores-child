@@ -2,27 +2,27 @@
 // Gabarit : template-infolettres.php
 
 #template-infolettres .accueil-infolettres {
-    height: 260vh;
+    // height: 260vh;
     background-color: var(--couleur-rouge-primaire);
-    clip-path: polygon(50% 8%, 100% 10%, 100% 100%, 0% 100%, 0% 10%);
-    margin-top: -225px;
-    padding: 0;
+    clip-path: polygon(50% 0, 100% var(--espace-64), 100% 100%, 0 100%, 0 var(--espace-64));
+    margin-top: -70px;
+    padding: calc(var(--espace-64) + var(--espace-48)) 0 calc(var(--espace-avant-pied) + var(--hauteur-pointe-pied))
 }
 
-#template-infolettres .accueil-infolettres__intro {
+#template-infolettres .entete-page + .onglets {
+    display: none;
+    
+}
+
+#template-infolettres .entete-page__titre {
     position: relative;
-    top: 300px;
+    top: -40px;
 }
 
 // ARTICLE //
 
 #template-infolettres .accueil-infolettres article {
     align-self: stretch;
-}
-
-#template-infolettres #accueil-infolettres-carte-liste {
-    position: relative;
-    top: 400px;
 }
 
 #template-infolettres .accueil-infolettres article:first-of-type {

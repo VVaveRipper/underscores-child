@@ -12,17 +12,21 @@ get_header();
 
 <main id="template-actualites" class="actualites">  
     <?php
-    get_template_part( 'template-parts/accueil/hero' );
-    while ( have_posts() ) :
-        the_post();
-        // the_title( '<h1 class="entry-title">', '</h1>' );
-        // the_content();
-    endwhile;
+	$page_actualites = get_query_var( 'paged' );
+if ( ! $page_actualites ) {
+	$page_actualites = 1;
+}
+ get_template_part( 'template-parts/page/entete' );
+    // while ( have_posts() ) :
+    //     the_post();
+    //     // the_title( '<h1 class="entry-title">', '</h1>' );
+    //     // the_content();
+    // endwhile;
 
     $requete_actualites = new WP_Query( [
         'category_name'  => 'nouvelles', // Slug de la catégorie « Nouvelles locales », comme dans la liste de l'accueil.
         'posts_per_page' => 10,           // Dix articles les plus récents.
-        'no_found_rows'  => true,         // Pas de pagination ici : WordPress n'a pas besoin de compter le total.
+        'paged'          => $page_actualites,      // Page de la pagination, pour que les boutons « Précédent » et « Suivant » fonctionnent.
 ] );
 
 $intro_actualites = sppcm_champs_accueil()['actualites_intro'] ?? ''; // Texte d'intro écrit dans l'admin (page d'accueil, champ actualites_intro) ; vide s'il n'est pas rempli.
@@ -63,6 +67,20 @@ $lien_actualites      = $categorie_actualites ? get_category_link( $categorie_ac
 			<?php endwhile; // Fin de la boucle : on repart au début avec la nouvelle suivante. ?>
 
 		</div><?php // Fin de la rangée de cartes. ?>
+
+				<?php
+$pagination = paginate_links( array(
+	'total'     => $requete_actualites->max_num_pages,
+	'current'   => $page_actualites,
+	'prev_text' => 'Précédent',
+	'next_text' => 'Prochain',
+	'type'      => 'list',
+) );
+?>
+<?php if ( $pagination ) : ?>
+<nav class="pagination" aria-label="Pages des actualités"><?php echo $pagination; ?></nav>
+
+<?php endif; ?>
 		<?php wp_reset_postdata(); // Remet la page dans son état normal après la boucle. ?>
 	<?php else : // Aucune nouvelle trouvée (catégorie vide, renommée ou supprimée) : on affiche l'état d'erreur 404 de la maquette. ?>
 		<div class="accueil-actualites__erreur"><?php // Bloc d'erreur, à la place du carrousel. ?>

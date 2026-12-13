@@ -716,6 +716,12 @@ img {
     transform: translate(-50%, 0);
     transition-delay: 0s;
   }
+  .header-navigation-right > ul > li:last-child:hover > .sub-menu,
+  .header-navigation-right > ul > li:nth-last-child(2):hover > .sub-menu,
+  .header-navigation-right > ul > li:last-child:focus-within > .sub-menu,
+  .header-navigation-right > ul > li:nth-last-child(2):focus-within > .sub-menu {
+    transform: translateY(0);
+  }
   .header-navigation-right > ul > li:last-child > .sub-menu,
   .header-navigation-right > ul > li:nth-last-child(2) > .sub-menu {
     right: calc(var(--espace-16) * -1);
@@ -2218,25 +2224,23 @@ img {
 }
 
 #template-infolettres .accueil-infolettres {
-  height: 260vh;
   background-color: var(--couleur-rouge-primaire);
-  clip-path: polygon(50% 8%, 100% 10%, 100% 100%, 0% 100%, 0% 10%);
-  margin-top: -225px;
-  padding: 0;
+  clip-path: polygon(50% 0, 100% var(--espace-64), 100% 100%, 0 100%, 0 var(--espace-64));
+  margin-top: -70px;
+  padding: calc(var(--espace-64) + var(--espace-48)) 0 calc(var(--espace-avant-pied) + var(--hauteur-pointe-pied));
 }
 
-#template-infolettres .accueil-infolettres__intro {
+#template-infolettres .entete-page + .onglets {
+  display: none;
+}
+
+#template-infolettres .entete-page__titre {
   position: relative;
-  top: 300px;
+  top: -40px;
 }
 
 #template-infolettres .accueil-infolettres article {
   align-self: stretch;
-}
-
-#template-infolettres #accueil-infolettres-carte-liste {
-  position: relative;
-  top: 400px;
 }
 
 #template-infolettres .accueil-infolettres article:first-of-type {
@@ -2258,7 +2262,7 @@ img {
   }
 }
 #template-actualites .accueil-actualites {
-  height: 200vh;
+  padding-bottom: calc(var(--espace-avant-pied) + var(--hauteur-pointe-pied));
   background-color: var(--couleur-rouge-primaire);
 }
 
@@ -2269,9 +2273,13 @@ img {
   cursor: auto;
 }
 
+#template-actualites .entete-page__titre {
+  position: relative;
+  top: -40px;
+}
+
 #template-actualites .accueil-actualites__liste .carte {
   width: 75%;
-  height: 350px;
   justify-content: space-around;
   align-items: baseline;
 }
@@ -2285,7 +2293,6 @@ img {
   text-decoration: none;
   color: black;
   width: auto;
-  height: 420px;
 }
 
 @media (min-width: 768px) {
@@ -2332,8 +2339,6 @@ img {
     }
   }
 }
-
-/*# sourceMappingURL=main.css.map */
 /* Pages intérieures — En-tête de page */
 .entete-page {
   position: relative;
@@ -2998,3 +3003,5 @@ img {
   --rallonge-entete: calc(var(--espace-avant-pied) + var(--hauteur-pointe-pied));
   padding-bottom: var(--rallonge-entete);
 }
+
+/*# sourceMappingURL=main.css.map */

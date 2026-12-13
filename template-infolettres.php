@@ -12,17 +12,22 @@ get_header();
 
 <main id="template-infolettres" class="infolettres">  
 	<?php
-    get_template_part( 'template-parts/accueil/hero' );
-	while ( have_posts() ) :
-		the_post();
-		// the_title( '<h1 class="entry-title">', '</h1>' );
-		// the_content();
-	endwhile;
+	$page_infolettres = get_query_var( 'paged' );
+if ( ! $page_infolettres ) {
+	$page_infolettres = 1;
+}
+ get_template_part( 'template-parts/page/entete' );
+	// while ( have_posts() ) :
+	// 	the_post();
+		
+	// 	// the_title( '<h1 class="entry-title">', '</h1>' );
+	// 	// the_content();
+	// endwhile;
 
     $requete_infolettres = new WP_Query( [
-	'post_type'      => 'infolettre', // Seulement les entrées du type de contenu « Infolettre ».
-	'posts_per_page' => 9,            // Neuf infolettres : les plus récentes, car WordPress trie par date de publication, de la plus récente à la plus ancienne.
-	'no_found_rows'  => true,         // Pas de pagination ici : WordPress n'a pas besoin de compter le total.
+	'post_type'      => 'infolettre',
+	'posts_per_page' => 9,
+	'paged'          => $page_infolettres,
 ] );
 
 $lien_toutes_infolettres = get_post_type_archive_link( 'infolettre' ); // Adresse de la page qui liste toutes les infolettres ; vaut false si l'archive n'est pas activée dans ACF.
@@ -73,6 +78,19 @@ $intro_infolettres       = sppcm_champs_accueil()['infolettres_intro'] ?? ''; //
 		<?php endwhile; // Fin de la boucle. ?>
 			
 		</div>
+		
+		<?php
+$pagination = paginate_links( array(
+	'total'     => $requete_infolettres->max_num_pages,
+	'current'   => $page_infolettres,
+	'prev_text' => 'Précédent',
+	'next_text' => 'Prochain',
+	'type'      => 'list',
+) );
+?>
+<?php if ( $pagination ) : ?>
+<nav class="pagination" aria-label="Pages des infolettres"><?php echo $pagination; ?></nav>
+<?php endif; ?>
 				
 		<?php wp_reset_postdata(); // Remet la page dans son état normal après la boucle. ?>
 	<?php endif; // Fin du « s'il y a au moins une infolettre ». ?>
