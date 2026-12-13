@@ -42,7 +42,9 @@ $lien_actualites      = $categorie_actualites ? get_category_link( $categorie_ac
 
 			<?php while ( $requete_actualites->have_posts() ) : // Début de la boucle : une fois par nouvelle. ?>
 				<?php $requete_actualites->the_post(); // Rend la nouvelle « courante » : the_title() et get_the_date() parlent maintenant d'elle. ?>
+				
 				<article class="carte" ><?php // Une carte = une nouvelle. ?>
+				<a href="<?php the_permalink(); ?>"><span class="screen-reader-text"> : <?php the_title(); ?></span>
 					<?php if ( has_post_thumbnail() ) : // Vérifie si la nouvelle a une image mise en avant. ?>
 						<?php the_post_thumbnail( 'medium', [ 'class' => 'carte__image' ] ); // Si oui, affiche son image en taille moyenne, en haut de la carte. ?>
 					<?php else : // Cas contraire : la nouvelle n'a pas d'image (c'est le cas des nouvelles importées de la FNEEQ). ?>
@@ -51,8 +53,10 @@ $lien_actualites      = $categorie_actualites ? get_category_link( $categorie_ac
 					<h3 class="carte__titre"><?php the_title(); ?></h3><?php // Titre de la nouvelle, sous l'image. ?> 
 					
 						<p class="carte__date"><?php echo esc_html( get_the_date( 'j / n / Y' ) ); ?></p><?php // Date de publication au format de la maquette (ex. 9 / 9 / 2026). ?>
+						<p id="voir-page">Voir page</p>
 						<a class="bouton carte__bouton" href="<?php the_permalink(); ?>">Voir page<span class="screen-reader-text"> : <?php the_title(); ?></span></a><?php // Lien vers la page complète ; le texte caché dit au lecteur d'écran quelle nouvelle il ouvre. ?>
 				
+				</a>
 				</article><?php // Fin de la carte. ?>
 				
 				

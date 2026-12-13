@@ -1,26 +1,53 @@
 @use '../settings/points-de-rupture' as rupture;
 // Gabarit : template-infolettres.php
 
-#template-infolettres .accueil-infolettres{
+#template-infolettres .accueil-infolettres {
     height: 260vh;
-background-color: var(--couleur-rouge-primaire);
-  clip-path: polygon(50% 8%, 100% 10%, 100% 100%, 0% 100%, 0% 10%);
-  margin-top: -340px;
-  padding: 0;
+    background-color: var(--couleur-rouge-primaire);
+    clip-path: polygon(50% 8%, 100% 10%, 100% 100%, 0% 100%, 0% 10%);
+    margin-top: -225px;
+    padding: 0;
+}
+
+#template-infolettres .accueil-infolettres__intro {
+    position: relative;
+    top: 300px;
+}
+
+// ARTICLE //
+
+#template-infolettres .accueil-infolettres article {
+    align-self: stretch;
 }
 
 #template-infolettres #accueil-infolettres-carte-liste {
     position: relative;
-    top: 400px
+    top: 400px;
 }
 
+#template-infolettres .accueil-infolettres article:first-of-type {
+    box-shadow: none
+}
+
+// FORMAT ECRAN // 
+
+@media (min-width: rupture.$tablette) {
+
+    #template-infolettres #accueil-infolettres-carte-liste {
+
+        display: grid;
+        grid-template-columns: auto auto;
+        justify-items: center;
+    }
+
+}
 
 @media (min-width: rupture.$desktop) {
 
-#template-infolettres #accueil-infolettres-carte-liste {
-display: grid;
-grid-template-columns: auto auto auto;
-justify-items: center;
-}
+    #template-infolettres #accueil-infolettres-carte-liste {
+        display: grid;
+        grid-template-columns: auto auto auto;
+        justify-items: center;
+    }
 
 }

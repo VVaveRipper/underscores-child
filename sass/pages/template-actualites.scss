@@ -1,6 +1,6 @@
 @use '../settings/points-de-rupture' as rupture;
 
-#template-actualites .accueil-actualites{
+#template-actualites .accueil-actualites {
     height: 200vh;
     background-color: var(--couleur-rouge-primaire);
 }
@@ -13,6 +13,7 @@
     cursor: auto;
 }
 
+// ARTICLE //
 #template-actualites .accueil-actualites__liste .carte {
     width: 75%;
     height: 350px;
@@ -21,42 +22,79 @@
 }
 
 
+
+#template-actualites .accueil-actualites__liste .carte__bouton {
+    position: relative;
+    left: 68%;
+}
+
+#template-actualites .accueil-actualites__liste .carte a:not(.carte__bouton) {
+    text-decoration: none;
+    color: black;
+    width: auto;
+    height: 420px;
+}
+
+// FORMAT ECRAN //
+
+@media (min-width: rupture.$tablette) {
+
+    //768px
+    #template-actualites .accueil-actualites__liste .carte {
+        width: 40%;
+    }
+
+}
+
 @media (min-width: rupture.$desktop) {
 
+    //1200px
     #template-actualites .accueil-actualites__liste .carte {
         width: 42%;
-        height: 40%;
-
-        display: grid;
+        height: 500px;
+        display: flex;
+        flex-direction: row;
         align-items: start;
         justify-items: end;
 
-        grid-template-areas:
-            "img titre"
-            "date btn";
+
     }
 
-    #template-actualites .accueil-actualites__liste .carte__bouton {
-        text-align: end;
-    }
-
-    #template-actualites .accueil-actualites__liste .carte img {
-        width: 170%;
-        grid-area: img;
+    #template-actualites .accueil-actualites__liste .carte__image {
+        width: 100%;
+        margin-bottom: 12px;
     }
 
     #template-actualites .accueil-actualites__liste .carte__titre {
-        grid-area: titre;
-    }
-
-    #template-actualites .accueil-actualites__liste .carte__date {
-        grid-area: date;
+        text-wrap: auto;
     }
 
     #template-actualites .accueil-actualites__liste .carte__bouton {
-        width: auto;
-        grid-area: btn;
-        text-align: end;
+        display: none;
+    }
+
+    #template-actualites .accueil-actualites__liste .carte:hover {
+        #voir-page {
+            animation-name: slideInUp;
+            animation-duration: 0.55s;
+            animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+            animation-iteration-count: 1;
+            animation-delay: 0.2s;
+            animation-direction: normal;
+            animation-fill-mode: forwards;
+        }
+    }
+
+    @keyframes slideInUp {
+        0% {
+            opacity: 0;
+            transform: translateY(38px);
+        }
+
+        100% {
+            opacity: 1;
+            transform: translateY(0px);
+        }
     }
 
 }

@@ -27,10 +27,16 @@ get_header();
 
 $lien_toutes_infolettres = get_post_type_archive_link( 'infolettre' ); // Adresse de la page qui liste toutes les infolettres ; vaut false si l'archive n'est pas activée dans ACF.
 $intro_infolettres       = sppcm_champs_accueil()['infolettres_intro'] ?? ''; // Texte d'intro écrit dans l'admin (page d'accueil, champ infolettres_intro) ; vide s'il n'est pas rempli.
-
 	?>
 
 <section class="accueil-infolettres" aria-labelledby="accueil-infolettres-titre"><?php // La section ; les lecteurs d'écran l'annoncent avec le titre h2. ?>
+
+<div class="accueil-infolettres__intro">
+	<h2 id="accueil-infolettres-titre" class="accueil-infolettres__titre">Infolettres</h2><?php // Titre de la section. ?>
+	<?php if ( $intro_infolettres ) : // Vérifie que le texte d'intro a été rempli dans l'admin. ?>
+		<p id="accueil-infolettres-texte"><?php echo esc_html( $intro_infolettres ); ?></p><?php // Texte d'intro ; esc_html() neutralise le HTML tapé. ?>
+	<?php endif; // Fin du « si le texte d'intro est rempli ». ?>
+</div>
 
 	<?php if ( $requete_infolettres->have_posts() ) : // Vérifie qu'il y a au moins une infolettre avant d'afficher la carte. ?>
 		
