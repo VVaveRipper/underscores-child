@@ -1084,54 +1084,36 @@ img {
   outline-offset: 2px;
 }
 
-/* Composants — Recherche instantanée */
-.recherche-instantanee {
-  max-height: 22rem;
-  margin: var(--espace-8) 0 0;
-  padding: var(--espace-8) 0;
-  overflow-y: auto;
-  list-style: none;
-  border-radius: 0.25rem;
-  background-color: var(--couleur-blanc-fond-principal);
-  box-shadow: 0 12px 24px color-mix(in srgb, var(--couleur-noir-texte) 35%, transparent);
-}
-
-.recherche-instantanee[hidden] {
-  display: none;
-}
-
-.recherche-instantanee__option {
+.boutons-sources {
   display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: var(--espace-16);
-  padding: var(--espace-8) var(--espace-16);
-  color: var(--couleur-noir-texte);
-  font-size: var(--taille-paragraphe);
-  cursor: pointer;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin: 24px 0;
 }
 
-.recherche-instantanee__option:hover,
-.recherche-instantanee__option[aria-selected=true] {
-  background-color: var(--couleur-jaune-interactif);
+.boutons-sources__bouton {
+  display: inline-block;
+  padding: 10px 24px;
+  border-radius: 999px;
+  background-color: var(--couleur-accent);
+  color: var(--couleur-texte-accent);
+  font-weight: 700;
+  text-decoration: none;
 }
-
-.recherche-instantanee__titre {
-  font-weight: var(--graisse-grasse);
+.boutons-sources__bouton:hover {
+  background-color: var(--couleur-accent-survol);
 }
-
-.recherche-instantanee__type {
-  flex-shrink: 0;
-  font-size: var(--taille-legende);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+.boutons-sources__bouton:active {
+  background-color: var(--couleur-accent-appuye);
 }
-
-.recherche-instantanee__option--tout {
-  margin-top: var(--espace-8);
-  border-top: 1px solid var(--couleur-noir-texte);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
+.boutons-sources__bouton:focus-visible {
+  outline: var(--epaisseur-focus) solid var(--couleur-focus);
+  outline-offset: 2px;
+}
+.boutons-sources__bouton.est-active {
+  background-color: var(--couleur-fond-fonce);
+  color: var(--couleur-contraste);
 }
 
 .accueil-hero {
@@ -2238,7 +2220,7 @@ img {
   }
 }
 #template-actualites .accueil-actualites {
-  height: 200vh;
+  min-height: 200vh; /* Peut grandir avec le panneau de filtres et la pagination. */
   background-color: var(--couleur-rouge-primaire);
 }
 

@@ -1,7 +1,7 @@
 @use '../settings/points-de-rupture' as rupture;
 
 #template-actualites .accueil-actualites{
-    height: 200vh;
+    min-height: 200vh; /* Peut grandir avec le panneau de filtres et la pagination. */
     background-color: var(--couleur-rouge-primaire);
 }
 

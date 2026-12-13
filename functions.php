@@ -80,6 +80,8 @@ function underscores_child_retirer_id_menu_mobile( $id, $item, $args ) {
 }
 add_filter( 'nav_menu_item_id', 'underscores_child_retirer_id_menu_mobile', 10, 3 );
 
+require get_stylesheet_directory() . '/inc/filtres.php'; // Filtres des pages Actualités et Infolettres.
+
 
 /**
  * [ALTERNATIVE — désactivée] Enregistre et charge main.js via l'API classique wp_enqueue_script().

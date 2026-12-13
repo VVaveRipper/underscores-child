@@ -12,14 +12,14 @@
 
 // Prépare la liste des nouvelles à afficher.
 $requete_actualites = new WP_Query( [
-	'category_name'  => 'actualite', // Slug de la catégorie « Actualités » (pas son nom affiché) ; inclut aussi ses sous-catégories.
+	'category_name'  => 'nouvelles', // Slug de la catégorie « Actualités » (pas son nom affiché) ; inclut aussi ses sous-catégories.
 	'posts_per_page' => 10,          // 10 cartes au maximum.
 	'no_found_rows'  => true,        // Pas de pagination ici : WordPress n'a pas besoin de compter le total.
 ] );
 
 $intro_actualites = sppcm_champs_accueil()['actualites_intro'] ?? ''; // Texte d'intro écrit dans l'admin (page d'accueil, champ actualites_intro) ; vide s'il n'est pas rempli.
 
-$categorie_actualites = get_category_by_slug( 'actualite' ); // Catégorie « Actualités », la même que l'item « Actualités » du menu ; trouvée par son slug, qui ne change pas d'une BD à l'autre.
+$categorie_actualites = get_category_by_slug( 'nouvelles' ); // Catégorie « Actualités », la même que l'item « Actualités » du menu ; trouvée par son slug, qui ne change pas d'une BD à l'autre.
 $lien_actualites      = $categorie_actualites ? get_category_link( $categorie_actualites ) : home_url( '/' ); // Adresse de la page des actualités ; l'accueil si la catégorie n'existe pas.
 ?>
 <section class="accueil-actualites" aria-labelledby="accueil-actualites-titre"><?php // La section ; les lecteurs d'écran l'annoncent avec le titre h2. ?>
