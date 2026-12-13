@@ -2925,7 +2925,7 @@ img {
   margin: 0;
   padding: var(--espace-8);
   list-style: none;
-  border-radius: var(--rayon-liste);
+  border-radius: var(--rayon-pilule);
   background-color: var(--couleur-surface);
 }
 .pagination li > .page-numbers {
@@ -2935,7 +2935,7 @@ img {
   min-width: var(--hauteur-bouton);
   min-height: var(--hauteur-bouton);
   padding: 0 var(--espace-16);
-  border-radius: var(--rayon-liste);
+  border-radius: var(--rayon-pilule);
   color: var(--couleur-noir-texte);
   font-size: var(--taille-bouton);
   text-decoration: none;

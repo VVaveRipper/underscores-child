@@ -167,7 +167,7 @@
         margin: 0;
         padding: var(--espace-8);
         list-style: none;
-        border-radius: var(--rayon-liste);
+        border-radius: var(--rayon-pilule); // Forme de pilule, comme les autres boutons du site.
         background-color: var(--couleur-surface);
     }
 
@@ -178,7 +178,7 @@
         min-width: var(--hauteur-bouton);
         min-height: var(--hauteur-bouton);
         padding: 0 var(--espace-16);
-        border-radius: var(--rayon-liste);
+        border-radius: var(--rayon-pilule);
         color: var(--couleur-noir-texte);
         font-size: var(--taille-bouton);
         text-decoration: none;
