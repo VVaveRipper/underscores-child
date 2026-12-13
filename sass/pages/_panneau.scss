@@ -56,6 +56,8 @@
     font-weight: var(--graisse-grasse);
     line-height: var(--interligne-titre);
     color: var(--couleur-titre);
+    padding-bottom: var(--espace-16);
+    border-bottom: 1px solid currentColor; // Même filet que sous les titres des sections de l'accueil.
 }
 
 /* Pages intérieures — Feuille de texte (gabarit Texte) */
@@ -75,24 +77,47 @@
         margin-top: 0;
     }
 
+    p {
+        margin: 0 0 var(--espace-16);
+    }
+
     h2 {
-        margin: var(--espace-bloc-titre) 0 var(--espace-16);
+        margin: var(--espace-bloc-titre) 0 var(--espace-titre-bloc);
+        padding-bottom: var(--espace-16);
+        border-bottom: 1px solid var(--couleur-noir-texte); // Même filet que sous les titres des sections de l'accueil.
         font-family: var(--police-titre);
         font-size: var(--taille-titre-section);
         line-height: var(--interligne-titre);
-        text-decoration: underline;
-        text-decoration-color: var(--couleur-rouge-primaire);
-        text-decoration-thickness: 3px;
-        text-underline-offset: 6px;
         break-after: avoid;
     }
 
-    h3 {
-        margin: var(--espace-24) 0 var(--espace-8);
-        font-family: var(--police-texte);
+    h3,
+    h4,
+    .texte-page__intertitre {
+        margin: var(--espace-32) 0 var(--espace-8);
+        font-family: var(--police-titre);
         font-size: var(--taille-sous-titre);
-        font-weight: var(--graisse-extra-grasse);
+        font-weight: var(--graisse-grasse);
+        line-height: var(--interligne-titre);
+        color: var(--couleur-bordeaux-fond-secondaire);
         break-after: avoid;
+    }
+
+    // Petit trait rouge au-dessus des intertitres.
+    h3::before,
+    .texte-page__intertitre::before {
+        content: "";
+        display: block;
+        width: var(--espace-32);
+        height: 4px;
+        margin-bottom: var(--espace-8);
+        border-radius: var(--rayon-pilule);
+        background-color: var(--couleur-rouge-primaire);
+    }
+
+    h4 {
+        font-family: var(--police-texte);
+        font-weight: var(--graisse-extra-grasse);
     }
 
     p,
@@ -100,12 +125,28 @@
         break-inside: avoid;
     }
 
+    ul,
+    ol {
+        margin: 0 0 var(--espace-16);
+        padding-left: var(--espace-24);
+    }
+
+    li + li {
+        margin-top: var(--espace-liste);
+    }
+
+    li::marker {
+        color: var(--couleur-rouge-primaire);
+    }
+
     a {
-        color: var(--couleur-bordeaux-fond-secondaire);
+        --couleur-lien: var(--couleur-bordeaux-fond-secondaire);
+        color: var(--couleur-lien);
         text-decoration-thickness: 2px;
+        text-underline-offset: 3px;
 
         &:hover {
-            color: var(--couleur-rouge-primaire);
+            --couleur-lien: var(--couleur-rouge-primaire);
         }
 
         &:focus-visible {
@@ -114,15 +155,53 @@
         }
     }
 
+    // Icône devant le lien : un masque qui prend la couleur du lien.
+    .lien-telephone::before,
+    a[href^="mailto:"]::before,
+    a[href$=".pdf"]::before,
+    a[href$=".xlsx"]::before,
+    a[href$=".docx"]::before {
+        content: "";
+        display: inline-block;
+        width: 1em;
+        height: 1em;
+        margin-right: 6px;
+        vertical-align: -0.15em;
+        background-color: currentColor;
+        -webkit-mask: var(--icone) center / contain no-repeat;
+        mask: var(--icone) center / contain no-repeat;
+    }
+
+    .lien-telephone,
+    a[href^="mailto:"] {
+        font-weight: var(--graisse-grasse);
+        text-decoration: none;
+        white-space: nowrap; // L'icône reste sur la même ligne que le numéro ou l'adresse.
+    }
+
+    .lien-telephone {
+        --icone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z'/%3E%3C/svg%3E");
+    }
+
+    a[href^="mailto:"] {
+        --icone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='4' width='20' height='16' rx='2'/%3E%3Cpath d='m22 7-10 6L2 7'/%3E%3C/svg%3E");
+    }
+
+    a[href$=".pdf"],
+    a[href$=".xlsx"],
+    a[href$=".docx"] {
+        --icone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/%3E%3Cpath d='M14 2v6h6M8 13h8M8 17h5'/%3E%3C/svg%3E");
+    }
+
+    // L'ancien site soulignait le texte important ; souligné, il ressemble à un lien. On le surligne plutôt.
+    u {
+        text-decoration: none;
+        background: linear-gradient(transparent 55%, color-mix(in srgb, var(--couleur-jaune-interactif) 45%, transparent) 55%);
+    }
+
     img {
         max-width: 100%;
         height: auto;
-    }
-
-    // Le texte de l'ancien site a des styles écrits dans le HTML, d'où les !important.
-    [style] {
-        font-family: inherit !important;
-        font-size: inherit !important;
     }
 }
 

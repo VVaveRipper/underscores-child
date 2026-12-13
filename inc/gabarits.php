@@ -102,3 +102,40 @@ function sppcm_rediriger_page_parent() {
 	exit;
 }
 add_action( 'template_redirect', 'sppcm_rediriger_page_parent' );
+
+/**
+ * Gabarit Texte : nettoie le texte venu de l'ancien site avant de l'afficher.
+ * Styles : sass/pages/_panneau.scss
+ */
+function sppcm_nettoyer_texte( $contenu ) {
+	if ( ! is_page_template( 'page-templates/texte.php' ) ) {
+		return $contenu;
+	}
+
+	// Retire les styles écrits dans le HTML de l'ancien site (police, taille, couleur, soulignement) : le thème s'en occupe.
+	$contenu = preg_replace( '# style="[^"]*"#', '', $contenu );
+
+	// Retire les petites icônes de l'ancien site (PDF, Excel, globe) : elles sont brisées.
+	// Le lien qui ne contenait que l'icône devient vide : la ligne suivante le retire.
+	$contenu = preg_replace( '#<img [^>]*_mini\.png[^>]*>#', '', $contenu );
+
+	// Retire les liens vides (sans texte) en gardant leur saut de ligne.
+	$contenu = preg_replace( '#<a [^>]*>((\s|&nbsp;|\xc2\xa0|<br\s*/?>)*)</a>#', '$1', $contenu );
+
+	// Retire les paragraphes vides, faits seulement d'espaces ou de sauts de ligne.
+	$contenu = preg_replace( '#<p>(\s|&nbsp;|\xc2\xa0|<br\s*/?>)*</p>#', '', $contenu );
+
+	// Un paragraphe fait seulement d'un texte en gras devient un intertitre.
+	$contenu = preg_replace( '#<p><strong>([^<]+)</strong></p>#', '<p class="texte-page__intertitre"><strong>$1</strong></p>', $contenu );
+
+	// Un numéro de téléphone devient un lien : sur un cellulaire, un toucher lance l'appel.
+	$contenu = preg_replace_callback( '/(1 )?\(?(\d{3})\)?[ -](\d{3})-(\d{4})/', 'sppcm_lien_telephone', $contenu );
+
+	return $contenu;
+}
+add_filter( 'the_content', 'sppcm_nettoyer_texte', 20 );
+
+// Lien tel: d'un numéro trouvé dans le texte : +1, puis les 10 chiffres.
+function sppcm_lien_telephone( $numero ) {
+	return '<a class="lien-telephone" href="tel:+1' . $numero[2] . $numero[3] . $numero[4] . '">' . $numero[0] . '</a>';
+}
