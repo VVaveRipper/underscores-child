@@ -5,21 +5,21 @@
  * Maquette mobile : Figma, page Design 2.
  * Section : titre, courte description et carrousel horizontal de cartes.
  * Carte : image, titre, puis la date à gauche et le bouton « Voir page » à droite.
- * Les cartes viennent des 10 derniers articles de la catégorie « Nouvelles locales ».
+ * Les cartes viennent des 10 derniers articles de la catégorie « Actualités » (slug nouvelles).
  *
  * Styles : sass/accueil/_actualites.scss et sass/composants/_cartes.scss
  */
 
 // Prépare la liste des nouvelles à afficher.
 $requete_actualites = new WP_Query( [
-	'category_name'  => 'nouvelles', // Slug de la catégorie « Nouvelles locales » (pas son nom affiché).
+	'category_name'  => 'nouvelles', // Slug de la catégorie « Actualités » (pas son nom affiché).
 	'posts_per_page' => 10,          // 10 cartes au maximum.
 	'no_found_rows'  => true,        // Pas de pagination ici : WordPress n'a pas besoin de compter le total.
 ] );
 
 $intro_actualites = sppcm_champs_accueil()['actualites_intro'] ?? ''; // Texte d'intro écrit dans l'admin (page d'accueil, champ actualites_intro) ; vide s'il n'est pas rempli.
 
-$categorie_actualites = get_category_by_slug( 'actualite' ); // Catégorie « Actualités », la même que l'item « Actualités » du menu ; trouvée par son slug, qui ne change pas d'une BD à l'autre.
+$categorie_actualites = get_category_by_slug( 'nouvelles' ); // Catégorie « Actualités » (slug nouvelles), la même que l'item « Actualités » du menu ; trouvée par son slug, qui ne change pas d'une BD à l'autre.
 $lien_actualites      = $categorie_actualites ? get_category_link( $categorie_actualites ) : home_url( '/' ); // Adresse de la page des actualités ; l'accueil si la catégorie n'existe pas.
 ?>
 <section class="accueil-actualites" aria-labelledby="accueil-actualites-titre"><?php // La section ; les lecteurs d'écran l'annoncent avec le titre h2. ?>
