@@ -19,7 +19,8 @@
     margin: 0 var(--grille-marge); // Pas de marge en haut ni en bas ; la marge de la grille à gauche et à droite.
 }
 
-.accueil-actualites > p { // Seulement le texte d'intro, enfant direct de la section : les paragraphes des cartes et du message d'erreur gardent leurs propres styles.
+.accueil-actualites>p {
+    // Seulement le texte d'intro, enfant direct de la section : les paragraphes des cartes et du message d'erreur gardent leurs propres styles.
     margin: var(--espace-8) var(--grille-marge) 0; // 8 px sous le titre ; la marge de la grille à gauche et à droite.
     border-bottom: solid black 1px;
     padding-bottom: 16px;
@@ -78,36 +79,36 @@
 // ÉTAT VIDE : ERREUR 404 (maquette « Page erreur 404 », adaptée à la section) //
 
 .accueil-actualites__erreur {
-    display: flex;                                                         // Boîte flexible : le titre, le texte et le bouton s'empilent.
-    flex-direction: column;                                                // Un sous l'autre.
-    align-items: flex-start;                                               // Alignés à gauche, comme le titre de la section ; le bouton garde sa propre largeur.
+    display: flex; // Boîte flexible : le titre, le texte et le bouton s'empilent.
+    flex-direction: column; // Un sous l'autre.
+    align-items: flex-start; // Alignés à gauche, comme le titre de la section ; le bouton garde sa propre largeur.
     margin: var(--espace-titre-bloc) var(--grille-marge) var(--espace-48); // 24 px sous le texte d'intro, 48 px avant le bas de la section ; la marge de la grille à gauche et à droite.
 }
 
 .accueil-actualites__erreur-titre {
-    margin: 0;                              // Aucune marge : l'espace vient du texte en dessous.
-    font-family: var(--police-titre);       // Poppins, comme les titres du site.
+    margin: 0; // Aucune marge : l'espace vient du texte en dessous.
+    font-family: var(--police-titre); // Poppins, comme les titres du site.
     font-size: var(--taille-titre-section); // 24 px en mobile, comme dans la maquette (56 px en desktop, plus bas).
-    font-weight: 700;                       // Gras, comme dans la maquette.
-    line-height: 1.2;                       // Interligne serré : un grand titre sur une seule ligne.
-    text-transform: uppercase;              // « ERREUR 404 : » en majuscules, comme dans la maquette.
+    font-weight: 700; // Gras, comme dans la maquette.
+    line-height: 1.2; // Interligne serré : un grand titre sur une seule ligne.
+    text-transform: uppercase; // « ERREUR 404 : » en majuscules, comme dans la maquette.
 }
 
 .accueil-actualites__erreur-texte {
-    margin: 0 0 var(--espace-24);           // 24 px entre le texte et le bouton.
-    font-size: var(--taille-paragraphe);    // 14 px en mobile, 16 px en desktop (variable du système de design).
+    margin: 0 0 var(--espace-24); // 24 px entre le texte et le bouton.
+    font-size: var(--taille-paragraphe); // 14 px en mobile, 16 px en desktop (variable du système de design).
 }
 
 .accueil-actualites__erreur-bouton {
-    display: inline-flex;                                 // Boîte en ligne : le bouton prend la largeur de son texte.
-    align-items: center;                                  // Centre le texte verticalement.
-    padding: var(--espace-8) var(--espace-16);            // 8 px en haut et en bas, 16 px sur les côtés.
-    border-radius: var(--rayon-pilule);                   // Forme de pilule, comme « Voir plus ».
-    background-color: var(--couleur-jaune-interactif);    // Fond jaune des éléments cliquables.
-    color: var(--couleur-noir-texte);                     // Texte noir.
-    font-size: var(--taille-bouton);                      // 14 px, même taille que les autres boutons.
-    font-weight: 700;                                     // Gras, comme le bouton de la maquette.
-    text-decoration: none;                                // Retire le soulignement du lien.
+    display: inline-flex; // Boîte en ligne : le bouton prend la largeur de son texte.
+    align-items: center; // Centre le texte verticalement.
+    padding: var(--espace-8) var(--espace-16); // 8 px en haut et en bas, 16 px sur les côtés.
+    border-radius: var(--rayon-pilule); // Forme de pilule, comme « Voir plus ».
+    background-color: var(--couleur-jaune-interactif); // Fond jaune des éléments cliquables.
+    color: var(--couleur-noir-texte); // Texte noir.
+    font-size: var(--taille-bouton); // 14 px, même taille que les autres boutons.
+    font-weight: 700; // Gras, comme le bouton de la maquette.
+    text-decoration: none; // Retire le soulignement du lien.
 }
 
 // DECO //

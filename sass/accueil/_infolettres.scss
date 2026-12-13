@@ -6,7 +6,7 @@
 .accueil-infolettres {
     --biais-infolettres: var(--pente-orange); // Le bas de la section monte de la gauche vers la droite, avec la pente commune des lignes orange (_limites-sections.scss).
     background-color: var(--couleur-rouge-primaire);
-    clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--biais-infolettres)), 0 100%); // Bas de la section en biais : plus haut à droite qu'à gauche.
+    clip-path: polygon(0 0, 100% 0, 100% calc(101% - var(--biais-infolettres)), 0 100%); // Bas de la section en biais : plus haut à droite qu'à gauche.
     position: relative; // Repère des formes décoratives, placées en bas de la section.
     margin-top: -1px; // Chevauche la section précédente de 1 px pour cacher la ligne fine que le navigateur dessine entre deux formes en clip-path.
     padding-bottom: calc(var(--biais-infolettres) + var(--espace-64)); // La hauteur suit le contenu : 64 px sous le bouton « Voir plus », en plus de la place du biais.
@@ -70,11 +70,11 @@
     align-self: center;
     flex-direction: column;
     justify-content: start;
-    margin:10px 40px;
+    margin: 10px 40px;
     padding: 20px 30px;
 
 
-    
+
     transition: background-color 300ms; // Seul le fond change en douceur au survol : la tuile garde sa taille.
 }
 
@@ -84,7 +84,7 @@
 }
 
 .accueil-infolettres article:first-of-type {
-   box-shadow: inset 0 0 0 3px black; // Contour noir de 3 px dessiné à l'intérieur de la tuile : il ne l'élargit pas, donc les trois tuiles gardent la même taille.
+    box-shadow: inset 0 0 0 3px black; // Contour noir de 3 px dessiné à l'intérieur de la tuile : il ne l'élargit pas, donc les trois tuiles gardent la même taille.
 }
 
 .accueil-infolettres article li {
@@ -98,15 +98,15 @@
 }
 
 .accueil-infolettres article ul {
-   padding:0 3px;
-   
+    padding: 0 3px;
+
 }
 
 .accueil-infolettres article ul p {
-  text-align: left;
-  margin: 0 0 30px 0;
-  font-weight: bold;
-  
+    text-align: left;
+    margin: 0 0 30px 0;
+    font-weight: bold;
+
 }
 
 .accueil-infolettres__date {
@@ -124,10 +124,10 @@
 }
 
 // Le navigateur range la date, les sujets et « Voir page » dans un lien qu'il crée en tête de la tuile (un lien ne peut pas en contenir un autre).
-.accueil-infolettres__carte > a:first-child {
-    display: flex;          // Ce lien range son contenu en colonne…
+.accueil-infolettres__carte>a:first-child {
+    display: flex; // Ce lien range son contenu en colonne…
     flex-direction: column; // …de haut en bas : date, sujets, « Voir page ».
-    flex-grow: 1;           // Il prend toute la hauteur libre de la tuile.
+    flex-grow: 1; // Il prend toute la hauteur libre de la tuile.
 }
 
 #voir-page {
@@ -144,7 +144,7 @@
     position: absolute; // Posée sur la section, sans prendre de place dans le contenu.
     bottom: 0; // Collée au bas de la section.
     left: 0; // Collée au bord gauche.
-    clip-path: polygon(0 0, 0% 100%, 100% calc(var(--biais-infolettres) / 2)); // Triangle : sa pointe tombe pile sur le haut de la bande jaune ; son bord du haut a le même angle que les autres lignes orange, en miroir.
+    clip-path: polygon(0 0, 0% 100%, 101% calc(var(--biais-infolettres) / 2)); // Triangle : sa pointe tombe pile sur le haut de la bande jaune ; son bord du haut a le même angle que les autres lignes orange, en miroir.
     background-color: var(--couleur-orange-doux);
     width: 50%; // Le triangle couvre la moitié gauche : sur cette largeur, la pente commune lui donne une hauteur visible égale à la pente (80 px en desktop).
     height: calc(var(--biais-infolettres) + 40px); // Hauteur de la boîte : la pente, plus l'épaisseur de la bande jaune (40 px) qui cache le bas du triangle.
@@ -161,14 +161,15 @@
 }
 
 @keyframes slideInUp {
-  0% {
-    opacity: 0;
-    transform: translateY(48px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0px);
-  }
+    0% {
+        opacity: 0;
+        transform: translateY(48px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0px);
+    }
 }
 
 
@@ -188,8 +189,8 @@
     }
 
     .accueil-infolettres p {
-    margin: auto 75px 75px;
-}
+        margin: auto 75px 75px;
+    }
 
     .accueil-infolettres__voir-plus {
         width: 110*1.5px;
@@ -201,13 +202,13 @@
 
     // ARTICLE //
 
-     #accueil-infolettres-carte-liste {
-    flex-direction: row;
-}
+    #accueil-infolettres-carte-liste {
+        flex-direction: row;
+    }
 
     .accueil-infolettres article {
-        flex: 1 1 0;           // Desktop : les trois tuiles se partagent la largeur à parts égales, peu importe la longueur de leur texte.
-        align-self: stretch;   // Desktop : chaque tuile s'étire à la hauteur de la plus haute ; elles sont alignées en haut et en bas.
+        flex: 1 1 0; // Desktop : les trois tuiles se partagent la largeur à parts égales, peu importe la longueur de leur texte.
+        align-self: stretch; // Desktop : chaque tuile s'étire à la hauteur de la plus haute ; elles sont alignées en haut et en bas.
         padding: 30px 75px;
     }
 
@@ -216,20 +217,21 @@
     }
 
     .accueil-infolettres .accueil-infolettres__bouton {
-    display: none;
-}
+        display: none;
+    }
 
-.accueil-infolettres article:hover {
+    .accueil-infolettres article:hover {
+        //pop-up du text "voir page" lorsqu'on hover sur les cartes 
 
-   #voir-page {
-  animation-name: slideInUp;
-  animation-duration: 0.55s;
-  animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
-  animation-iteration-count: 1;
-  animation-delay: 0.2s;
-  animation-direction: normal;
-  animation-fill-mode: forwards;
-}
+        #voir-page {
+            animation-name: slideInUp;
+            animation-duration: 0.55s;
+            animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+            animation-iteration-count: 1;
+            animation-delay: 0.2s;
+            animation-direction: normal;
+            animation-fill-mode: forwards;
+        }
 
-}
+    }
 }

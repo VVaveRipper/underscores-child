@@ -472,12 +472,21 @@ display: none;
             height: calc(var(--espace-8) + 3px);                    // Couvre l'espace entre le lien et le sous-menu : la souris peut descendre sans le fermer.
         }
 
+
         .menu-item-has-children:hover > .sub-menu,
         .menu-item-has-children:focus-within > .sub-menu {
             opacity: 1;                                             // Visible.
             visibility: visible;                                    // Accessible au clavier.
             transform: translate(-50%, 0);                          // Reprend sa place, toujours centré.
             transition-delay: 0s;                                   // À l'ouverture, visibility change tout de suite.
+        }
+
+        > ul > li:last-child > .sub-menu,
+        > ul > li:nth-last-child(2) > .sub-menu {
+            right: calc(var(--espace-16) * -1);                     // Les deux derniers sous-menus s'alignent à droite de leur lien.
+            left: auto;                                             // Annule l'alignement centré : ils ne sortent pas de l'écran.
+            transform: translateY(0);                               // Reprend sa place sans le décalage horizontal.
+
         }
 
         .sub-menu a {

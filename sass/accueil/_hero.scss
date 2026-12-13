@@ -77,7 +77,7 @@
 .vec-hero-1 {
     position: absolute;                                                               // Sort la forme du flux pour la poser par-dessus les photos.
     inset: 0;                                                                         // La forme couvre tout le héro ; clip-path n'en garde qu'une partie.
-    background-color: color-mix(in srgb, var(--couleur-orange-vif) 64%, transparent); // Orange vif à 82 %, comme dans la maquette.
+    background-color: color-mix(in srgb, var(--couleur-orange-vif) 64%, transparent); // Orange vif à 64 %, comme dans la maquette.
     clip-path: polygon(0 34%, 100% 101.6%, 0 101.6%);                          // Mobile : panneau orange sur toute la largeur, sous le texte, avec un bord du haut en pente.
 }
 

@@ -718,6 +718,12 @@ img {
     transform: translate(-50%, 0);
     transition-delay: 0s;
   }
+  .header-navigation-right > ul > li:last-child > .sub-menu,
+  .header-navigation-right > ul > li:nth-last-child(2) > .sub-menu {
+    right: calc(var(--espace-16) * -1);
+    left: auto;
+    transform: translateY(0);
+  }
   .header-navigation-right .sub-menu a {
     padding: var(--espace-8) var(--espace-16);
     border-radius: var(--rayon-liste);
@@ -1498,7 +1504,7 @@ img {
 .accueil-infolettres {
   --biais-infolettres: var(--pente-orange);
   background-color: var(--couleur-rouge-primaire);
-  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--biais-infolettres)), 0 100%);
+  clip-path: polygon(0 0, 100% 0, 100% calc(101% - var(--biais-infolettres)), 0 100%);
   position: relative;
   margin-top: -1px;
   padding-bottom: calc(var(--biais-infolettres) + var(--espace-64));
@@ -1626,7 +1632,7 @@ img {
   position: absolute;
   bottom: 0;
   left: 0;
-  clip-path: polygon(0 0, 0% 100%, 100% calc(var(--biais-infolettres) / 2));
+  clip-path: polygon(0 0, 0% 100%, 101% calc(var(--biais-infolettres) / 2));
   background-color: var(--couleur-orange-doux);
   width: 50%;
   height: calc(var(--biais-infolettres) + 40px);
@@ -2225,6 +2231,123 @@ img {
   font-size: var(--taille-paragraphe);
 }
 
+#template-infolettres .accueil-infolettres {
+  height: 260vh;
+  background-color: var(--couleur-rouge-primaire);
+  clip-path: polygon(50% 8%, 100% 10%, 100% 100%, 0% 100%, 0% 10%);
+  margin-top: -225px;
+  padding: 0;
+}
+
+#template-infolettres .accueil-infolettres__intro {
+  position: relative;
+  top: 300px;
+}
+
+#template-infolettres .accueil-infolettres article {
+  align-self: stretch;
+}
+
+#template-infolettres #accueil-infolettres-carte-liste {
+  position: relative;
+  top: 400px;
+}
+
+#template-infolettres .accueil-infolettres article:first-of-type {
+  box-shadow: none;
+}
+
+@media (min-width: 768px) {
+  #template-infolettres #accueil-infolettres-carte-liste {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-items: center;
+  }
+}
+@media (min-width: 1200px) {
+  #template-infolettres #accueil-infolettres-carte-liste {
+    display: grid;
+    grid-template-columns: auto auto auto;
+    justify-items: center;
+  }
+}
+#template-actualites .accueil-actualites {
+  height: 200vh;
+  background-color: var(--couleur-rouge-primaire);
+}
+
+#template-actualites .accueil-actualites__liste {
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 75px 5px;
+  cursor: auto;
+}
+
+#template-actualites .accueil-actualites__liste .carte {
+  width: 75%;
+  height: 350px;
+  justify-content: space-around;
+  align-items: baseline;
+}
+
+#template-actualites .accueil-actualites__liste .carte__bouton {
+  position: relative;
+  left: 68%;
+}
+
+#template-actualites .accueil-actualites__liste .carte a:not(.carte__bouton) {
+  text-decoration: none;
+  color: black;
+  width: auto;
+  height: 420px;
+}
+
+@media (min-width: 768px) {
+  #template-actualites .accueil-actualites__liste .carte {
+    width: 40%;
+  }
+}
+@media (min-width: 1200px) {
+  #template-actualites .accueil-actualites__liste .carte {
+    width: 42%;
+    height: 500px;
+    display: flex;
+    flex-direction: row;
+    align-items: start;
+    justify-items: end;
+  }
+  #template-actualites .accueil-actualites__liste .carte__image {
+    width: 100%;
+    margin-bottom: 12px;
+  }
+  #template-actualites .accueil-actualites__liste .carte__titre {
+    text-wrap: auto;
+  }
+  #template-actualites .accueil-actualites__liste .carte__bouton {
+    display: none;
+  }
+  #template-actualites .accueil-actualites__liste .carte:hover #voir-page {
+    animation-name: slideInUp;
+    animation-duration: 0.55s;
+    animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+    animation-iteration-count: 1;
+    animation-delay: 0.2s;
+    animation-direction: normal;
+    animation-fill-mode: forwards;
+  }
+  @keyframes slideInUp {
+    0% {
+      opacity: 0;
+      transform: translateY(38px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0px);
+    }
+  }
+}
+
+/*# sourceMappingURL=main.css.map */
 /* Pages intérieures — En-tête de page */
 .entete-page {
   position: relative;
