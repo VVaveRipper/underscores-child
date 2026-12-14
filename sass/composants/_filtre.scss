@@ -1,0 +1,72 @@
+// Composants · Filtre de la page Actualités : mot et année.
+// Gabarit : template-parts/filtres/filtre-actualites.php
+
+.filtre {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--espace-16);
+    margin: 0 0 var(--espace-48);
+}
+
+// Sans script, le panneau reste ouvert : le bouton « Filtrer » ne sert pas.
+.filtre__bouton {
+    display: none;
+}
+
+.filtre__panneau {
+    display: contents;
+}
+
+// La source se choisit déjà avec les boutons SPPCM, FNEEQ et CSN.
+.filtre fieldset.filtre__groupe {
+    display: none;
+}
+
+.filtre__groupe {
+    display: flex;
+    align-items: center;
+    gap: var(--espace-8);
+    color: var(--couleur-blanc-fond-principal);
+    font-weight: 700;
+}
+
+.filtre__mot,
+.filtre__liste {
+    min-height: var(--hauteur-bouton);
+    padding: 0 var(--espace-16);
+    border: 0;
+    border-radius: var(--rayon-pilule);
+    background-color: var(--couleur-surface);
+    font: inherit;
+}
+
+.filtre__mot {
+    min-width: 16rem;
+}
+
+.filtre__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--espace-16);
+}
+
+.filtre__appliquer {
+    min-height: var(--hauteur-bouton);
+    padding: 0 var(--espace-24);
+    border: 0;
+    border-radius: var(--rayon-pilule);
+    background-color: var(--couleur-accent);
+    color: var(--couleur-texte-accent);
+    font-weight: 700;
+    cursor: pointer;
+
+    &:hover {
+        background-color: var(--couleur-accent-survol);
+    }
+}
+
+.filtre__effacer {
+    color: var(--couleur-blanc-fond-principal);
+}

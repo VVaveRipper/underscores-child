@@ -36,7 +36,9 @@
 
 @use "composants/boutons";
 @use "composants/cartes";
-@use "composants/boutons-sources"; // Boutons SPPCM, FNEEQ, CSN de la page Actualités.@use "composants/recherche-instantanee"; // Suggestions sous le champ de recherche du header.
+@use "composants/boutons-sources"; // Boutons SPPCM, FNEEQ, CSN de la page Actualités.
+@use "composants/filtre"; // Filtre de la page Actualités : mot et année.
+@use "composants/recherche-instantanee"; // Suggestions sous le champ de recherche du header.
 
 @use "accueil/hero";
 @use "accueil/actualites";
