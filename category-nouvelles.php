@@ -58,7 +58,7 @@ $lien_actualites  = get_category_link( get_queried_object() ); // Adresse de bas
 			?>
 		<?php else : // Aucune nouvelle ne correspond aux choix du filtre. ?>
 			<div class="accueil-actualites__erreur"><?php // Bloc d'erreur, à la place des cartes. ?>
-				<p class="accueil-actualites__erreur-titre">Erreur 404&nbsp;:</p><?php // Grand titre de la maquette. ?>
+				<p class="accueil-actualites__erreur-titre">Aucun résultat</p><?php // Titre quand le filtre ne trouve rien. ?>
 				<p class="accueil-actualites__erreur-texte">Aucune actualité ne correspond à votre recherche.</p><?php // Explique pourquoi la liste est vide. ?>
 				<a class="bouton accueil-actualites__erreur-bouton" href="<?php echo esc_url( $lien_actualites ); ?>">Voir toutes les actualités</a><?php // Retire tous les filtres. ?>
 			</div><?php // Fin du bloc d'erreur. ?>
