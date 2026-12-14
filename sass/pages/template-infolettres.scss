@@ -1,0 +1,53 @@
+@use '../settings/points-de-rupture' as rupture;
+// Gabarit : template-infolettres.php
+
+#template-infolettres .accueil-infolettres {
+    // height: 260vh;
+    background-color: var(--couleur-rouge-primaire);
+    clip-path: polygon(50% 0, 100% var(--espace-64), 100% 100%, 0 100%, 0 var(--espace-64));
+    margin-top: -70px;
+    padding: calc(var(--espace-64) + var(--espace-48)) 0 calc(var(--espace-avant-pied) + var(--hauteur-pointe-pied))
+}
+
+#template-infolettres .entete-page + .onglets {
+    display: none;
+    
+}
+
+#template-infolettres .entete-page__titre {
+    position: relative;
+    top: -40px;
+}
+
+// ARTICLE //
+
+#template-infolettres .accueil-infolettres article {
+    align-self: stretch;
+}
+
+#template-infolettres .accueil-infolettres article:first-of-type {
+    box-shadow: none
+}
+
+// FORMAT ECRAN // 
+
+@media (min-width: rupture.$tablette) {
+
+    #template-infolettres #accueil-infolettres-carte-liste {
+
+        display: grid;
+        grid-template-columns: auto auto;
+        justify-items: center;
+    }
+
+}
+
+@media (min-width: rupture.$desktop) {
+
+    #template-infolettres #accueil-infolettres-carte-liste {
+        display: grid;
+        grid-template-columns: auto auto auto;
+        justify-items: center;
+    }
+
+}

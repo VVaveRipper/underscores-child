@@ -1,0 +1,39 @@
+// Composants · Boutons de source (SPPCM, FNEEQ, CSN) de la page Actualités.
+// Gabarit : template-parts/filtres/boutons-sources.php
+
+.boutons-sources {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin: 24px 0;
+}
+
+.boutons-sources__bouton {
+    display: inline-block;
+    padding: 10px 24px;
+    border-radius: 999px;
+    background-color: var(--couleur-accent);
+    color: var(--couleur-texte-accent);
+    font-weight: 700;
+    text-decoration: none;
+
+    &:hover {
+        background-color: var(--couleur-accent-survol);
+    }
+
+    &:active {
+        background-color: var(--couleur-accent-appuye);
+    }
+
+    &:focus-visible {
+        outline: var(--epaisseur-focus) solid var(--couleur-focus);
+        outline-offset: 2px;
+    }
+
+    // Source choisie : bouton foncé.
+    &.est-active {
+        background-color: var(--couleur-fond-fonce);
+        color: var(--couleur-contraste);
+    }
+}
