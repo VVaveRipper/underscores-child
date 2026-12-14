@@ -21,6 +21,11 @@ $intro_actualites = sppcm_champs_accueil()['actualites_intro'] ?? ''; // Texte d
 
 $categorie_actualites = get_category_by_slug( 'nouvelles' ); // Catégorie « Actualités » (slug nouvelles), la même que l'item « Actualités » du menu ; trouvée par son slug, qui ne change pas d'une BD à l'autre.
 $lien_actualites      = $categorie_actualites ? get_category_link( $categorie_actualites ) : home_url( '/' ); // Adresse de la page des actualités ; l'accueil si la catégorie n'existe pas.
+
+$pages_actualites = get_pages( [ 'meta_key' => '_wp_page_template', 'meta_value' => 'template-actualites.php' ] ); // Pages qui utilisent le gabarit Actualités.
+if ( $pages_actualites ) {
+	$lien_actualites = get_permalink( $pages_actualites[0] ); // Le bouton mène à cette page plutôt qu'à la liste de la catégorie.
+}
 ?>
 <section class="accueil-actualites" aria-labelledby="accueil-actualites-titre"><?php // La section ; les lecteurs d'écran l'annoncent avec le titre h2. ?>
 	<h2 id="accueil-actualites-titre" class="accueil-actualites__titre">Actualités</h2><?php // Titre de la section. ?>
