@@ -23,15 +23,15 @@ if ( ! $page_actualites ) {
     //     // the_content();
     // endwhile;
 
-    $requete_actualites = new WP_Query( [
-        'category_name'  => 'nouvelles', // Slug de la catégorie « Nouvelles locales », comme dans la liste de l'accueil.
+    $requete_actualites = new WP_Query( array_merge( [
+        'category_name'  => 'nouvelles', // Slug de la catégorie « Actualités », comme dans la liste de l'accueil.
         'posts_per_page' => 10,           // Dix articles les plus récents.
         'paged'          => $page_actualites,      // Page de la pagination, pour que les boutons « Précédent » et « Suivant » fonctionnent.
-] );
+    ], sppcm_arguments_du_filtre() ) ); // Ajoute les choix du filtre lus dans l'adresse (source, année, mot).
 
 $intro_actualites = sppcm_champs_accueil()['actualites_intro'] ?? ''; // Texte d'intro écrit dans l'admin (page d'accueil, champ actualites_intro) ; vide s'il n'est pas rempli.
 
-$categorie_actualites = get_category_by_slug( 'actualite' ); // Catégorie « Actualités », la même que l'item « Actualités » du menu ; trouvée par son slug, qui ne change pas d'une BD à l'autre.
+$categorie_actualites = get_category_by_slug( 'nouvelles' ); // Catégorie « Actualités », la même que l'item « Actualités » du menu ; trouvée par son slug, qui ne change pas d'une BD à l'autre.
 $lien_actualites      = $categorie_actualites ? get_category_link( $categorie_actualites ) : home_url( '/' ); // Adresse de la page des actualités ; l'accueil si la catégorie n'existe pas.
 ?>
 
@@ -40,6 +40,9 @@ $lien_actualites      = $categorie_actualites ? get_category_link( $categorie_ac
 	<?php if ( $intro_actualites ) : // Vérifie que le texte d'intro a été rempli dans l'admin. ?>
 		<p><?php echo esc_html( $intro_actualites ); ?></p><?php // Texte d'intro ; esc_html() neutralise le HTML tapé. ?>
 	<?php endif; // Fin du « si le texte d'intro est rempli ». ?>
+
+	<?php get_template_part( 'template-parts/filtres/boutons-sources' ); // Trois boutons : SPPCM, FNEEQ, CSN. ?>
+
 	
 	<?php if ( $requete_actualites->have_posts() ) : // Vérifie qu'il y a au moins une nouvelle avant d'afficher les cartes. ?>
 		<div class="accueil-actualites__liste"><?php // Rangée de cartes ; le JavaScript Carrousel la fera défiler. ?>

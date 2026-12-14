@@ -80,6 +80,8 @@ function underscores_child_retirer_id_menu_mobile( $id, $item, $args ) {
 }
 add_filter( 'nav_menu_item_id', 'underscores_child_retirer_id_menu_mobile', 10, 3 );
 
+require get_stylesheet_directory() . '/inc/filtres.php'; // Filtres des pages Actualités et Infolettres.
+
 
 require get_stylesheet_directory() . '/inc/gabarits.php'; // Fonctions des gabarits des pages intérieures : extrait des pages, rubriques et onglets.
 require get_stylesheet_directory() . '/inc/gabarits-documents.php'; // Fonctions du gabarit Documents : documents d'une page, adresse, date, validation.
