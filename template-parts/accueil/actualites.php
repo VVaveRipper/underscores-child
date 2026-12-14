@@ -39,6 +39,7 @@ if ( $pages_actualites ) {
 			<?php while ( $requete_actualites->have_posts() ) : // Début de la boucle : une fois par nouvelle. ?>
 				<?php $requete_actualites->the_post(); // Rend la nouvelle « courante » : the_title() et get_the_date() parlent maintenant d'elle. ?>
 				<article class="carte" ><?php // Une carte = une nouvelle. ?>
+					<span class="carte__source"><?php echo esc_html( sppcm_source_de_l_actualite( get_the_ID() ) ); ?></span><?php // Filigrane : d'où vient l'actualité. ?>
 					<?php if ( has_post_thumbnail() ) : // Vérifie si la nouvelle a une image mise en avant. ?>
 						<?php the_post_thumbnail( 'medium', [ 'class' => 'carte__image' ] ); // Si oui, affiche son image en taille moyenne, en haut de la carte. ?>
 					<?php else : // Cas contraire : la nouvelle n'a pas d'image (c'est le cas des nouvelles importées de la FNEEQ). ?>
