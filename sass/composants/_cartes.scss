@@ -93,3 +93,22 @@
     outline: var(--epaisseur-focus) solid var(--couleur-focus); // Contour visible pour montrer où on est.
     outline-offset: 2px; // Décale ce contour de 2 px autour du bouton.
 }
+
+// Filigrane de la source (SPPCM, FNEEQ, CSN ou le média), en haut à gauche de l'image.
+.carte {
+    position: relative;
+}
+
+.carte__source {
+    position: absolute;
+    top: var(--espace-24);
+    left: var(--espace-24);
+    z-index: 1;
+    padding: 0.25rem var(--espace-8);
+    border-radius: var(--rayon-pilule);
+    background-color: var(--couleur-fond-fonce);
+    color: var(--couleur-contraste);
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1.4;
+}

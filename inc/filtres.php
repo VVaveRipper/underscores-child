@@ -115,6 +115,20 @@ function sppcm_source_a_des_actualites( $cle ) {
 	return $requete->have_posts();
 }
 
+// Nom de la source d'une actualité, affiché sur sa carte : SPPCM, FNEEQ, CSN ou le site du média d'origine.
+function sppcm_source_de_l_actualite( $id ) {
+	$adresse = get_post_meta( $id, 'feedzy_item_url', true );
+	if ( ! $adresse ) {
+		return 'SPPCM'; // Pas d'adresse d'origine : écrit au SPPCM.
+	}
+	foreach ( sppcm_sources_actualites() as $source ) {
+		if ( $source['domaine'] && preg_match( '#^https?://(www\.)?' . $source['domaine'] . '#', $adresse ) ) {
+			return $source['nom'];
+		}
+	}
+	return preg_replace( '/^www\./', '', wp_parse_url( $adresse, PHP_URL_HOST ) ); // Un média : son nom de domaine (ex. ledevoir.com).
+}
+
 // Les années qui ont au moins un article, de la plus récente à la plus ancienne.
 function sppcm_annees_des_articles( $args ) {
 	$articles = get_posts( array_merge( $args, array( 'posts_per_page' => -1 ) ) );
