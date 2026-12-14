@@ -3,11 +3,11 @@
  * Filtre de la page Actualités : lit les choix dans l'adresse
  * (?mot=…&source=…&annee=…) et filtre la requête avant l'affichage.
  *
- * La source d'une actualité n'est pas une catégorie : elle se déduit du champ personnalisé
- * feedzy_item_url, l'adresse d'origine que Feedzy garde pour chaque article importé.
- * - adresse de fneeq.qc.ca → FNEEQ ;
- * - adresse de csn.qc.ca   → CSN ;
- * - pas de champ           → SPPCM (article écrit à la main).
+ * La source d'une actualité n'est pas une catégorie : elle se déduit du fil RSS d'où Feedzy
+ * l'a importée (champ feedzy_job, puis l'adresse du fil de cette importation).
+ * - fil de fneeq.qc.ca → FNEEQ ;
+ * - fil de csn.qc.ca   → CSN ;
+ * - pas d'importation  → SPPCM (article écrit à la main).
  *
  * Gabarit : category-nouvelles.php — Boutons et formulaire : template-parts/filtres/
  */
@@ -34,33 +34,41 @@ function sppcm_choix_du_filtre( $nom ) {
 	return sanitize_text_field( wp_unslash( $_GET[ $nom ] ) );
 }
 
+// Les importations Feedzy dont le fil RSS vient du domaine de la source (ex. fneeq.qc.ca).
+function sppcm_importations_de_la_source( $domaine ) {
+	$importations = get_posts( array( 'post_type' => 'feedzy_imports', 'posts_per_page' => -1, 'fields' => 'ids' ) );
+	$trouvees     = array();
+	foreach ( $importations as $importation ) {
+		if ( preg_match( '#^https?://(www\.)?' . $domaine . '#', get_post_meta( $importation, 'source', true ) ) ) {
+			$trouvees[] = $importation;
+		}
+	}
+	return $trouvees;
+}
+
+// Condition de requête d'une source : SPPCM = articles écrits au site ; FNEEQ ou CSN = articles importés de son fil RSS.
+function sppcm_condition_de_la_source( $cle ) {
+	$source = sppcm_sources_actualites()[ $cle ];
+	if ( '' === $source['domaine'] ) {
+		return array( 'key' => 'feedzy_job', 'compare' => 'NOT EXISTS' );
+	}
+	$importations = sppcm_importations_de_la_source( $source['domaine'] );
+	return array(
+		'key'     => 'feedzy_job',
+		'value'   => $importations ? $importations : array( 0 ), // Aucun fil pour cette source : aucun article.
+		'compare' => 'IN',
+	);
+}
+
 // Traduit les choix de l'adresse (?source=…&annee=…&mot=…) en arguments de requête.
 // Sert à la requête principale de l'archive et au WP_Query du gabarit de page Actualités.
 function sppcm_arguments_du_filtre() {
 	$arguments = array();
-	$sources   = sppcm_sources_actualites();
 
 	// Source : seulement une des trois clés connues ; toute autre valeur dans l'adresse est ignorée.
 	$source = sppcm_choix_du_filtre( 'source' );
-	if ( isset( $sources[ $source ] ) ) {
-		if ( '' === $sources[ $source ]['domaine'] ) {
-			// SPPCM : les articles sans adresse d'origine Feedzy.
-			$arguments['meta_query'] = array(
-				array(
-					'key'     => 'feedzy_item_url',
-					'compare' => 'NOT EXISTS',
-				),
-			);
-		} else {
-			// FNEEQ ou CSN : l'adresse d'origine commence par ce domaine (avec ou sans « www. »).
-			$arguments['meta_query'] = array(
-				array(
-					'key'     => 'feedzy_item_url',
-					'value'   => '^https?://(www\.)?' . $sources[ $source ]['domaine'],
-					'compare' => 'REGEXP',
-				),
-			);
-		}
+	if ( isset( sppcm_sources_actualites()[ $source ] ) ) {
+		$arguments['meta_query'] = array( sppcm_condition_de_la_source( $source ) );
 	}
 
 	$annee = absint( sppcm_choix_du_filtre( 'annee' ) );
@@ -98,35 +106,29 @@ add_action( 'pre_get_posts', 'sppcm_filtrer_archives' );
 
 // Vrai si la source (sppcm, fneeq ou csn) a au moins une actualité ; sert à cacher un bouton qui mènerait à une liste vide.
 function sppcm_source_a_des_actualites( $cle ) {
-	$source = sppcm_sources_actualites()[ $cle ];
-	if ( '' === $source['domaine'] ) {
-		$condition = array( 'key' => 'feedzy_item_url', 'compare' => 'NOT EXISTS' );
-	} else {
-		$condition = array( 'key' => 'feedzy_item_url', 'value' => '^https?://(www\.)?' . $source['domaine'], 'compare' => 'REGEXP' );
-	}
-
 	$requete = new WP_Query( array(
 		'category_name'  => sppcm_slug_actualites(),
 		'posts_per_page' => 1,
 		'fields'         => 'ids',
 		'no_found_rows'  => true,
-		'meta_query'     => array( $condition ),
+		'meta_query'     => array( sppcm_condition_de_la_source( $cle ) ),
 	) );
 	return $requete->have_posts();
 }
 
-// Nom de la source d'une actualité, affiché sur sa carte : SPPCM, FNEEQ, CSN ou le site du média d'origine.
+// Nom de la source d'une actualité, affiché sur sa carte : le fil RSS d'où elle vient (FNEEQ, CSN), ou SPPCM si elle a été écrite au site.
 function sppcm_source_de_l_actualite( $id ) {
-	$adresse = get_post_meta( $id, 'feedzy_item_url', true );
-	if ( ! $adresse ) {
-		return 'SPPCM'; // Pas d'adresse d'origine : écrit au SPPCM.
+	$importation = get_post_meta( $id, 'feedzy_job', true );
+	if ( ! $importation ) {
+		return 'SPPCM';
 	}
+	$fil = get_post_meta( $importation, 'source', true ); // Adresse du fil RSS de cette importation.
 	foreach ( sppcm_sources_actualites() as $source ) {
-		if ( $source['domaine'] && preg_match( '#^https?://(www\.)?' . $source['domaine'] . '#', $adresse ) ) {
+		if ( $source['domaine'] && preg_match( '#^https?://(www\.)?' . $source['domaine'] . '#', $fil ) ) {
 			return $source['nom'];
 		}
 	}
-	return preg_replace( '/^www\./', '', wp_parse_url( $adresse, PHP_URL_HOST ) ); // Un média : son nom de domaine (ex. ledevoir.com).
+	return 'Fil RSS';
 }
 
 // Les années qui ont au moins un article, de la plus récente à la plus ancienne.
