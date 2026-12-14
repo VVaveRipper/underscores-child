@@ -69,6 +69,12 @@
     );
 }
 
+// La bande orange dépasse la section sur les côtés (inset négatif) : on la coupe à gauche et à droite,
+// sinon toute la page défile vers la droite et montre une bande blanche.
+.accueil-conditions-travail {
+    overflow-x: clip;
+}
+
 .vec-CondTrav-1 {
     position: absolute;
     inset: -18%;
