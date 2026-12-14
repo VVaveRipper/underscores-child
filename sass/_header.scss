@@ -481,6 +481,13 @@ display: none;
             transition-delay: 0s;                                   // À l'ouverture, visibility change tout de suite.
         }
 
+        > ul > li:last-child:hover > .sub-menu,
+        > ul > li:nth-last-child(2):hover > .sub-menu,
+        > ul > li:last-child:focus-within > .sub-menu,
+        > ul > li:nth-last-child(2):focus-within > .sub-menu {
+            transform: translateY(0);
+        }
+
         > ul > li:last-child > .sub-menu,
         > ul > li:nth-last-child(2) > .sub-menu {
             right: calc(var(--espace-16) * -1);                     // Les deux derniers sous-menus s'alignent à droite de leur lien.

@@ -245,10 +245,6 @@ body {
   background-color: var(--couleur-fond);
 }
 
-body.page {
-  margin-bottom: 0;
-}
-
 h1,
 h2,
 h3 {
@@ -394,7 +390,6 @@ img {
 }
 
 .site-header .search-toggle {
-  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -411,7 +406,6 @@ img {
 }
 
 .site-header .search-toggle img {
-  flex-shrink: 0;
   width: 2rem;
   height: 2rem;
 }
@@ -722,6 +716,12 @@ img {
     transform: translate(-50%, 0);
     transition-delay: 0s;
   }
+  .header-navigation-right > ul > li:last-child:hover > .sub-menu,
+  .header-navigation-right > ul > li:nth-last-child(2):hover > .sub-menu,
+  .header-navigation-right > ul > li:last-child:focus-within > .sub-menu,
+  .header-navigation-right > ul > li:nth-last-child(2):focus-within > .sub-menu {
+    transform: translateY(0);
+  }
   .header-navigation-right > ul > li:last-child > .sub-menu,
   .header-navigation-right > ul > li:nth-last-child(2) > .sub-menu {
     right: calc(var(--espace-16) * -1);
@@ -765,11 +765,6 @@ img {
     height: calc(100% + var(--espace-16));
     background-color: var(--couleur-bordeaux-fonce);
     clip-path: polygon(0 0, 100% 0%, 100% 100%, 50% 90%, 0 100%);
-  }
-}
-@media (min-width: 1200px) and (max-width: 1365px) {
-  .header-contenu {
-    gap: 2rem;
   }
 }
 .site-main {
@@ -1719,8 +1714,6 @@ img {
 }
 
 .section-comite {
-  display: flex;
-  flex-direction: column;
   border: solid black 1px;
   border-radius: 0 25px;
   margin: 6%;
@@ -1747,12 +1740,9 @@ img {
   border-bottom-left-radius: 25px;
   display: flex;
   flex-direction: column;
-  flex: 1;
-  padding: var(--espace-16) 5%;
-}
-
-.section-comite-body .carte-comite__mandat {
-  margin-bottom: var(--espace-16);
+  padding-left: 5%;
+  padding-right: 5%;
+  padding-bottom: 2%;
 }
 
 .section-comite-body button {
@@ -1760,10 +1750,7 @@ img {
   align-items: center;
   justify-content: center;
   gap: var(--espace-8);
-  align-self: flex-end;
-  min-width: 150px;
-  margin-top: auto;
-  white-space: nowrap;
+  width: 150px;
   background-color: var(--couleur-jaune-interactif);
   border-radius: var(--rayon-pilule);
   border: none;
@@ -1771,10 +1758,6 @@ img {
 
 .section-comite-body button::after {
   content: "↓"/"";
-}
-
-.section-comite-body button[aria-expanded=true]::after {
-  content: "↑"/"";
 }
 
 .section-comite-body button:hover {
@@ -1785,13 +1768,18 @@ img {
   background-color: var(--couleur-jaune-appuye);
 }
 
+.section-comite-body div {
+  display: flex;
+  justify-content: right;
+}
+
 .accueil-vie-syndicale-comite-quatre {
   display: none;
 }
 
 @media (min-width: 768px) {
   .accueil-vie-syndicale-comite-quatre {
-    display: flex;
+    display: block;
   }
   .accueil-vie-syndicale-contenu {
     display: flex;
@@ -2236,25 +2224,23 @@ img {
 }
 
 #template-infolettres .accueil-infolettres {
-  height: 260vh;
   background-color: var(--couleur-rouge-primaire);
-  clip-path: polygon(50% 8%, 100% 10%, 100% 100%, 0% 100%, 0% 10%);
-  margin-top: -225px;
-  padding: 0;
+  clip-path: polygon(50% 0, 100% var(--espace-64), 100% 100%, 0 100%, 0 var(--espace-64));
+  margin-top: -70px;
+  padding: calc(var(--espace-64) + var(--espace-48)) 0 calc(var(--espace-avant-pied) + var(--hauteur-pointe-pied));
 }
 
-#template-infolettres .accueil-infolettres__intro {
+#template-infolettres .entete-page + .onglets {
+  display: none;
+}
+
+#template-infolettres .entete-page__titre {
   position: relative;
-  top: 300px;
+  top: -40px;
 }
 
 #template-infolettres .accueil-infolettres article {
   align-self: stretch;
-}
-
-#template-infolettres #accueil-infolettres-carte-liste {
-  position: relative;
-  top: 400px;
 }
 
 #template-infolettres .accueil-infolettres article:first-of-type {
@@ -2276,7 +2262,7 @@ img {
   }
 }
 #template-actualites .accueil-actualites {
-  height: 200vh;
+  padding-bottom: calc(var(--espace-avant-pied) + var(--hauteur-pointe-pied));
   background-color: var(--couleur-rouge-primaire);
 }
 
@@ -2287,9 +2273,13 @@ img {
   cursor: auto;
 }
 
+#template-actualites .entete-page__titre {
+  position: relative;
+  top: -40px;
+}
+
 #template-actualites .accueil-actualites__liste .carte {
   width: 75%;
-  height: 350px;
   justify-content: space-around;
   align-items: baseline;
 }
@@ -2303,7 +2293,6 @@ img {
   text-decoration: none;
   color: black;
   width: auto;
-  height: 420px;
 }
 
 @media (min-width: 768px) {
@@ -2348,100 +2337,6 @@ img {
       opacity: 1;
       transform: translateY(0px);
     }
-  }
-}
-.comite-executif__grille {
-  list-style-type: none;
-  display: flex;
-  flex-direction: column;
-  margin: 10px;
-  padding: 0;
-}
-
-.comite-executif__element {
-  position: relative;
-}
-
-.carte-membre {
-  margin-bottom: 15%;
-}
-
-.carte-membre__texte {
-  background-color: var(--couleur-blanc-fond-principal);
-  padding: 5%;
-}
-
-.carte-membre__photo {
-  clip-path: polygon(33% 0%, 85% 11%, 100% 100%, 0% 100%, 8% 33%);
-  margin-bottom: -10px;
-}
-
-.carte-membre__nom {
-  margin-top: 0;
-}
-
-@media (min-width: 768px) {
-  .carte-membre__texte {
-    background-color: transparent;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    text-align: center;
-    max-width: 60%;
-    justify-content: center;
-    z-index: 2;
-  }
-  .carte-membre {
-    display: flex;
-    justify-content: center;
-    justify-content: space-around;
-  }
-  .carte-membre__photo {
-    width: 35%;
-    clip-path: polygon(43% 0%, 87% 10%, 100% 81%, 51% 100%, 0% 80%, 6% 20%);
-    z-index: 2;
-  }
-  .carte-membre__role {
-    margin: 0;
-    margin-bottom: 20px;
-  }
-  .carte-membre__nom {
-    margin: 0;
-  }
-  .comite-executif__element:nth-child(even) .carte-membre {
-    flex-direction: row-reverse;
-  }
-  .comite-executif__element:nth-child(even) .vec-comiteExecutif-1 {
-    position: absolute;
-    inset: 0;
-    background-color: var(--couleur-blanc-fond-principal);
-    clip-path: polygon(100% 0%, 100% 100%, 0% 84%, 0% 16%);
-    z-index: 1;
-    width: 112%;
-    height: 100%;
-    left: -5%;
-    top: -13%;
-  }
-  .comite-executif__element:nth-child(even) .vec-comiteExecutif-2 {
-    position: absolute;
-    inset: 0;
-    background-color: var(--couleur-jaune-interactif);
-    clip-path: polygon(100% 0%, 100% 100%, 0% 84%, 0% 16%);
-    z-index: 0;
-    width: 112%;
-    height: 110%;
-    left: -5%;
-    top: -18%;
-  }
-}
-@media (min-width: 1200px) {
-  .comite-executif__element:nth-child(even) .vec-comiteExecutif-1 {
-    width: 115%;
-    left: -8%;
-  }
-  .comite-executif__element:nth-child(even) .vec-comiteExecutif-2 {
-    width: 115%;
-    left: -8%;
   }
 }
 /* Pages intérieures — En-tête de page */
@@ -2691,8 +2586,6 @@ img {
   font-weight: var(--graisse-grasse);
   line-height: var(--interligne-titre);
   color: var(--couleur-titre);
-  padding-bottom: var(--espace-16);
-  border-bottom: 1px solid currentColor;
 }
 
 /* Pages intérieures — Feuille de texte (gabarit Texte) */
@@ -2711,110 +2604,46 @@ img {
 .texte-page > :first-child {
   margin-top: 0;
 }
-.texte-page p {
-  margin: 0 0 var(--espace-16);
-}
 .texte-page h2 {
-  margin: var(--espace-bloc-titre) 0 var(--espace-titre-bloc);
-  padding-bottom: var(--espace-16);
-  border-bottom: 1px solid var(--couleur-noir-texte);
+  margin: var(--espace-bloc-titre) 0 var(--espace-16);
   font-family: var(--police-titre);
   font-size: var(--taille-titre-section);
   line-height: var(--interligne-titre);
+  text-decoration: underline;
+  text-decoration-color: var(--couleur-rouge-primaire);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
   break-after: avoid;
 }
-.texte-page h3,
-.texte-page h4,
-.texte-page .texte-page__intertitre {
-  margin: var(--espace-32) 0 var(--espace-8);
-  font-family: var(--police-titre);
-  font-size: var(--taille-sous-titre);
-  font-weight: var(--graisse-grasse);
-  line-height: var(--interligne-titre);
-  color: var(--couleur-bordeaux-fond-secondaire);
-  break-after: avoid;
-}
-.texte-page h3::before,
-.texte-page .texte-page__intertitre::before {
-  content: "";
-  display: block;
-  width: var(--espace-32);
-  height: 4px;
-  margin-bottom: var(--espace-8);
-  border-radius: var(--rayon-pilule);
-  background-color: var(--couleur-rouge-primaire);
-}
-.texte-page h4 {
+.texte-page h3 {
+  margin: var(--espace-24) 0 var(--espace-8);
   font-family: var(--police-texte);
+  font-size: var(--taille-sous-titre);
   font-weight: var(--graisse-extra-grasse);
+  break-after: avoid;
 }
 .texte-page p,
 .texte-page li {
   break-inside: avoid;
 }
-.texte-page ul,
-.texte-page ol {
-  margin: 0 0 var(--espace-16);
-  padding-left: var(--espace-24);
-}
-.texte-page li + li {
-  margin-top: var(--espace-liste);
-}
-.texte-page li::marker {
-  color: var(--couleur-rouge-primaire);
-}
 .texte-page a {
-  --couleur-lien: var(--couleur-bordeaux-fond-secondaire);
-  color: var(--couleur-lien);
+  color: var(--couleur-bordeaux-fond-secondaire);
   text-decoration-thickness: 2px;
-  text-underline-offset: 3px;
 }
 .texte-page a:hover {
-  --couleur-lien: var(--couleur-rouge-primaire);
+  color: var(--couleur-rouge-primaire);
 }
 .texte-page a:focus-visible {
   outline: var(--epaisseur-focus) solid var(--couleur-focus);
   outline-offset: 2px;
 }
-.texte-page .lien-telephone::before,
-.texte-page a[href^="mailto:"]::before,
-.texte-page a[href$=".pdf"]::before,
-.texte-page a[href$=".xlsx"]::before,
-.texte-page a[href$=".docx"]::before {
-  content: "";
-  display: inline-block;
-  width: 1em;
-  height: 1em;
-  margin-right: 6px;
-  vertical-align: -0.15em;
-  background-color: currentColor;
-  -webkit-mask: var(--icone) center/contain no-repeat;
-  mask: var(--icone) center/contain no-repeat;
-}
-.texte-page .lien-telephone,
-.texte-page a[href^="mailto:"] {
-  font-weight: var(--graisse-grasse);
-  text-decoration: none;
-  white-space: nowrap;
-}
-.texte-page .lien-telephone {
-  --icone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z'/%3E%3C/svg%3E");
-}
-.texte-page a[href^="mailto:"] {
-  --icone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='4' width='20' height='16' rx='2'/%3E%3Cpath d='m22 7-10 6L2 7'/%3E%3C/svg%3E");
-}
-.texte-page a[href$=".pdf"],
-.texte-page a[href$=".xlsx"],
-.texte-page a[href$=".docx"] {
-  --icone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/%3E%3Cpath d='M14 2v6h6M8 13h8M8 17h5'/%3E%3C/svg%3E");
-}
-.texte-page u {
-  text-decoration: none;
-  background: linear-gradient(transparent 55%, color-mix(in srgb, var(--couleur-jaune-interactif) 45%, transparent) 55%);
-}
 .texte-page img {
   max-width: 100%;
   height: auto;
+}
+.texte-page [style] {
+  font-family: inherit !important;
+  font-size: inherit !important;
 }
 
 @media (min-width: 1200px) {
@@ -2853,7 +2682,7 @@ img {
 /* Gabarit Documents — Grande carte */
 .document-vedette {
   overflow: hidden;
-  border-radius: 0 25px;
+  border-radius: var(--rayon-tuile);
 }
 
 .document-vedette__haut {
@@ -2863,14 +2692,8 @@ img {
 }
 
 .document-vedette__etiquette {
-  display: inline-block;
   margin: 0;
-  padding: 2px var(--espace-8);
-  border-radius: var(--rayon-pilule);
-  background-color: var(--couleur-bordeaux-fond-secondaire);
-  color: var(--couleur-contraste);
   font-size: var(--taille-legende);
-  font-weight: var(--graisse-grasse);
 }
 
 .document-vedette__titre {
@@ -2931,8 +2754,7 @@ img {
   align-items: center;
   gap: var(--espace-16);
   min-height: 48px;
-  padding: var(--espace-8) var(--espace-16) var(--espace-8) var(--espace-24);
-  border-left: 4px solid var(--couleur-bordeaux-fond-secondaire);
+  padding: var(--espace-8) var(--espace-24);
   border-radius: var(--rayon-liste);
   background-color: var(--couleur-surface);
   color: var(--couleur-noir-texte);
@@ -2952,23 +2774,8 @@ img {
 }
 
 .document-ligne__date {
-  padding: 2px var(--espace-8);
-  border-radius: var(--rayon-pilule);
-  background-color: var(--couleur-creme);
   font-size: var(--taille-legende);
   white-space: nowrap;
-}
-
-.document-ligne__lien .icone-document {
-  width: 32px;
-  height: 32px;
-  padding: 7px;
-  border-radius: 50%;
-  background-color: var(--couleur-creme);
-}
-
-.document-ligne__lien:hover .icone-document {
-  background-color: var(--couleur-surface);
 }
 
 /* Gabarit Documents — Icône */
@@ -3026,7 +2833,7 @@ img {
   flex-direction: column;
   width: 100%;
   overflow: hidden;
-  border-radius: 0 25px;
+  border-radius: var(--rayon-tuile);
 }
 
 .carte-comite__haut {
@@ -3094,9 +2901,6 @@ img {
 .carte-comite__mandat.est-replie .carte-comite__points li + li {
   margin-top: 0;
 }
-.carte-comite__mandat.est-replie .carte-comite__points li + li::before {
-  content: " ";
-}
 
 /* Gabarit Vie syndicale — Bouton Afficher plus */
 .carte-comite__bouton {
@@ -3157,7 +2961,7 @@ img {
   margin: 0;
   padding: var(--espace-8);
   list-style: none;
-  border-radius: var(--rayon-pilule);
+  border-radius: var(--rayon-liste);
   background-color: var(--couleur-surface);
 }
 .pagination li > .page-numbers {
@@ -3167,7 +2971,7 @@ img {
   min-width: var(--hauteur-bouton);
   min-height: var(--hauteur-bouton);
   padding: 0 var(--espace-16);
-  border-radius: var(--rayon-pilule);
+  border-radius: var(--rayon-liste);
   color: var(--couleur-noir-texte);
   font-size: var(--taille-bouton);
   text-decoration: none;
