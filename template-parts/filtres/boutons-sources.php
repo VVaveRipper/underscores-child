@@ -22,6 +22,9 @@ $annee_choisie  = absint( sppcm_choix_du_filtre( 'annee' ) );
 	<?php foreach ( sppcm_sources_actualites() as $cle => $source ) : ?>
 		<?php
 		$est_active = ( $source_choisie === $cle ); // Ce bouton est-il la source choisie ?
+		if ( ! $est_active && ! sppcm_source_a_des_actualites( $cle ) ) {
+			continue; // Aucune actualité de cette source pour l'instant : pas de bouton.
+		}
 		$lien       = add_query_arg( // Garde le mot et l'année ; change seulement la source.
 			array_filter( array(
 				'mot'    => $mot_choisi,
