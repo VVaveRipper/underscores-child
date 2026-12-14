@@ -104,18 +104,6 @@ function sppcm_filtrer_archives( $requete ) {
 }
 add_action( 'pre_get_posts', 'sppcm_filtrer_archives' );
 
-// Vrai si la source (sppcm, fneeq ou csn) a au moins une actualité ; sert à cacher un bouton qui mènerait à une liste vide.
-function sppcm_source_a_des_actualites( $cle ) {
-	$requete = new WP_Query( array(
-		'category_name'  => sppcm_slug_actualites(),
-		'posts_per_page' => 1,
-		'fields'         => 'ids',
-		'no_found_rows'  => true,
-		'meta_query'     => array( sppcm_condition_de_la_source( $cle ) ),
-	) );
-	return $requete->have_posts();
-}
-
 // Nom de la source d'une actualité, affiché sur sa carte : le fil RSS d'où elle vient (FNEEQ, CSN), ou SPPCM si elle a été écrite au site.
 function sppcm_source_de_l_actualite( $id ) {
 	$importation = get_post_meta( $id, 'feedzy_job', true );
