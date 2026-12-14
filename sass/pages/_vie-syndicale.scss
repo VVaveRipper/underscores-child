@@ -31,7 +31,7 @@
     flex-direction: column;
     width: 100%;
     overflow: hidden;
-    border-radius: var(--rayon-tuile);
+    border-radius: 0 25px; // Coins arrondis en haut à droite et en bas à gauche, comme les autres cartes du site.
 }
 
 .carte-comite__haut {
@@ -101,6 +101,11 @@
     li + li {
         margin-top: 0;
     }
+
+    // Une espace entre les points mis bout à bout.
+    li + li::before {
+        content: " ";
+    }
 }
 
 /* Gabarit Vie syndicale — Bouton Afficher plus */
@@ -167,7 +172,7 @@
         margin: 0;
         padding: var(--espace-8);
         list-style: none;
-        border-radius: var(--rayon-liste);
+        border-radius: var(--rayon-pilule); // Forme de pilule, comme les autres boutons du site.
         background-color: var(--couleur-surface);
     }
 
@@ -178,7 +183,7 @@
         min-width: var(--hauteur-bouton);
         min-height: var(--hauteur-bouton);
         padding: 0 var(--espace-16);
-        border-radius: var(--rayon-liste);
+        border-radius: var(--rayon-pilule);
         color: var(--couleur-noir-texte);
         font-size: var(--taille-bouton);
         text-decoration: none;

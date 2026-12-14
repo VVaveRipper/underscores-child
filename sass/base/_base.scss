@@ -7,6 +7,11 @@ body {
   background-color: var(--couleur-fond);
 }
 
+// WordPress met aussi la classe .page sur <body>, et le thème parent donne une marge sous .page : bande blanche sous le pied de page.
+body.page {
+  margin-bottom: 0;
+}
+
 h1,
 h2,
 h3 {

@@ -36,7 +36,7 @@
 
 @use "composants/boutons";
 @use "composants/cartes";
-@use "composants/recherche-instantanee"; // Suggestions sous le champ de recherche du header.
+@use "composants/boutons-sources"; // Boutons SPPCM, FNEEQ, CSN de la page Actualités.@use "composants/recherche-instantanee"; // Suggestions sous le champ de recherche du header.
 
 @use "accueil/hero";
 @use "accueil/actualites";
@@ -48,6 +48,10 @@
 @use "accueil/associes";
 
 @use "pages/recherche"; // Page des résultats de recherche (search.php).
+
+@use"pages/template-infolettres";
+@use"pages/template-actualites";
+@use "pages/comite-executif"; // Page du comité exécutif (comite-executif.php).
 @use "pages/entete-page"; // En-tête de page et onglets de rubrique, communs aux pages intérieures.
 @use "pages/panneau"; // Panneau rouge et feuille de texte des pages intérieures (gabarit Texte).
 @use "pages/documents"; // Gabarit Documents : grande carte et lignes de documents.
