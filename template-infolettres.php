@@ -24,11 +24,29 @@ if ( ! $page_infolettres ) {
 	// 	// the_content();
 	// endwhile;
 
-    $requete_infolettres = new WP_Query( [
+    $arguments_infolettres = [
 	'post_type'      => 'infolettre',
 	'posts_per_page' => 9,
 	'paged'          => $page_infolettres,
-] );
+];
+
+// Filtre : l'année de publication et un mot cherché dans les sujets.
+$annee_choisie = absint( sppcm_choix_du_filtre( 'annee' ) );
+if ( $annee_choisie ) {
+	$arguments_infolettres['year'] = $annee_choisie;
+}
+$mot_choisi = sppcm_choix_du_filtre( 'mot' );
+if ( $mot_choisi ) {
+	$arguments_infolettres['meta_query'] = [
+		[
+			'key'     => 'infolettre_sujets',
+			'value'   => $mot_choisi,
+			'compare' => 'LIKE',
+		],
+	];
+}
+
+$requete_infolettres = new WP_Query( $arguments_infolettres );
 
 $lien_toutes_infolettres = get_post_type_archive_link( 'infolettre' ); // Adresse de la page qui liste toutes les infolettres ; vaut false si l'archive n'est pas activée dans ACF.
 $intro_infolettres       = sppcm_champs_accueil()['infolettres_intro'] ?? ''; // Texte d'intro écrit dans l'admin (page d'accueil, champ infolettres_intro) ; vide s'il n'est pas rempli.
@@ -42,6 +60,8 @@ $intro_infolettres       = sppcm_champs_accueil()['infolettres_intro'] ?? ''; //
 		<p id="accueil-infolettres-texte"><?php echo esc_html( $intro_infolettres ); ?></p><?php // Texte d'intro ; esc_html() neutralise le HTML tapé. ?>
 	<?php endif; // Fin du « si le texte d'intro est rempli ». ?>
 </div>
+
+<?php get_template_part( 'template-parts/filtres/filtre-infolettres' ); ?>
 
 	<?php if ( $requete_infolettres->have_posts() ) : // Vérifie qu'il y a au moins une infolettre avant d'afficher la carte. ?>
 		
@@ -93,6 +113,12 @@ $pagination = paginate_links( array(
 <?php endif; ?>
 				
 		<?php wp_reset_postdata(); // Remet la page dans son état normal après la boucle. ?>
+	<?php else : ?>
+		<div class="accueil-actualites__erreur">
+			<p class="accueil-actualites__erreur-titre">Aucun résultat</p>
+			<p class="accueil-actualites__erreur-texte">Aucune infolettre ne correspond à votre recherche.</p>
+			<a class="bouton accueil-actualites__erreur-bouton" href="<?php the_permalink(); ?>">Voir toutes les infolettres</a>
+		</div>
 	<?php endif; // Fin du « s'il y a au moins une infolettre ». ?>
 
 </section><?php // Fin de la section Infolettres. ?>

@@ -96,6 +96,25 @@ function sppcm_filtrer_archives( $requete ) {
 }
 add_action( 'pre_get_posts', 'sppcm_filtrer_archives' );
 
+// Vrai si la source (sppcm, fneeq ou csn) a au moins une actualité ; sert à cacher un bouton qui mènerait à une liste vide.
+function sppcm_source_a_des_actualites( $cle ) {
+	$source = sppcm_sources_actualites()[ $cle ];
+	if ( '' === $source['domaine'] ) {
+		$condition = array( 'key' => 'feedzy_item_url', 'compare' => 'NOT EXISTS' );
+	} else {
+		$condition = array( 'key' => 'feedzy_item_url', 'value' => '^https?://(www\.)?' . $source['domaine'], 'compare' => 'REGEXP' );
+	}
+
+	$requete = new WP_Query( array(
+		'category_name'  => sppcm_slug_actualites(),
+		'posts_per_page' => 1,
+		'fields'         => 'ids',
+		'no_found_rows'  => true,
+		'meta_query'     => array( $condition ),
+	) );
+	return $requete->have_posts();
+}
+
 // Les années qui ont au moins un article, de la plus récente à la plus ancienne.
 function sppcm_annees_des_articles( $args ) {
 	$articles = get_posts( array_merge( $args, array( 'posts_per_page' => -1 ) ) );
