@@ -1,12 +1,14 @@
 // Composants · Boutons de source (SPPCM, FNEEQ, CSN) de la page Actualités.
 // Gabarit : template-parts/filtres/boutons-sources.php
 
+// Alignés à gauche, juste au-dessus du panneau du filtre (même largeur que lui).
 .boutons-sources {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
+    justify-content: flex-start;
     gap: 12px;
-    margin: 24px 0;
+    width: min(100% - 2 * var(--espace-16), 60rem);
+    margin: 24px auto var(--espace-16);
 }
 
 .boutons-sources__bouton {
