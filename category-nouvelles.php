@@ -34,6 +34,7 @@ $lien_actualites  = get_category_link( get_queried_object() ); // Adresse de bas
 				<?php while ( have_posts() ) : // Début de la boucle : une fois par nouvelle de cette page. ?>
 					<?php the_post(); // Rend la nouvelle « courante » : the_title() et get_the_date() parlent maintenant d'elle. ?>
 					<article class="carte"><?php // Une carte = une nouvelle. ?>
+						<span class="carte__source"><?php echo esc_html( sppcm_source_de_l_actualite( get_the_ID() ) ); ?></span><?php // Filigrane : d'où vient l'actualité. ?>
 						<?php if ( has_post_thumbnail() ) : // Vérifie si la nouvelle a une image mise en avant. ?>
 							<?php the_post_thumbnail( 'medium', [ 'class' => 'carte__image' ] ); // Si oui, affiche son image en taille moyenne. ?>
 						<?php else : // Pas d'image (cas des nouvelles importées de la FNEEQ). ?>
