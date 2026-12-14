@@ -1122,9 +1122,10 @@ img {
 .boutons-sources {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 12px;
-  margin: 24px 0;
+  width: min(100% - 2 * var(--espace-16), 60rem);
+  margin: 24px auto var(--espace-16);
 }
 
 .boutons-sources__bouton {
