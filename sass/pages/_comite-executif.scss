@@ -1,5 +1,10 @@
 @use '../settings/points-de-rupture' as rupture;
 
+// Les bandes blanche et jaune vont jusqu'aux bords de la page : le panneau coupe ce qui dépasse, sans barre de défilement.
+.panneau:has(.comite-executif) {
+    overflow-x: clip;
+}
+
 .comite-executif__grille {
     list-style-type: none;
     display: flex;
@@ -45,12 +50,13 @@
 
     .carte-membre {
         display: flex;
-        justify-content: center;
+        align-items: center;
         justify-content: space-around;
+        margin-bottom: 8%;
     }
 
     .carte-membre__photo {
-        width: 35%;
+        width: 24%;
         clip-path: polygon(43% 0%, 87% 10%, 100% 81%, 51% 100%, 0% 80%, 6% 20%);
         z-index: 2;
     }
@@ -75,9 +81,9 @@
         background-color: var(--couleur-blanc-fond-principal);
         clip-path: polygon(100% 0%, 100% 100%, 0% 84%, 0% 16%);
         z-index: 1;
-        width: 112%;
+        width: 100vw;
         height: 100%;
-        left: -5%;
+        left: calc(50% - 50vw);
         top: -13%;
     }
 
@@ -87,21 +93,9 @@
         background-color: var(--couleur-jaune-interactif);
         clip-path: polygon(100% 0%, 100% 100%, 0% 84%, 0% 16%);
         z-index: 0;
-        width: 112%;
+        width: 100vw;
         height: 110%;
-        left: -5%;
+        left: calc(50% - 50vw);
         top: -18%;
-    }
-}
-
-@media (min-width: rupture.$desktop) {
-    .comite-executif__element:nth-child(even) .vec-comiteExecutif-1 {
-        width: 115%;
-        left: -8%;
-    }
-
-    .comite-executif__element:nth-child(even) .vec-comiteExecutif-2 {
-        width: 115%;
-        left: -8%;
     }
 }
