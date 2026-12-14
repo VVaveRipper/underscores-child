@@ -2058,6 +2058,10 @@ img {
   clip-path: polygon(0% calc(var(--biais-bas-infolettres) * var(--ratio-image) * 1), 100% 0, 100% 100%, 0 100%, 34% 46%);
 }
 
+.accueil-conditions-travail {
+  overflow-x: clip;
+}
+
 .vec-CondTrav-1 {
   position: absolute;
   inset: -18%;
