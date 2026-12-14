@@ -1,9 +1,9 @@
 @use '../settings/points-de-rupture' as rupture;
 
-// Accueil · Nos associés — mobile d'abord, puis tablette et desktop.
+// Accueil · Nos affiliations — mobile d'abord, puis tablette et desktop.
 // Gabarit : template-parts/accueil/associes.php
 
-/* Accueil — Nos associés */
+/* Accueil — Nos affiliations */
 .accueil-associes {
   padding: var(--espace-sections) var(--grille-marge) 0;
 }
@@ -12,8 +12,8 @@
 // avec le trait de la maquette en dessous.
 .accueil-associes__titre {
   margin: 0;
-  padding-bottom: var(--espace-8);
-  border-bottom: 1px solid var(--couleur-texte);
+  padding-bottom: var(--espace-16);
+  border-bottom: solid black 1px;
   font-size: var(--taille-titre-section);
 }
 

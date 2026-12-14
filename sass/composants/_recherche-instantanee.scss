@@ -1,0 +1,52 @@
+// Composants · Recherche instantanée : liste des suggestions sous le champ de recherche du header.
+// Script : js/RechercheInstantanee.js (c'est lui qui crée la liste et ses lignes).
+
+/* Composants — Recherche instantanée */
+.recherche-instantanee {
+    max-height: 22rem;                                     // Au plus 22 rem de haut : au-delà, la liste défile.
+    margin: var(--espace-8) 0 0;                           // 8 px sous le champ.
+    padding: var(--espace-8) 0;                            // 8 px en haut et en bas de la liste.
+    overflow-y: auto;                                      // Barre de défilement seulement si la liste dépasse.
+    list-style: none;                                      // Retire les puces.
+    border-radius: 0.25rem;                                // Mêmes coins que le champ.
+    background-color: var(--couleur-blanc-fond-principal); // Fond blanc, comme le champ.
+    box-shadow: 0 12px 24px color-mix(in srgb, var(--couleur-noir-texte) 35%, transparent); // Ombre douce, comme les sous-menus.
+}
+
+.recherche-instantanee[hidden] {
+    display: none; // Cachée pour de vrai, même si un autre style lui donne un display.
+}
+
+.recherche-instantanee__option {
+    display: flex;                             // Place le titre et le type côte à côte.
+    justify-content: space-between;            // Le titre à gauche, le type à droite.
+    align-items: baseline;                     // Aligne le titre et le type sur la même ligne de texte.
+    gap: var(--espace-16);                     // 16 px entre le titre et le type.
+    padding: var(--espace-8) var(--espace-16); // 8 px en haut et en bas, 16 px sur les côtés.
+    color: var(--couleur-noir-texte);          // Texte noir.
+    font-size: var(--taille-paragraphe);       // Taille des paragraphes du site.
+    cursor: pointer;                           // Main au survol : on voit que c'est cliquable.
+}
+
+.recherche-instantanee__option:hover,
+.recherche-instantanee__option[aria-selected="true"] {
+    background-color: var(--couleur-jaune-interactif); // Fond jaune au survol de la souris et sur la ligne choisie au clavier.
+}
+
+.recherche-instantanee__titre {
+    font-weight: var(--graisse-grasse); // Titre en gras.
+}
+
+.recherche-instantanee__type {
+    flex-shrink: 0;                   // Le type garde sa largeur, même si le titre est long.
+    font-size: var(--taille-legende); // Petit texte de légende.
+    text-transform: uppercase;        // En majuscules, comme une étiquette.
+    letter-spacing: 0.05em;           // Lettres un peu espacées : les majuscules se lisent mieux.
+}
+
+.recherche-instantanee__option--tout {
+    margin-top: var(--espace-8);                         // 8 px au-dessus de la dernière ligne.
+    border-top: 1px solid var(--couleur-noir-texte);     // Trait qui la sépare des suggestions.
+    text-decoration: underline;                          // Soulignée : elle mène à une autre page.
+    text-underline-offset: 0.2em;                        // Soulignement un peu détaché des lettres.
+}

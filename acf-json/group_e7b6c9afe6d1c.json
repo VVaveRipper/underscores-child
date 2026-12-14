@@ -1,0 +1,144 @@
+{
+    "key": "group_e7b6c9afe6d1c",
+    "title": "Document",
+    "fields": [
+        {
+            "key": "field_e0e63454976c9",
+            "label": "Fichier",
+            "name": "document_fichier",
+            "aria-label": "",
+            "type": "file",
+            "instructions": "Le PDF ou autre fichier à télécharger. Laisser vide si le document est sur un autre site.",
+            "required": false,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "array",
+            "library": "all",
+            "min_size": 0,
+            "max_size": 0,
+            "mime_types": ""
+        },
+        {
+            "key": "field_995d6c33fee45",
+            "label": "Lien",
+            "name": "document_lien",
+            "aria-label": "",
+            "type": "url",
+            "instructions": "Seulement si le document est sur un autre site (ex. : FNEEQ). Il faut un fichier ou un lien.",
+            "required": false,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": ""
+        },
+        {
+            "key": "field_fcf110c8a17b2",
+            "label": "Mise à jour",
+            "name": "document_date",
+            "aria-label": "",
+            "type": "date_picker",
+            "instructions": "Date de la dernière version (facultatif).",
+            "required": false,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "display_format": "j F Y",
+            "return_format": "Ymd",
+            "first_day": 0,
+            "default_to_current_date": 0
+        },
+        {
+            "key": "field_2385cf024f0e8",
+            "label": "Description",
+            "name": "document_description",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Une ou deux phrases, affichées seulement pour un document mis en avant.",
+            "required": false,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "rows": 3,
+            "new_lines": "",
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": ""
+        },
+        {
+            "key": "field_3ab4e7fd0554d",
+            "label": "Section",
+            "name": "document_section",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Titre du groupe dans la page (ex. : Finances, Documents antérieurs). Vide : Autres documents.",
+            "required": false,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_e62e3bdec8bf0",
+            "label": "Mettre en avant",
+            "name": "document_vedette",
+            "aria-label": "",
+            "type": "true_false",
+            "instructions": "Affiche le document en grande carte en haut de la page (ex. : la convention en vigueur, les statuts).",
+            "required": false,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "ui": 1,
+            "default_value": 0,
+            "message": "",
+            "ui_on_text": "",
+            "ui_off_text": ""
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "document"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": [],
+    "active": true,
+    "description": "",
+    "show_in_rest": false,
+    "display_title": "",
+    "allow_ai_access": false,
+    "ai_description": "",
+    "modified": 1796223628
+}

@@ -2,19 +2,44 @@
 @use './settings/points-de-rupture' as *;
 
 
+// En-tête fixe
 .site-header {
-    // position: relative;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+// Barre d'administration... Ceci est pour que l'entete soit en haut de l'écran quand on est connecté dans worpress.
+.admin-bar .site-header {
+    top: 32px;
+}
+
+@media (max-width: $tablette) {
+    .admin-bar .site-header {
+        top: 46px;
+    }
+
+}
+
+.site-header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
     background-color: var(--couleur-bordeaux-fond-secondaire);
     clip-path: polygon(0 0, 100% 0%, 100% 100%, 50% 80%, 0 100%);
+    pointer-events: none;
 }
 
 .header-background {
-    position: absolute;
+    position: absolute; // Placé par rapport au header, et non à la fenêtre : il suit le header, même sous la barre d'administration.
+    top: 0;
+    left: 0;
+    z-index: -2; // Derrière le logo
     width: 100%;
-    height: 16%;
+    height: calc(100% + var(--espace-16)); // Dépasse toujours de 16 px sous le header, peu importe la hauteur de la fenêtre.
     background-color: var(--couleur-bordeaux-fonce);
     clip-path: polygon(0 0, 100% 0%, 100% 100%, 50% 90%, 0 100%);
-    
 }
 
 // .lower-header {
@@ -33,33 +58,81 @@
     border: 0;
     background: none;
     border: none;
-    // cursor: pointer;
-    filter: invert(100%) sepia(100%) saturate(1352%) hue-rotate(0deg) brightness(500%) contrast(500%);
-}
-
-.site-header .menu-toggle img{
+    cursor: pointer;
+    position: relative;
     width: 3.5rem;
     height: 3.5rem;
-    z-index: 0;
+    padding: 0;
 }
 
+// Trois traits blancs arrondis, alignés à droite, de plus en plus courts (mêmes proportions que l'ancienne icône SVG, grille de 24).
+// En s'ouvrant ils se croisent en X : 300 % = 6 unités de la grille, soit l'écart entre deux traits.
+.site-header .menu-toggle span {
+    position: absolute;
+    height: 8%;
+    border-radius: 1rem;
+    background-color: #fff;
+    transition: transform 0.3s ease, opacity 0.3s ease, left 0.3s ease, width 0.3s ease;
+
+    &:nth-child(1) { top: 20%; left: 12%;  width: 75%; }
+    &:nth-child(2) { top: 45%; left: 29%; width: 58%; }
+    &:nth-child(3) { top: 70%; left: 54%; width: 33%; }
+}
+
+.site-header .menu-toggle[aria-expanded="true"] span {
+    &:nth-child(1) { left: 20%; width: 58%; transform: translateY(300%) rotate(45deg); }
+    &:nth-child(2) { opacity: 0; }
+    &:nth-child(3) { left: 20%; width: 58%; transform: translateY(-300%) rotate(-45deg); }
+}
+
+// Boutons au-dessus du panneau : le X reste cliquable quand le menu est ouvert.
 .header-actions {
+    position: relative;
+    z-index: 3;
     display: flex;
     align-items: center;
     gap: 1.5rem;
 }
 
+// Menu ouvert : le X remplace la loupe (la recherche est dans le panneau), sa place est conservée.
+.site-header.menu-ouvert .search-toggle {
+    visibility: hidden;
+}
+
 .site-header .search-toggle {
+    flex-shrink: 0; // Le bouton garde sa taille, même quand les liens prennent toute la largeur.
     display: flex;
+    align-items: center;
+    justify-content: center;
     margin: 0;
-    padding: 0;
+    padding: 0.5rem;               
     border: none;
+    border-radius: 0.25rem;
     background: transparent;
+    cursor: pointer;
+}
+
+.site-header .search-toggle:hover{
+   background-color: var(--couleur-jaune-interactif);
 }
 
 .site-header .search-toggle img {
-    width: 3rem;
-    height: 3rem;
+    flex-shrink: 0;
+    width: 2rem;
+    height: 2rem;
+}
+
+//Version Tbleete
+@media (min-width: $tablette) {
+    .header-contenu {
+        gap: 1.5rem;
+        padding: 0 3rem;
+    }
+
+    .site-header .search-toggle img {
+        width: 2.5rem;
+        height: 2.5rem;
+    }
 }
 
 .site-branding {
@@ -76,7 +149,7 @@
 }
 
 .site-branding .site-logo {
-    width: 8rem;
+    width: 16rem;
 }
 
 .site-title {
@@ -87,9 +160,25 @@
 display: none;
 }
 
-// Navigation de droite : cachée en mobile (et tablette), visible à partir du format desktop.
+// Version mobile et tablette : logo gauche, navigation (loupe) puis burger à droite.
+.header-contenu {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0 1.5rem;
+}
+
+// Navigation de droite : en mobile et tablette elle ne montre que la loupe, les liens apparaissent en desktop.
 .header-navigation-right {
-    display: none;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    margin-left: auto;
+
+    > ul {
+        display: none;
+    }
 }
 
 .header-navigation-menu {
@@ -101,14 +190,189 @@ display: none;
     z-index: 1;
 }
 
-@media (min-width: $desktop) {
-    // Une seule rangée : logo + loupe à gauche, navigation à droite.
-    .header-contenu {
+// Panneau du menu (mobile et tablette) : glisse depuis le haut de l'écran.
+// Fermé : remonté hors écran et caché (visibility, pour qu'il ne reçoive plus le focus clavier).
+.menu-panneau {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    box-sizing: border-box;
+    width: 100%;
+    max-height: 100dvh;
+    padding: 8rem 2rem 6rem;
+    overflow-y: auto;
+    background-color: var(--couleur-bordeaux-fonce);
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 3rem), 50% 100%, 0 calc(100% - 3rem));
+    transform: translateY(-100%);   // Fermé : remonté hors écran ; la transition ci-dessous le fait glisser.
+    visibility: hidden;
+    transition: transform 0.35s ease, visibility 0s linear 0.35s;
+}
+
+// Ouvert : le panneau descend ; visibility passe à visible tout de suite pour que le champ puisse recevoir le focus.
+.menu-ouvert .menu-panneau {
+    transform: translateY(0);
+    visibility: visible;
+    transition: transform 0.35s ease, visibility 0s;
+}
+
+.main-navigation,
+.recherche {
+    max-width: 50rem;
+}
+
+.main-navigation {
+    // Le thème parent cache les listes sous 600 px et les met en ligne au-delà : on les remet en colonne.
+    ul {
+        display: block;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    // Une ligne par lien, soulignée d'un trait fin ; la flèche du sous-menu est à droite.
+    > ul > li {
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
+        margin-bottom: 1.75rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.7);
+    }
+
+    a {
+        flex: 1;
+        color: #fff;
+        font-size: 1.125rem;
+        font-weight: var(--graisse-grasse);
+        text-decoration: none;
+    }
+
+    a:hover,
+    a:focus-visible {
+        color: var(--couleur-accent);
+    }
+
+    // Sous-menu fermé tant que sa flèche n'est pas aria-expanded="true".
+    .sub-menu {
+        display: none;
+        position: static;          // Le thème parent le place en absolu, flottant, hors écran.
+        float: none;
+        flex-basis: 100%;
+        padding: 0.75rem 0 0 1rem;
+        box-shadow: none;
+
+        a {
+            width: auto;
+            display: block;
+            padding: 0.5rem 0;
+            font-size: 1rem;
+            font-weight: var(--graisse-normale);
+        }
+    }
+}
+
+.sous-menu-bouton {
+    display: flex;
+    padding: 0.25rem 0 0.25rem 0.5rem;
+    border: 0;
+    background: none;
+    color: #fff;
+    cursor: pointer;
+
+    svg {
+        transition: transform 0.25s ease;
+    }
+}
+
+// Mobile et tablette : le sous-menu s'affiche quand sa flèche est ouverte.
+.sous-menu-bouton[aria-expanded="true"] + .sub-menu {
+    display: block;
+}
+
+.sous-menu-bouton[aria-expanded="true"] svg {
+    transform: rotate(180deg);
+}
+
+.menu-panneau {
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible {
+        outline: var(--epaisseur-focus) solid var(--couleur-accent);
+        outline-offset: 2px;
+    }
+}
+
+// .recherche devant : plus spécifique que le style input[type="search"] du thème parent.
+.recherche .recherche__champ {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0.75rem;
+    border: 0;
+    border-radius: 0.25rem;
+    background-color: #fff;
+    color: var(--couleur-noir-texte);
+    font-family: var(--police-texte);
+    font-size: var(--taille-paragraphe);
+
+    &::placeholder {
+        color: #767676;
+    }
+}
+
+.recherche {
+    margin-top: 2.5rem;
+}
+
+@media (min-width: $desktop) {
+    // Au format desktop, le panneau ne sert qu'à afficher la recherche sous la loupe (classe .recherche-ouverte).
+    .menu-panneau {
+        top: 90%;
+        left: 55%;
+        right: 5rem;
+        width: auto;      // Largeur tirée de left et right (remplace le 100 % du mobile)…
+        max-width: 50rem; // …50 rem au plus : le panneau ne dépasse jamais à droite de l'écran.
+        z-index: -2;
+        max-height: none;
+        padding: 1.5rem;
+        overflow: visible;
+        clip-path: none;
+        transform: none;
+        visibility: visible;    
+        transition: none;
+        display: none;
+        animation: menu-panneau-ouvert 0.35s ease;
+    }
+
+    @keyframes menu-panneau-ouvert {
+        0% {
+            opacity: 0;
+            transform: translateY(-1rem);
+        }
+        100% {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .recherche-ouverte .menu-panneau {
+        display: block;
+    }
+
+    .recherche {
+        margin-top: 0;
+    }
+
+    // Desktop : logo à gauche, liens puis loupe à droite.
+    .header-contenu {
         justify-content: flex-start;
         gap: 4rem;
         padding: 0 4rem;
+    }
+
+    .site-header .search-toggle img {
+        width: 2rem;
+        height: 2rem;
     }
 
     .header-navigation-menu {
@@ -122,16 +386,14 @@ display: none;
     }
 
     // Le menu mobile (burger) n'est pas utilisé au format desktop, seule la loupe reste.
+    .header-actions,
     .site-header .menu-toggle,
     .main-navigation {
         display: none;
     }
 
     .header-navigation-right {
-        display: flex;
-        margin-left: auto;
-
-        ul {
+        > ul {
             display: flex;
             align-items: center;
             gap: 2rem;
@@ -140,13 +402,158 @@ display: none;
             list-style: none;
         }
 
+        li {
+            position: relative;
+            list-style: none;
+        }
+
         a {
+            display: block;
             color: #fff;
             text-decoration: none;
             white-space: nowrap;
         }
+
+        > ul > li > a {
+            padding: 1rem 0;
+        }
+
+        .menu-item-has-children > a::after {
+            content: "";                                            // Élément vide qui dessine la flèche.
+            display: inline-block;                                  // Se place sur la ligne, à droite du texte.
+            width: 0.45rem;                                         // Largeur de la flèche.
+            height: 0.45rem;                                        // Hauteur de la flèche.
+            margin: 0 0 0.2rem 0.5rem;                              // Espace à gauche du texte, petit décalage vers le haut.
+            border-right: 2px solid currentColor;                   // Côté droit du chevron, de la couleur du texte (blanc, puis jaune au survol).
+            border-bottom: 2px solid currentColor;                  // Côté bas du chevron, de la même couleur.
+            transform: translateY(0) rotate(45deg);                 // Carré tourné de 45° : un chevron qui pointe vers le bas.
+            transition: transform 0.2s;                             // La flèche tourne en douceur à l'ouverture.
+        }
+
+        > ul > li > a:hover,
+        .menu-item-has-children:hover > a,
+        .menu-item-has-children:focus-within > a,
+        .current-menu-item > a,
+        .current-menu-ancestor > a {
+            color: var(--couleur-accent);                           // Jaune : lien survolé, sous-menu ouvert, ou page (ou section) où l'on se trouve.
+        }
+
+        .menu-item-has-children:hover > a::after,
+        .menu-item-has-children:focus-within > a::after {
+            transform: translateY(0.2rem) rotate(225deg);           // La flèche pointe vers le haut quand le sous-menu est ouvert.
+        }
+
+        .sub-menu {
+            position: absolute;                                     // Le sous-menu flotte par-dessus la page.
+            top: calc(100% + var(--espace-8));                      // 8 px sous le lien parent.
+            left: 50%;                                              // Bord gauche au milieu du lien parent ; translateX(-50%) ci-dessous centre le sous-menu sous le lien.
+            z-index: 20;                                            // Passe par-dessus le héro.
+            min-width: 16rem;                                       // Assez large pour les titres longs.
+            margin: 0;                                              // Retire la marge par défaut d'une liste.
+            padding: var(--espace-8);                               // 8 px autour des sous-liens.
+            list-style: none;                                       // Retire les puces.
+            border-top: 3px solid var(--couleur-accent);            // Trait jaune en haut, la couleur interactive du site.
+            border-radius: 0 0 var(--rayon-tuile) var(--rayon-tuile); // Coins du bas arrondis.
+            background-color: var(--couleur-bordeaux-fonce);        // Fond bordeaux foncé.
+            box-shadow: 0 12px 24px color-mix(in srgb, var(--couleur-noir-texte) 35%, transparent); // Ombre douce qui détache le sous-menu de la photo du héro.
+            opacity: 0;                                             // Invisible au départ.
+            visibility: hidden;                                     // Caché aussi pour le clavier et les lecteurs d'écran.
+            transform: translate(-50%, -0.5rem);                    // Centré sous le lien, un peu remonté : il glisse vers le bas en s'ouvrant.
+            transition: opacity 0.2s, transform 0.2s, visibility 0s 0.2s; // Fondu et glissement ; visibility attend la fin du fondu avant de cacher.
+        }
+        
+
+        .sub-menu::before {
+            content: "";                                            // Bande invisible.
+            position: absolute;                                     // Placée par rapport au sous-menu.
+            top: calc(var(--espace-8) * -1 - 3px);                  // Remonte jusqu'au lien parent, au-dessus du trait jaune.
+            right: 0;                                               // Bord droit du sous-menu.
+            left: 0;                                                // Bord gauche du sous-menu.
+            height: calc(var(--espace-8) + 3px);                    // Couvre l'espace entre le lien et le sous-menu : la souris peut descendre sans le fermer.
+        }
+
+
+        .menu-item-has-children:hover > .sub-menu,
+        .menu-item-has-children:focus-within > .sub-menu {
+            opacity: 1;                                             // Visible.
+            visibility: visible;                                    // Accessible au clavier.
+            transform: translate(-50%, 0);                          // Reprend sa place, toujours centré.
+            transition-delay: 0s;                                   // À l'ouverture, visibility change tout de suite.
+        }
+
+        > ul > li:last-child:hover > .sub-menu,
+        > ul > li:nth-last-child(2):hover > .sub-menu,
+        > ul > li:last-child:focus-within > .sub-menu,
+        > ul > li:nth-last-child(2):focus-within > .sub-menu {
+            transform: translateY(0);
+        }
+
+        > ul > li:last-child > .sub-menu,
+        > ul > li:nth-last-child(2) > .sub-menu {
+            right: calc(var(--espace-16) * -1);                     // Les deux derniers sous-menus s'alignent à droite de leur lien.
+            left: auto;                                             // Annule l'alignement centré : ils ne sortent pas de l'écran.
+            transform: translateY(0);                               // Reprend sa place sans le décalage horizontal.
+
+        }
+
+        .sub-menu a {
+            padding: var(--espace-8) var(--espace-16);              // Zone cliquable confortable autour de chaque sous-lien.
+            border-radius: var(--rayon-liste);                      // Coins arrondis de 6 px sur la ligne survolée.
+            white-space: normal;                                    // Un titre long passe à la ligne au lieu de dépasser.
+        }
+
+        .sub-menu a:hover,
+        .sub-menu a:focus-visible {
+            background-color: color-mix(in srgb, var(--couleur-blanc-fond-principal) 10%, transparent); // Fond un peu plus clair sur la ligne survolée ou choisie au clavier.
+            color: var(--couleur-accent);                           // Texte jaune.
+        }
+
+        a:focus-visible {
+            outline: var(--epaisseur-focus) solid var(--couleur-accent); // Contour jaune au clavier : le bordeaux habituel ne se verrait pas sur ce fond.
+            outline-offset: 2px;                                    // Décale ce contour de 2 px.
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .sub-menu,
+            .menu-item-has-children > a::after {
+                transition: none;                                   // Pas d'animation si la personne a demandé moins de mouvement.
+            }
+        }
+
+    }
+
+    @media (min-width: $tablette) {
+       .header-background {
+    position: absolute; // Tablette et desktop : toujours placé par rapport au header.
+    width: 100%;
+    height: calc(100% + var(--espace-16)); // Tablette et desktop : dépasse toujours de 16 px sous le header.
+    background-color: var(--couleur-bordeaux-fonce);
+    clip-path: polygon(0 0, 100% 0%, 100% 100%, 50% 90%, 0 100%);
+}
+
+    }
+
+        @media (min-width: 768px) {
+       .header-background {
+    position: absolute; // À partir de 768 px : toujours placé par rapport au header.
+    width: 100%;
+    height: calc(100% + var(--espace-16)); // À partir de 768 px : dépasse toujours de 16 px sous le header.
+    background-color: var(--couleur-bordeaux-fonce);
+    clip-path: polygon(0 0, 100% 0%, 100% 100%, 50% 90%, 0 100%);
+}
+
+    }
+    
+}
+
+// Entre 1200 et 1365 px, moins d'espace entre le logo et les liens pour que le bouton de recherche tienne.
+@media (min-width: $desktop) and (max-width: 1365px) {
+    .header-contenu {
+        gap: 2rem;
     }
 }
+
+
 
 // .header-background {
 //     position: absolute;

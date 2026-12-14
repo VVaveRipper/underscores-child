@@ -7,6 +7,11 @@ body {
   background-color: var(--couleur-fond);
 }
 
+// WordPress met aussi la classe .page sur <body>, et le thème parent donne une marge sous .page : bande blanche sous le pied de page.
+body.page {
+  margin-bottom: 0;
+}
+
 h1,
 h2,
 h3 {
@@ -18,4 +23,14 @@ h3 {
 img {
   max-width: 100%;
   height: auto;
+}
+
+/* Titres des sections de l'accueil : la même taille pour toutes les sections */
+.accueil-actualites__titre,
+.accueil-infolettres__titre,
+.accueil-conditions-travail__titre,
+.accueil-qui-nous-representons__titre,
+.accueil-vie-syndicale__titre,
+.accueil-associes__titre {
+  font-size: var(--taille-titre-section); // Taille « titre de section » du système de design : 24 px en mobile, 28 px en tablette, 36 px en desktop.
 }

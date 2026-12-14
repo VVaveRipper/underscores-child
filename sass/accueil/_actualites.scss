@@ -5,26 +5,151 @@
 
 /* Accueil — Actualités */
 .accueil-actualites {
+    --pointe-actualites: var(--espace-64); // Hauteur de la pointe du haut de la section (64 px).
     background-color: var(--couleur-rouge-primaire);
-clip-path: polygon(50% 0, 100% 10%, 100% 100%, 0 100%, 0 10%);
-height: 100vh;
+    clip-path: polygon(50% 0, 100% var(--pointe-actualites), 100% 100%, 0 100%, 0 var(--pointe-actualites)); // Haut en pointe : le centre monte de 64 px au-dessus des côtés.
+    position: relative;
+    margin-top: -70px; // Remonte la section de 70 px sur le héro : la photo reste visible de chaque côté de la pointe, sans laisser d'espace vide plus bas.
+    padding: calc(var(--pointe-actualites) + var(--espace-48)) 0 var(--espace-24); // La hauteur suit le contenu : en haut, la pointe plus 48 px ; en bas, 24 px avant le trait de la section Infolettres (comme dans la maquette).
+
+    overflow-x: hidden;
+}
+
+.accueil-actualites h2 {
+    margin: 0 var(--grille-marge); // Pas de marge en haut ni en bas ; la marge de la grille à gauche et à droite.
+}
+
+.accueil-actualites>p {
+    // Seulement le texte d'intro, enfant direct de la section : les paragraphes des cartes et du message d'erreur gardent leurs propres styles.
+    margin: var(--espace-8) var(--grille-marge) 0; // 8 px sous le titre ; la marge de la grille à gauche et à droite.
+    border-bottom: solid black 1px;
+    padding-bottom: 16px;
+}
+
+
+// ARTICLE //
+
+.accueil-actualites__liste {
+    display: flex;
+    flex-direction: row;
+    position: relative;
+    margin: var(--espace-titre-bloc) 0; // 24 px sous le texte d'intro ; la marge de la grille à gauche et à droite (30 px en mobile et en tablette, 75 px en desktop).
+    overflow: hidden; // Coupe les cartes au bord des marges : le carrousel reste aligné sur le titre, avec un espace de chaque côté.
+    cursor: grab;
+    touch-action: pan-y; // Tactile : glisser vers le haut ou le bas fait défiler la page ; glisser de côté fait bouger les cartes (Carrousel.js).
+
+
+    &.dragging {
+        cursor: grabbing;
+    }
 
 }
-.accueil-actualites h2{
+
+.accueil-actualites__liste__inner {
+    display: flex;
+    flex-direction: row;
+}
+
+.carte {
+    margin: auto 20px;
+    user-select: none;
+
+}
+
+.accueil-actualite__bouton::after {
+    content: "→" / ""; // Même flèche que les boutons « Voir page »
+}
+
+.accueil-actualite__bouton {
+    display: inline-flex; // Boîte flexible en ligne, pour aligner le texte et la flèche.
+    gap: var(--espace-8);
+    align-items: center; // Centre le texte et la flèche verticalement.
+    height: 22%;
+    margin: auto 30px auto 0;
+    align-self: center;
+    padding: 0 var(--espace-8); // 8 px de marge intérieure à gauche et à droite.
+    border-radius: var(--rayon-pilule); // Forme de pilule.
+    background-color: var(--couleur-jaune-interactif); // Fond jaune des éléments cliquables.
+    color: var(--couleur-noir-texte); // Texte noir.
+    font-size: var(--taille-bouton); // 14 px.
+    text-decoration: none; // Retire le soulignement du lien.
+    white-space: nowrap; // Garde « Voir page » sur une seule ligne.
+}
+
+// ÉTAT VIDE : ERREUR 404 (maquette « Page erreur 404 », adaptée à la section) //
+
+.accueil-actualites__erreur {
+    display: flex; // Boîte flexible : le titre, le texte et le bouton s'empilent.
+    flex-direction: column; // Un sous l'autre.
+    align-items: flex-start; // Alignés à gauche, comme le titre de la section ; le bouton garde sa propre largeur.
+    margin: var(--espace-titre-bloc) var(--grille-marge) var(--espace-48); // 24 px sous le texte d'intro, 48 px avant le bas de la section ; la marge de la grille à gauche et à droite.
+}
+
+.accueil-actualites__erreur-titre {
+    margin: 0; // Aucune marge : l'espace vient du texte en dessous.
+    font-family: var(--police-titre); // Poppins, comme les titres du site.
+    font-size: var(--taille-titre-section); // 24 px en mobile, comme dans la maquette (56 px en desktop, plus bas).
+    font-weight: 700; // Gras, comme dans la maquette.
+    line-height: 1.2; // Interligne serré : un grand titre sur une seule ligne.
+    text-transform: uppercase; // « ERREUR 404 : » en majuscules, comme dans la maquette.
+}
+
+.accueil-actualites__erreur-texte {
+    margin: 0 0 var(--espace-24); // 24 px entre le texte et le bouton.
+    font-size: var(--taille-paragraphe); // 14 px en mobile, 16 px en desktop (variable du système de design).
+}
+
+.accueil-actualites__erreur-bouton {
+    display: inline-flex; // Boîte en ligne : le bouton prend la largeur de son texte.
+    align-items: center; // Centre le texte verticalement.
+    padding: var(--espace-8) var(--espace-16); // 8 px en haut et en bas, 16 px sur les côtés.
+    border-radius: var(--rayon-pilule); // Forme de pilule, comme « Voir plus ».
+    background-color: var(--couleur-jaune-interactif); // Fond jaune des éléments cliquables.
+    color: var(--couleur-noir-texte); // Texte noir.
+    font-size: var(--taille-bouton); // 14 px, même taille que les autres boutons.
+    font-weight: 700; // Gras, comme le bouton de la maquette.
+    text-decoration: none; // Retire le soulignement du lien.
+}
+
+// DECO //
+
+.line {
+    border-bottom: solid black 1px;
+    width: 100%;
     margin: auto 30px;
     position: relative;
-    top: 12%;
+    top: 200px;
 }
 
-.accueil-actualites p {
-     margin: auto 30px;
-    position: relative;
-    top: 12.5%;
-}
-
-
-@media (min-width: rupture.$tablette) {
-}
+// FORMAT ECRAN //
+@media (min-width: rupture.$tablette) {}
 
 @media (min-width: rupture.$desktop) {
+
+    // ARTICLE //
+
+    .accueil-actualites__liste {
+        display: flex;
+        flex-direction: row;
+        padding: 0;
+        gap: 75px;
+    }
+
+    .carte {
+        width: 262px*1.2;
+        height: 300px*1.2;
+    }
+
+    .accueil-actualites__erreur-titre {
+        font-size: var(--taille-titre-page); // Desktop : 56 px, comme le titre « ERREUR 404: » de la maquette desktop.
+    }
+
+
+    // DECO //
+
+    .line {
+        margin: 22.5px 75px auto;
+        top: 200px;
+    }
+
 }

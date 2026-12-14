@@ -1,0 +1,70 @@
+{
+    "key": "group_6b12c4a8e0001",
+    "title": "Accueil · Textes d'introduction",
+    "fields": [
+        {
+            "key": "field_6b12c4a8e0002",
+            "label": "Intro des actualités",
+            "name": "actualites_intro",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Une ou deux phrases sous le titre « Actualités ».",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": 200,
+            "allow_in_bindings": 0,
+            "rows": 2,
+            "placeholder": "",
+            "new_lines": ""
+        },
+        {
+            "key": "field_6b12c4a8e0003",
+            "label": "Intro des infolettres",
+            "name": "infolettres_intro",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Une ou deux phrases sous le titre « Infolettres ».",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": 200,
+            "allow_in_bindings": 0,
+            "rows": 2,
+            "placeholder": "",
+            "new_lines": ""
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "page_type",
+                "operator": "==",
+                "value": "front_page"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "display_title": "",
+    "allow_ai_access": false,
+    "ai_description": "",
+    "modified": 1794415500
+}

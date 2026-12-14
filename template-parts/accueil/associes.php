@@ -1,6 +1,6 @@
 <?php
 /**
- * Accueil · Nos associés
+ * Accueil · Nos affiliations (type de contenu « associé »)
  *
  * Maquette mobile (Figma, page Design 2) : titre, trait, grille de 2 colonnes.
  * Chaque associé : son nom au-dessus de son bandeau, le tout cliquable vers son site.
@@ -27,7 +27,7 @@ if ( ! $requete_associes->have_posts() ) {
 }
 ?>
 <section class="accueil-associes" aria-labelledby="accueil-associes-titre"><?php // La section ; les lecteurs d'écran l'annoncent avec le titre h2. ?>
-	<h2 id="accueil-associes-titre" class="accueil-associes__titre">Nos associés</h2><?php // Titre de la section. ?>
+	<h2 id="accueil-associes-titre" class="accueil-associes__titre">Nos affiliations</h2><?php // Titre de la section. ?>
 
 	<ul class="accueil-associes__liste"><?php // Liste des associés (la grille de 2 colonnes). ?>
 		<?php
@@ -60,6 +60,6 @@ if ( ! $requete_associes->have_posts() ) {
 			</li><?php // Fin de la case. ?>
 		<?php endwhile; // Fin de la boucle : on repart au début avec l'associé suivant. ?>
 	</ul><?php // Fin de la liste. ?>
-</section><?php // Fin de la section Nos associés. ?>
+</section><?php // Fin de la section Nos affiliations. ?>
 <?php
 wp_reset_postdata(); // Remet la page dans son état normal après la boucle.

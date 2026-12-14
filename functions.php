@@ -49,6 +49,46 @@ add_action( 'wp_enqueue_scripts', 'underscores_child_scripts' );
 
 
 /**
+ * Donne les champs ACF de la page d'accueil.
+ *
+ * La page d'accueil est celle choisie dans Réglages › Lecture (« Une page statique »).
+ * Les sections de template-parts/accueil/ y lisent leurs textes, images et liens.
+ *
+ * @return array Les champs, ou un tableau vide si aucune page d'accueil n'est choisie.
+ */
+function sppcm_champs_accueil() {
+    $id_accueil = (int) get_option( 'page_on_front' ); // Numéro de la page choisie comme accueil ; 0 si l'accueil affiche les derniers articles.
+
+    if ( ! $id_accueil || ! function_exists( 'get_fields' ) ) { // Vérifie qu'une page d'accueil est choisie et que l'extension ACF est active.
+        return [];                                              // Sinon, aucun champ : chaque section affiche son contenu de remplacement.
+    }
+
+    return get_fields( $id_accueil ) ?: []; // Tous les champs ACF de la page d'accueil ; tableau vide si elle n'en a aucun.
+}
+
+
+/**
+ * Le menu est affiché deux fois dans header.php (barre desktop et panneau mobile).
+ * WordPress donne le même id (menu-item-12…) aux éléments des deux listes : on le retire
+ * dans le panneau mobile pour éviter les id en double.
+ */
+function underscores_child_retirer_id_menu_mobile( $id, $item, $args ) {
+    if ( isset( $args->menu_id ) && 'primary-menu-mobile' === $args->menu_id ) {
+        return '';
+    }
+    return $id;
+}
+add_filter( 'nav_menu_item_id', 'underscores_child_retirer_id_menu_mobile', 10, 3 );
+
+require get_stylesheet_directory() . '/inc/filtres.php'; // Filtres des pages Actualités et Infolettres.
+
+
+require get_stylesheet_directory() . '/inc/gabarits.php'; // Fonctions des gabarits des pages intérieures : extrait des pages, rubriques et onglets.
+require get_stylesheet_directory() . '/inc/gabarits-documents.php'; // Fonctions du gabarit Documents : documents d'une page, adresse, date, validation.
+require get_stylesheet_directory() . '/inc/comite-executif.php'; // Comité exécutif : taille des photos, titre des membres, colonne Rôle. 
+
+
+/**
  * [ALTERNATIVE — désactivée] Enregistre et charge main.js via l'API classique wp_enqueue_script().
  *
  * À utiliser pour les équipes qui écrivent leur JS en procédural plutôt qu'en orienté objet
