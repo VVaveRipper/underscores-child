@@ -1133,6 +1133,123 @@ img {
   color: var(--couleur-contraste);
 }
 
+.filtre {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espace-16);
+  margin: 0 0 var(--espace-48);
+}
+
+.filtre__bouton {
+  display: none;
+}
+
+.filtre__panneau {
+  display: contents;
+}
+
+.filtre fieldset.filtre__groupe {
+  display: none;
+}
+
+.filtre__groupe {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-8);
+  color: var(--couleur-blanc-fond-principal);
+  font-weight: 700;
+}
+
+.filtre__mot,
+.filtre__liste {
+  min-height: var(--hauteur-bouton);
+  padding: 0 var(--espace-16);
+  border: 0;
+  border-radius: var(--rayon-pilule);
+  background-color: var(--couleur-surface);
+  font: inherit;
+}
+
+.filtre__mot {
+  min-width: 16rem;
+}
+
+.filtre__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-16);
+}
+
+.filtre__appliquer {
+  min-height: var(--hauteur-bouton);
+  padding: 0 var(--espace-24);
+  border: 0;
+  border-radius: var(--rayon-pilule);
+  background-color: var(--couleur-accent);
+  color: var(--couleur-texte-accent);
+  font-weight: 700;
+  cursor: pointer;
+}
+.filtre__appliquer:hover {
+  background-color: var(--couleur-accent-survol);
+}
+
+.filtre__effacer {
+  color: var(--couleur-blanc-fond-principal);
+}
+
+/* Composants — Recherche instantanée */
+.recherche-instantanee {
+  max-height: 22rem;
+  margin: var(--espace-8) 0 0;
+  padding: var(--espace-8) 0;
+  overflow-y: auto;
+  list-style: none;
+  border-radius: 0.25rem;
+  background-color: var(--couleur-blanc-fond-principal);
+  box-shadow: 0 12px 24px color-mix(in srgb, var(--couleur-noir-texte) 35%, transparent);
+}
+
+.recherche-instantanee[hidden] {
+  display: none;
+}
+
+.recherche-instantanee__option {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--espace-16);
+  padding: var(--espace-8) var(--espace-16);
+  color: var(--couleur-noir-texte);
+  font-size: var(--taille-paragraphe);
+  cursor: pointer;
+}
+
+.recherche-instantanee__option:hover,
+.recherche-instantanee__option[aria-selected=true] {
+  background-color: var(--couleur-jaune-interactif);
+}
+
+.recherche-instantanee__titre {
+  font-weight: var(--graisse-grasse);
+}
+
+.recherche-instantanee__type {
+  flex-shrink: 0;
+  font-size: var(--taille-legende);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.recherche-instantanee__option--tout {
+  margin-top: var(--espace-8);
+  border-top: 1px solid var(--couleur-noir-texte);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 .accueil-hero {
   background-image: linear-gradient(color-mix(in srgb, var(--couleur-creme) 28%, transparent), color-mix(in srgb, var(--couleur-creme) 28%, transparent)), url("../images/images-SPPCM/greve-4.jpg");
   background-size: cover;
@@ -2279,20 +2396,45 @@ img {
 }
 
 #template-actualites .accueil-actualites__liste .carte {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto 1fr auto;
+  align-items: center;
+  gap: var(--espace-8) var(--espace-16);
   width: 75%;
-  justify-content: space-around;
-  align-items: baseline;
+  height: auto;
+}
+
+#template-actualites .accueil-actualites__liste .carte > a:not(.carte__bouton) {
+  display: contents;
+  text-decoration: none;
+  color: black;
+}
+
+#template-actualites .accueil-actualites__liste .carte__image,
+#template-actualites .accueil-actualites__liste .carte__titre {
+  grid-column: 1/-1;
+}
+
+#template-actualites .accueil-actualites__liste .carte__titre {
+  align-self: start;
+  margin-bottom: var(--espace-8);
+}
+
+#template-actualites .accueil-actualites__liste .carte__date {
+  grid-column: 1;
+  justify-self: start;
+  margin: 0;
 }
 
 #template-actualites .accueil-actualites__liste .carte__bouton {
-  position: relative;
-  left: 68%;
+  grid-column: 2;
+  display: inline-flex;
+  margin: 0;
 }
 
-#template-actualites .accueil-actualites__liste .carte a:not(.carte__bouton) {
-  text-decoration: none;
-  color: black;
-  width: auto;
+#template-actualites #voir-page {
+  display: none;
 }
 
 @media (min-width: 768px) {
@@ -2303,11 +2445,6 @@ img {
 @media (min-width: 1200px) {
   #template-actualites .accueil-actualites__liste .carte {
     width: 42%;
-    height: 500px;
-    display: flex;
-    flex-direction: row;
-    align-items: start;
-    justify-items: end;
   }
   #template-actualites .accueil-actualites__liste .carte__image {
     width: 100%;
@@ -2315,28 +2452,6 @@ img {
   }
   #template-actualites .accueil-actualites__liste .carte__titre {
     text-wrap: auto;
-  }
-  #template-actualites .accueil-actualites__liste .carte__bouton {
-    display: none;
-  }
-  #template-actualites .accueil-actualites__liste .carte:hover #voir-page {
-    animation-name: slideInUp;
-    animation-duration: 0.55s;
-    animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
-    animation-iteration-count: 1;
-    animation-delay: 0.2s;
-    animation-direction: normal;
-    animation-fill-mode: forwards;
-  }
-  @keyframes slideInUp {
-    0% {
-      opacity: 0;
-      transform: translateY(38px);
-    }
-    100% {
-      opacity: 1;
-      transform: translateY(0px);
-    }
   }
 }
 .comite-executif__grille {
@@ -3138,7 +3253,8 @@ img {
   justify-content: center;
   margin-top: var(--espace-32);
 }
-.pagination ul.page-numbers {
+.pagination ul.page-numbers,
+.pagination .nav-links {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -3149,7 +3265,8 @@ img {
   border-radius: var(--rayon-pilule);
   background-color: var(--couleur-surface);
 }
-.pagination li > .page-numbers {
+.pagination li > .page-numbers,
+.pagination .nav-links > .page-numbers {
   display: inline-flex;
   align-items: center;
   justify-content: center;
