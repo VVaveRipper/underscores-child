@@ -37,7 +37,6 @@
         padding: 0;
         display: flex;
         flex-direction: column;
-        text-align: center;
         max-width: 60%;
         justify-content: center;
         z-index: 2;
@@ -103,5 +102,9 @@
     .comite-executif__element:nth-child(even) .vec-comiteExecutif-2 {
         width: 115%;
         left: -8%;
+    }
+
+    .carte-membre__photo {
+        width: 40%;
     }
 }

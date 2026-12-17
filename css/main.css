@@ -1564,7 +1564,7 @@ img {
 }
 
 .accueil-infolettres article:first-of-type {
-  box-shadow: inset 0 0 0 3px black;
+  box-shadow: inset 0 0 0 3px var(--couleur-jaune-interactif);
 }
 
 .accueil-infolettres article li {
@@ -1852,6 +1852,7 @@ img {
 .accueil-conditions-travail__bouton {
   margin-top: var(--espace-8);
   font-size: var(--taille-bouton-sections);
+  padding: 8%;
 }
 
 .accueil-conditions-travail-sideImage {
@@ -1887,6 +1888,9 @@ img {
   .vec-CondTrav-1 {
     clip-path: polygon(0 6%, 100% 0, 100% 7%, 0 13%);
     inset: -12%;
+  }
+  .accueil-conditions-travail__bouton {
+    padding: 12px;
   }
 }
 @media (min-width: 1200px) {
@@ -1953,6 +1957,7 @@ img {
 .accueil-qui-nous-representons__bouton {
   margin-top: var(--espace-8);
   font-size: var(--taille-bouton-sections);
+  padding: 8%;
 }
 
 .accueil-qui-nous-representons-sideImage {
@@ -1988,6 +1993,9 @@ img {
   .accueil-qui-nous-representons__titre,
   .accueil-qui-nous-representons-contenu {
     padding-left: calc(var(--ratio-image) * 100vw + var(--espace-24));
+  }
+  .accueil-qui-nous-representons__bouton {
+    padding: 12px;
   }
 }
 @media (min-width: 1200px) {
@@ -2247,7 +2255,6 @@ img {
     padding: 0;
     display: flex;
     flex-direction: column;
-    text-align: center;
     max-width: 60%;
     justify-content: center;
     z-index: 2;
@@ -2303,6 +2310,9 @@ img {
   .comite-executif__element:nth-child(even) .vec-comiteExecutif-2 {
     width: 115%;
     left: -8%;
+  }
+  .carte-membre__photo {
+    width: 40%;
   }
 }
 /* Pages intérieures — En-tête de page */

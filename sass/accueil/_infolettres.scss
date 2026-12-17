@@ -84,7 +84,7 @@
 }
 
 .accueil-infolettres article:first-of-type {
-   box-shadow: inset 0 0 0 3px black; // Contour noir de 3 px dessiné à l'intérieur de la tuile : il ne l'élargit pas, donc les trois tuiles gardent la même taille.
+   box-shadow: inset 0 0 0 3px var(--couleur-jaune-interactif); // Contour noir de 3 px dessiné à l'intérieur de la tuile : il ne l'élargit pas, donc les trois tuiles gardent la même taille.
 }
 
 .accueil-infolettres article li {
