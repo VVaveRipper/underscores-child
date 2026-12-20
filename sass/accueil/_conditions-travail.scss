@@ -50,6 +50,7 @@
 .accueil-conditions-travail__bouton {
     margin-top: var(--espace-8); // 8 px entre le texte et le bouton « Voir page » ; couleurs et forme : .carte__bouton (composants/_cartes.scss).
     font-size: var(--taille-bouton-sections); // Le bouton grandit un peu avec le texte.
+    padding: 8%;
 }
 
 // Image : à droite, du haut de la section (sous la diagonale des Infolettres) jusque sous la bande orange suivante.
@@ -101,6 +102,10 @@
     .vec-CondTrav-1 {
         clip-path: polygon(0 6%, 100% 0, 100% 7%, 0 13%);
         inset: -12%;
+    }
+
+    .accueil-conditions-travail__bouton {
+        padding: 12px;
     }
 }
 
