@@ -1119,6 +1119,21 @@ img {
   line-height: 1.4;
 }
 
+.carte .carte__bouton::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.carte__source {
+  pointer-events: none;
+}
+
+.carte:hover .carte__bouton {
+  background-color: var(--couleur-blanc-fond-principal);
+  color: var(--couleur-noir-texte);
+}
+
 .boutons-sources {
   display: flex;
   flex-wrap: wrap;
@@ -1748,6 +1763,10 @@ img {
 
 .accueil-infolettres article:hover {
   background-color: var(--couleur-jaune-interactif);
+}
+
+.accueil-infolettres article:hover .accueil-infolettres__bouton {
+  background-color: var(--couleur-blanc-fond-principal);
 }
 
 .accueil-infolettres article:first-of-type {
@@ -2415,6 +2434,16 @@ img {
 .recherche-page__vide-texte {
   margin: 0 0 var(--espace-24);
   font-size: var(--taille-paragraphe);
+}
+
+.recherche-resultat {
+  position: relative;
+}
+
+.recherche-resultat__titre a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
 }
 
 #template-infolettres .accueil-infolettres {

@@ -142,3 +142,14 @@
     margin: 0 0 var(--espace-24);        // 24 px avant le bouton.
     font-size: var(--taille-paragraphe); // Taille des paragraphes du site.
 }
+
+// Tout le résultat est cliquable : le lien du titre s'étire par-dessus le résultat.
+.recherche-resultat {
+    position: relative;
+}
+
+.recherche-resultat__titre a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
