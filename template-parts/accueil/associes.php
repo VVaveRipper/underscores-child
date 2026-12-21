@@ -43,7 +43,7 @@ if ( ! $requete_associes->have_posts() ) {
 			}
 			?>
 			<li class="accueil-associes__element"><?php // Une case de la grille = un associé. ?>
-				<a class="accueil-associes__lien" href="<?php echo esc_url( $lien ); ?>"><?php // Tout le bloc est un seul lien vers le site de l'associé ; esc_url() nettoie l'adresse. ?>
+				<a class="accueil-associes__lien" href="<?php echo esc_url( $lien ); ?>" target="_blank" rel="noopener"><?php // Tout le bloc est un seul lien vers le site de l'associé, dans un nouvel onglet ; esc_url() nettoie l'adresse. ?>
 					<span class="accueil-associes__nom"><?php echo esc_html( get_the_title() ); ?></span><?php // Le nom de l'associé (titre de l'entrée) ; esc_html() empêche tout code d'y passer. ?>
 					<?php
 					echo wp_get_attachment_image( // Écrit la balise <img> complète, avec width, height, srcset et loading="lazy".
@@ -56,6 +56,7 @@ if ( ! $requete_associes->have_posts() ) {
 						]
 					);
 					?>
+					<span class="screen-reader-text">(nouvel onglet)</span>
 				</a><?php // Fin du lien. ?>
 			</li><?php // Fin de la case. ?>
 		<?php endwhile; // Fin de la boucle : on repart au début avec l'associé suivant. ?>
