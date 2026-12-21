@@ -310,3 +310,28 @@
     text-align: right; // Desktop : droits et crédits alignés à droite
   }
 }
+
+// Bloc « Icônes de réseaux sociaux » placé dans la zone de widgets : icônes blanches, comme les logos des affiliations.
+.pied-de-page__reseaux .wp-block-social-links {
+  display: flex;
+  gap: var(--espace-16);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pied-de-page__reseaux .wp-social-link {
+  background: none;
+  color: var(--couleur-contraste);
+}
+
+.pied-de-page__reseaux .wp-social-link a {
+  padding: 0;
+  color: inherit;
+}
+
+.pied-de-page__reseaux .wp-social-link svg {
+  width: 30px;
+  height: 30px;
+  fill: currentColor;
+}
