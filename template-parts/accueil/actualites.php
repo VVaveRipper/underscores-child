@@ -4,7 +4,7 @@
  *
  * Maquette mobile : Figma, page Design 2.
  * Section : titre, courte description et carrousel horizontal de cartes.
- * Carte : image, titre, puis la date à gauche et le bouton « Voir page » à droite.
+ * Carte : image, titre, puis la date à gauche et le bouton « Consulter » à droite.
  * Les cartes viennent des 10 derniers articles de la catégorie « Actualités » (slug nouvelles).
  *
  * Styles : sass/accueil/_actualites.scss et sass/composants/_cartes.scss
@@ -48,7 +48,7 @@ if ( $pages_actualites ) {
 					<h3 class="carte__titre"><?php the_title(); ?></h3><?php // Titre de la nouvelle, sous l'image. ?>
 					<div class="carte__bas"><?php // Ligne du bas de la carte : le Sass y place la date à gauche et le bouton à droite. ?>
 						<p class="carte__date"><?php echo esc_html( get_the_date( 'j / n / Y' ) ); ?></p><?php // Date de publication au format de la maquette (ex. 9 / 9 / 2026). ?>
-						<a class="bouton carte__bouton" href="<?php the_permalink(); ?>">Voir page<span class="screen-reader-text"> : <?php the_title(); ?></span></a><?php // Lien vers la page complète ; le texte caché dit au lecteur d'écran quelle nouvelle il ouvre. ?>
+						<a class="bouton carte__bouton" href="<?php the_permalink(); ?>">Consulter<span class="screen-reader-text"> : <?php the_title(); ?></span></a><?php // Lien vers la page complète ; le texte caché dit au lecteur d'écran quelle nouvelle il ouvre. ?>
 					</div><?php // Fin de la ligne du bas. ?>
 				</article><?php // Fin de la carte. ?>
 				
