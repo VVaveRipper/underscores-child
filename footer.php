@@ -75,8 +75,9 @@ $pied_de_page_images = get_stylesheet_directory_uri() . '/images/pied-de-page/';
 if ( ! function_exists( 'pied_de_page_afficher_logo' ) ) : // Évite une erreur si footer.php est chargé deux fois.
 function pied_de_page_afficher_logo( $lien, $dossier ) {
 	?>
-	<a class="pied-de-page__lien-logo <?php echo esc_attr( $lien['classe'] ?? '' ); ?>" href="<?php echo esc_url( $lien['url'] ); ?>">
+	<a class="pied-de-page__lien-logo <?php echo esc_attr( $lien['classe'] ?? '' ); ?>" href="<?php echo esc_url( $lien['url'] ); ?>" target="_blank" rel="noopener">
 		<img src="<?php echo esc_url( $dossier . $lien['image'] ); ?>" alt="<?php echo esc_attr( $lien['nom'] ); ?>" width="<?php echo esc_attr( $lien['largeur'] ); ?>" height="30" loading="lazy" decoding="async">
+		<span class="screen-reader-text">(nouvel onglet)</span>
 	</a>
 	<?php
 }
@@ -123,9 +124,10 @@ endif;
 			</section>
 
 			<div class="pied-de-page__bas">
-				<a class="pied-de-page__college" href="<?php echo esc_url( $pied_de_page_college['url'] ); ?>" title="<?php echo esc_attr( $pied_de_page_college['titre'] ); ?>"><?php // Lien vers le site du Collège, avec une infobulle. ?>
+				<a class="pied-de-page__college" href="<?php echo esc_url( $pied_de_page_college['url'] ); ?>" title="<?php echo esc_attr( $pied_de_page_college['titre'] ); ?>" target="_blank" rel="noopener"><?php // Lien vers le site du Collège, dans un nouvel onglet, avec une infobulle. ?>
 					<img src="<?php echo esc_url( $pied_de_page_images . $pied_de_page_college['image'] ); ?>" alt="" width="44" height="44" loading="lazy" decoding="async"><?php // alt vide : le nom écrit à côté suffit au lecteur d'écran. ?>
 					<span class="pied-de-page__college-nom"><?php echo esc_html( $pied_de_page_college['nom'] ); ?></span><?php // Nom du Collège affiché à côté du logo. ?>
+					<span class="screen-reader-text">(nouvel onglet)</span>
 				</a>
 				<div class="pied-de-page__mentions"><?php // Droits d'auteur, puis crédits de l'équipe dessous. ?>
 					<p class="pied-de-page__droits">
@@ -144,7 +146,7 @@ endif;
 							endif; // Fin du séparateur.
 							if ( $membre['linkedin'] ) : // La personne a une adresse LinkedIn : son nom devient un lien.
 								printf(
-									'<a href="%1$s">%2$s<span class="screen-reader-text"> (profil LinkedIn)</span></a>', // Lien : le nom visible, plus une précision lue seulement par les lecteurs d'écran.
+									'<a href="%1$s" target="_blank" rel="noopener">%2$s<span class="screen-reader-text"> (profil LinkedIn, nouvel onglet)</span></a>', // Lien : le nom visible, plus une précision lue seulement par les lecteurs d'écran.
 									esc_url( $membre['linkedin'] ), // Adresse du profil LinkedIn, nettoyée.
 									esc_html( $membre['nom'] ) // Nom de la personne, nettoyé.
 								); // Fin du lien.
