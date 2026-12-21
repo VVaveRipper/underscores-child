@@ -2,7 +2,7 @@
 /**
  * Accueil · Conditions de travail
  *
- * Maquette mobile (Figma, page Design 2) : titre, texte, image, bouton « Voir page »,
+ * Maquette mobile (Figma, page Design 2) : titre, texte, image, bouton « Consulter »,
  * décor en polygones.
  *
  * Contenu : champs ACF de la page d'accueil, groupe « Accueil · Conditions de travail »
@@ -28,7 +28,7 @@ $lien   = $champs['conditions_page'] ?? '';     // Adresse de la page vers laque
             <?php endif; // Fin du « si le texte est rempli ». ?>
 
             <?php if ( $lien ) : // Vérifie qu'une page a été choisie pour le bouton. ?>
-                <a class="bouton carte__bouton accueil-conditions-travail__bouton" href="<?php echo esc_url( $lien ); ?>">Voir page<span class="screen-reader-text"> : Conditions de travail</span></a><?php // Lien vers la page choisie ; même style que les boutons « Voir page » des cartes ; le texte caché précise la destination au lecteur d'écran. ?>
+                <a class="bouton carte__bouton accueil-conditions-travail__bouton" href="<?php echo esc_url( $lien ); ?>">Consulter<span class="screen-reader-text"> : Conditions de travail</span></a><?php // Lien vers la page choisie ; même style que les boutons « Consulter » des cartes ; le texte caché précise la destination au lecteur d'écran. ?>
             <?php endif; // Fin du « si une page est choisie ». ?>
         </div>
 

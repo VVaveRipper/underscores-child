@@ -61,8 +61,8 @@ $lien_actualites      = $categorie_actualites ? get_category_link( $categorie_ac
 					<h3 class="carte__titre"><?php the_title(); ?></h3><?php // Titre de la nouvelle, sous l'image. ?> 
 					
 						<p class="carte__date"><?php echo esc_html( get_the_date( 'j / n / Y' ) ); ?></p><?php // Date de publication au format de la maquette (ex. 9 / 9 / 2026). ?>
-						<p id="voir-page">Voir page</p>
-						<a class="bouton carte__bouton" href="<?php the_permalink(); ?>">Voir page<span class="screen-reader-text"> : <?php the_title(); ?></span></a><?php // Lien vers la page complète ; le texte caché dit au lecteur d'écran quelle nouvelle il ouvre. ?>
+						<p id="voir-page">Consulter</p>
+						<a class="bouton carte__bouton" href="<?php the_permalink(); ?>">Consulter<span class="screen-reader-text"> : <?php the_title(); ?></span></a><?php // Lien vers la page complète ; le texte caché dit au lecteur d'écran quelle nouvelle il ouvre. ?>
 				
 				</a>
 				</article><?php // Fin de la carte. ?>

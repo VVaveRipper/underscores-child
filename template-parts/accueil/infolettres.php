@@ -4,7 +4,7 @@
  *
  * Maquette mobile : Figma, page Design 2.
  * Contenu : titre, courte description et carte de la dernière infolettre.
- * Carte : date, liste des sujets et bouton « Voir page » qui ouvre l'infolettre sur Sway.
+ * Carte : date, liste des sujets et bouton « Consulter » qui ouvre l'infolettre sur Sway.
  * Sous la carte : bouton « Voir plus » qui mène à la liste de toutes les infolettres.
  *
  * Infolettres : type de contenu ACF « infolettre », champs infolettre_sujets et infolettre_lien.
@@ -56,8 +56,8 @@ $intro_infolettres       = sppcm_champs_accueil()['infolettres_intro'] ?? ''; //
 					<?php endforeach; // Fin de la boucle des sujets. ?>
 					<p>. . .</p>
 				</ul><?php // Fin de la liste des sujets. ?>
-				<p id="voir-page">Voir page</p>
-				<a class="bouton accueil-infolettres__bouton carte__bouton" href="<?php echo esc_url( $champs['infolettre_lien'] ); ?>" target="_blank" rel="noopener">Voir page
+				<p id="voir-page">Consulter</p>
+				<a class="bouton accueil-infolettres__bouton carte__bouton" href="<?php echo esc_url( $champs['infolettre_lien'] ); ?>" target="_blank" rel="noopener">Consulter
 				<span class="screen-reader-text"> : infolettre du <?php echo esc_html( get_the_date( 'j F Y' ) ); ?> (nouvel onglet)</span></a><?php // Lien vers l'infolettre complète sur Sway ; le texte caché dit au lecteur d'écran quelle infolettre il ouvre. ?>
 			</article><?php // Fin de la carte. ?>
 		

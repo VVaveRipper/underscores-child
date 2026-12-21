@@ -2,7 +2,7 @@
 /**
  * Accueil · Qui nous représentons
  *
- * Maquette mobile (Figma, page Design 2) : titre, image, texte, bouton « Voir page ».
+ * Maquette mobile (Figma, page Design 2) : titre, image, texte, bouton « Consulter ».
  *
  * Contenu : champs ACF de la page d'accueil, groupe « Accueil · Qui nous représentons »
  * (representons_texte, representons_image, representons_page).
@@ -45,7 +45,7 @@ $lien   = $champs['representons_page'] ?? '';    // Adresse de la page vers laqu
             <?php endif; // Fin du « si le texte est rempli ». ?>
 
             <?php if ( $lien ) : // Vérifie qu'une page a été choisie pour le bouton. ?>
-                <a class="bouton carte__bouton accueil-qui-nous-representons__bouton" href="<?php echo esc_url( $lien ); ?>">Voir page<span class="screen-reader-text"> : Qui nous représentons</span></a><?php // Lien vers la page choisie ; même style que les boutons « Voir page » des cartes ; le texte caché précise la destination au lecteur d'écran. ?>
+                <a class="bouton carte__bouton accueil-qui-nous-representons__bouton" href="<?php echo esc_url( $lien ); ?>">Consulter<span class="screen-reader-text"> : Qui nous représentons</span></a><?php // Lien vers la page choisie ; même style que les boutons « Consulter » des cartes ; le texte caché précise la destination au lecteur d'écran. ?>
             <?php endif; // Fin du « si une page est choisie ». ?>
         </div>
     </div>
