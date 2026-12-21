@@ -20,7 +20,8 @@ $requete_infolettres = new WP_Query( [
 	'no_found_rows'  => true,         // Pas de pagination ici : WordPress n'a pas besoin de compter le total.
 ] );
 
-$lien_toutes_infolettres = get_post_type_archive_link( 'infolettre' ); // Adresse de la page qui liste toutes les infolettres ; vaut false si l'archive n'est pas activée dans ACF.
+$pages_infolettres       = get_pages( [ 'meta_key' => '_wp_page_template', 'meta_value' => 'template-infolettres.php' ] ); // Pages qui utilisent le gabarit Infolettres.
+$lien_toutes_infolettres = $pages_infolettres ? get_permalink( $pages_infolettres[0] ) : get_post_type_archive_link( 'infolettre' ); // Le bouton mène à la page Infolettres ; sans cette page, à l'archive des infolettres.
 $intro_infolettres       = sppcm_champs_accueil()['infolettres_intro'] ?? ''; // Texte d'intro écrit dans l'admin (page d'accueil, champ infolettres_intro) ; vide s'il n'est pas rempli.
 ?>
 <section class="accueil-infolettres" aria-labelledby="accueil-infolettres-titre"><?php // La section ; les lecteurs d'écran l'annoncent avec le titre h2. ?>

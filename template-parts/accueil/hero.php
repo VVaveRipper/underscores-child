@@ -65,7 +65,7 @@ $index_photo   = 0;                                  // Numéro de la photo en c
 
 		<div class="les-boutons"><?php // Les deux boutons côte à côte. ?>
 			<a class="accueil-hero__boutons" href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">Contact</a><?php // Lien vers la page Contact (un lien, car il mène à une autre page). ?>
-			<a class="accueil-hero__boutons" href="<?php echo esc_url( home_url( '/a-propos-du-sppcm/' ) ); ?>">À propos</a><?php // Lien vers la page À propos du SPPCM. ?>
+			<a class="accueil-hero__boutons" href="<?php echo esc_url( home_url( '/a-propos/' ) ); ?>">À propos</a><?php // Lien vers la nouvelle page À propos, qui ouvre son premier onglet. ?>
 		</div><?php // Fin des boutons. ?>
 
 		<?php if ( $nombre_photos > 1 ) : // Affiche les points et les flèches seulement s'il y a au moins 2 photos à faire défiler. ?>
