@@ -112,3 +112,21 @@
     font-weight: 700;
     line-height: 1.4;
 }
+
+// Toute la carte est cliquable : le lien « Consulter » s'étire par-dessus la carte.
+.carte .carte__bouton::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+// Le filigrane ne bloque pas le clic sur la carte.
+.carte__source {
+    pointer-events: none;
+}
+
+// Au survol, la carte devient jaune : le bouton passe au blanc pour rester visible.
+.carte:hover .carte__bouton {
+    background-color: var(--couleur-blanc-fond-principal);
+    color: var(--couleur-noir-texte);
+}
