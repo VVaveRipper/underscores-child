@@ -62,7 +62,7 @@ $nombre_resultats = (int) $GLOBALS['wp_query']->found_posts;  // Nombre total de
 		<div class="recherche-page__vide"><?php // Bloc du message « aucun résultat ». ?>
 			<p class="recherche-page__vide-titre">Aucun résultat</p><?php // Message principal, en gros. ?>
 			<p class="recherche-page__vide-texte">Vérifiez l'orthographe ou essayez avec d'autres mots. Vous pouvez aussi passer par le menu en haut de la page.</p><?php // Conseils pour une nouvelle recherche. ?>
-			<a class="carte__bouton" href="<?php echo esc_url( home_url( '/' ) ); ?>">Retour à l'accueil</a><?php // Bouton jaune « Voir page » du site, réutilisé pour revenir à l'accueil. ?>
+			<a class="carte__bouton" href="<?php echo esc_url( home_url( '/' ) ); ?>">Retour à l'accueil</a><?php // Bouton jaune « Consulter » du site, réutilisé pour revenir à l'accueil. ?>
 		</div><?php // Fin du bloc « aucun résultat ». ?>
 	<?php endif; // Fin du choix : la liste ou le message. ?>
 </main><?php // Fin du contenu principal. ?>
