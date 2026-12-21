@@ -410,6 +410,7 @@ display: none;
         a {
             display: block;
             color: #fff;
+            font-size: 1rem; // Le menu garde 16 px pour tenir entre 1200 et 1365 px.
             text-decoration: none;
             white-space: nowrap;
         }

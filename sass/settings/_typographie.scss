@@ -41,11 +41,14 @@
   }
 }
 
-/* Format desktop — maquettes à 1440 px. Le paragraphe reste à 16 px : déjà défini en tablette. */
+/* Format desktop — maquettes à 1440 px. Textes agrandis après les tests utilisateurs. */
 @media (min-width: rupture.$desktop) {
   :root {
     --taille-titre-page: 3.5rem; /* 56 px */
     --taille-titre-section: 2.25rem; /* 36 px */
-    --taille-sous-titre: 1.25rem; /* 20 px */
+    --taille-sous-titre: 1.375rem; /* 22 px */
+    --taille-paragraphe: 1.125rem; /* 18 px */
+    --taille-bouton: 1rem; /* 16 px */
+    --taille-legende: 0.875rem; /* 14 px */
   }
 }
