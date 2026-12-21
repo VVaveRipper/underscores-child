@@ -87,6 +87,20 @@ require get_stylesheet_directory() . '/inc/gabarits.php'; // Fonctions des gabar
 require get_stylesheet_directory() . '/inc/gabarits-documents.php'; // Fonctions du gabarit Documents : documents d'une page, adresse, date, validation.
 require get_stylesheet_directory() . '/inc/comite-executif.php'; // Comité exécutif : taille des photos, titre des membres, colonne Rôle. 
 
+// Zone de widgets du pied de page : l'admin y gère les réseaux sociaux dans Apparence > Widgets.
+function sppcm_zones_de_widgets() {
+	register_sidebar( array(
+		'name'          => 'Pied de page · Réseaux sociaux',
+		'id'            => 'pied-de-page-reseaux',
+		'description'   => 'Ajoutez le bloc « Icônes de réseaux sociaux » avec les liens du SPPCM.',
+		'before_widget' => '<div class="pied-de-page__widget">',
+		'after_widget'  => '</div>',
+		'before_title'  => '<h3 class="screen-reader-text">',
+		'after_title'   => '</h3>',
+	) );
+}
+add_action( 'widgets_init', 'sppcm_zones_de_widgets' );
+
 
 /**
  * [ALTERNATIVE — désactivée] Enregistre et charge main.js via l'API classique wp_enqueue_script().

@@ -116,11 +116,15 @@ endif;
 
 			<section class="pied-de-page__reseaux" aria-labelledby="pied-de-page-titre-reseaux">
 				<h2 id="pied-de-page-titre-reseaux" class="pied-de-page__titre">Réseaux sociaux</h2>
-				<ul class="pied-de-page__liste-logos">
-					<?php foreach ( $pied_de_page_reseaux as $pied_de_page_lien ) : ?>
-						<li><?php pied_de_page_afficher_logo( $pied_de_page_lien, $pied_de_page_images ); ?></li>
-					<?php endforeach; ?>
-				</ul>
+				<?php if ( is_active_sidebar( 'pied-de-page-reseaux' ) ) : // Les réseaux choisis dans Apparence > Widgets. ?>
+					<?php dynamic_sidebar( 'pied-de-page-reseaux' ); ?>
+				<?php else : // Zone vide : on garde le lien Facebook du thème. ?>
+					<ul class="pied-de-page__liste-logos">
+						<?php foreach ( $pied_de_page_reseaux as $pied_de_page_lien ) : ?>
+							<li><?php pied_de_page_afficher_logo( $pied_de_page_lien, $pied_de_page_images ); ?></li>
+						<?php endforeach; ?>
+					</ul>
+				<?php endif; ?>
 			</section>
 
 			<div class="pied-de-page__bas">
