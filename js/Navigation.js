@@ -31,9 +31,9 @@ export class Navigation {
         document.addEventListener('click', (evenement) => this.gererClicDehors(evenement));   // Clic n'importe où dans la page.
         this.formatDesktop.addEventListener('change', () => this.toutFermer());               // Passage entre mobile et desktop : tout se referme.
 
-        // Barre desktop : cliquer sur l'intitulé n'ouvre pas sa page ; le sous-menu s'ouvre au survol et au clavier.
-        this.intitulesBarre.forEach((lien) => {
-            lien.addEventListener('click', (evenement) => evenement.preventDefault());
+        // Barre desktop : le clic ne fait rien ; le sous-menu s'ouvre au survol et au clavier.
+        this.intitulesBarre.forEach((intitule) => {
+            intitule.addEventListener('mousedown', (evenement) => evenement.preventDefault()); // Pas de focus au clic : le sous-menu ne reste pas ouvert.
         });
     }
 
@@ -59,12 +59,8 @@ export class Navigation {
 
             bouton.addEventListener('click', () => this.basculerSousMenu(bouton)); // Clic : ouvre ou ferme ce sous-menu.
 
-            // En mobile et tablette, toucher le texte ouvre le sous-menu au lieu d'aller sur la page.
-            lien.addEventListener('click', (evenement) => {
-                if (this.formatDesktop.matches) return;
-                evenement.preventDefault();
-                this.basculerSousMenu(bouton);
-            });
+            // En mobile et tablette, toucher le texte ouvre aussi le sous-menu.
+            lien.addEventListener('click', () => this.basculerSousMenu(bouton));
         });
     }
 
