@@ -9,24 +9,14 @@
     flex-direction: column;
     gap: var(--espace-16);
     width: min(100% - 2 * var(--espace-16), 60rem);
-    margin: 0 auto var(--espace-48);
+    margin: var(--espace-24) auto var(--espace-48);
     padding: var(--espace-16) var(--espace-24);
     border-radius: 0 25px;
     background-color: var(--couleur-surface);
     box-shadow: 0 8px 24px color-mix(in srgb, var(--couleur-noir-texte) 15%, transparent);
 }
 
-// Sans script, le panneau reste ouvert : le bouton « Filtrer » ne sert pas.
-.filtre__bouton {
-    display: none;
-}
-
-.filtre__panneau {
-    display: contents;
-}
-
-// La source se choisit déjà avec les boutons SPPCM, FNEEQ et CSN.
-.filtre fieldset.filtre__groupe {
+.filtre__groupe {
     display: none;
 }
 
@@ -85,11 +75,12 @@
 
 .filtre__appliquer {
     min-height: var(--hauteur-bouton);
-    padding: 0 var(--espace-24);
+    padding: 0 var(--espace-16);
     border: 0;
     border-radius: var(--rayon-pilule);
     background-color: var(--couleur-accent);
     color: var(--couleur-texte-accent);
+    font-size: var(--taille-bouton);
     font-weight: 700;
     cursor: pointer;
 
@@ -103,28 +94,65 @@
     }
 }
 
-.filtre__effacer {
-    color: var(--couleur-noir-texte);
+// Même forme que « Appliquer », mais en contour : c'est l'action secondaire.
+.filtre .filtre__effacer {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--hauteur-bouton);
+    padding: 0 var(--espace-16);
+    border: 2px solid var(--couleur-fond-fonce);
+    border-radius: var(--rayon-pilule);
+    color: var(--couleur-fond-fonce);
     font-size: var(--taille-bouton);
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
 
     &:hover {
-        text-decoration: none;
+        background-color: var(--couleur-fond-fonce);
+        color: var(--couleur-contraste);
+    }
+
+    &:focus-visible {
+        outline: var(--epaisseur-focus) solid var(--couleur-focus);
+        outline-offset: 2px;
     }
 }
 
-// Tablette et plus : tout sur une rangée ; le champ de recherche prend la place qui reste.
+// Tablette et plus : les champs sur une rangée ; le champ de recherche prend la place qui reste.
 @media (min-width: rupture.$tablette) {
     .filtre {
-        flex-direction: row;
+        flex-flow: row wrap;
         align-items: center;
     }
 
     .filtre .filtre__mot {
-        flex: 1;
+        flex: 1 1 14rem; // Passe à la ligne si la place manque.
         width: auto;
     }
 
     .filtre .filtre__liste {
         flex: none;
+    }
+}
+
+// Desktop : avec les boutons de source, la tuile s'élargit pour que tout tienne sur une seule rangée.
+@media (min-width: rupture.$desktop) {
+    .filtre:has(.boutons-sources) {
+        width: min(100% - 2 * var(--espace-16), 78rem);
+        font-size: var(--taille-bouton);
+
+        .boutons-sources {
+            width: auto;
+        }
+
+        .boutons-sources__bouton {
+            padding: 8px 14px;
+        }
+
+        .filtre__mot {
+            flex-basis: 9rem;
+            min-width: 0; // Laisse le champ rétrécir sous sa largeur par défaut.
+        }
     }
 }

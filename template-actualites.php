@@ -41,7 +41,7 @@ $lien_actualites      = $categorie_actualites ? get_category_link( $categorie_ac
 		<p><?php echo esc_html( $intro_actualites ); ?></p><?php // Texte d'intro ; esc_html() neutralise le HTML tapé. ?>
 	<?php endif; // Fin du « si le texte d'intro est rempli ». ?>
 
-	<?php get_template_part( 'template-parts/filtres/boutons-sources' ); // Trois boutons : SPPCM, FNEEQ, CSN. ?>
+	<?php get_template_part( 'template-parts/filtres/filtre-actualites' ); // Panneau du filtre : source, mot, année. ?>
 
 	
 	<?php if ( $requete_actualites->have_posts() ) : // Vérifie qu'il y a au moins une nouvelle avant d'afficher les cartes. ?>
@@ -88,8 +88,8 @@ $pagination = paginate_links( array(
 		<?php wp_reset_postdata(); // Remet la page dans son état normal après la boucle. ?>
 	<?php else : // Aucune nouvelle trouvée (catégorie vide, renommée ou supprimée) : on affiche l'état d'erreur 404 de la maquette. ?>
 		<div class="accueil-actualites__erreur"><?php // Bloc d'erreur, à la place du carrousel. ?>
-			<p class="accueil-actualites__erreur-titre">Erreur 404&nbsp;:</p><?php // Grand titre de la maquette ; le Sass le met en majuscules ; l'espace insécable garde le deux-points collé au 404. ?>
-			<p class="accueil-actualites__erreur-texte">Aucune actualité à afficher pour le moment.</p><?php // Phrase courte qui explique au visiteur pourquoi la section est vide. ?>
+			<p class="accueil-actualites__erreur-titre">Aucun résultat</p>
+			<p class="accueil-actualites__erreur-texte">Aucune actualité ne correspond à votre recherche.</p><?php // Phrase courte qui explique au visiteur pourquoi la section est vide. ?>
 			<a class="bouton accueil-actualites__erreur-bouton" href="<?php echo esc_url( $lien_actualites ); ?>">Voir toutes les actualités</a><?php // Mène à la page des actualités, comme l'item « Actualités » du menu. ?>
 		</div><?php // Fin du bloc d'erreur. ?>
 	<?php endif; // Fin du choix : les cartes ou le message d'erreur. ?>
