@@ -133,3 +133,11 @@ function sppcm_annees_des_articles( $args ) {
 	}
 	return array_keys( $annees );
 }
+
+// Bouton « Consulter » d'une actualité : l'article d'origine dans un nouvel onglet si elle est importée, sinon la page du site.
+function sppcm_bouton_consulter( $id ) {
+	$origine = get_post_meta( $id, 'feedzy_item_url', true );
+	?>
+	<a class="bouton carte__bouton" href="<?php echo esc_url( $origine ? $origine : get_permalink( $id ) ); ?>"<?php echo $origine ? ' target="_blank" rel="noopener"' : ''; ?>>Consulter<span class="screen-reader-text"> : <?php echo esc_html( get_the_title( $id ) ); ?><?php echo $origine ? ' (nouvel onglet)' : ''; ?></span></a>
+	<?php
+}
