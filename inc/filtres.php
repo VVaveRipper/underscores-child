@@ -134,9 +134,37 @@ function sppcm_annees_des_articles( $args ) {
 	return array_keys( $annees );
 }
 
+// Adresse du vrai contenu quand il est hors du site : l'article de la FNEEQ ou de la CSN, ou l'infolettre sur Sway. Vide sinon.
+function sppcm_adresse_origine( $id ) {
+	$champ = 'infolettre' === get_post_type( $id ) ? 'infolettre_lien' : 'feedzy_item_url';
+	return (string) get_post_meta( $id, $champ, true );
+}
+
+// Ajoute cette adresse aux suggestions de la recherche (js/RechercheInstantanee.js).
+function sppcm_origine_dans_la_recherche() {
+	register_rest_field( 'search-result', 'origine', array(
+		'get_callback' => function ( $resultat ) {
+			return 'post' === $resultat['type'] ? sppcm_adresse_origine( $resultat['id'] ) : '';
+		},
+	) );
+}
+add_action( 'rest_api_init', 'sppcm_origine_dans_la_recherche' );
+
+// La page du site d'un contenu externe est vide : on envoie directement au vrai contenu.
+function sppcm_rediriger_vers_origine() {
+	if ( is_singular( array( 'post', 'infolettre' ) ) && ! is_preview() ) {
+		$origine = sppcm_adresse_origine( get_queried_object_id() );
+		if ( $origine ) {
+			wp_redirect( esc_url_raw( $origine ) );
+			exit;
+		}
+	}
+}
+add_action( 'template_redirect', 'sppcm_rediriger_vers_origine' );
+
 // Bouton « Consulter » d'une actualité : l'article d'origine dans un nouvel onglet si elle est importée, sinon la page du site.
 function sppcm_bouton_consulter( $id ) {
-	$origine = get_post_meta( $id, 'feedzy_item_url', true );
+	$origine = sppcm_adresse_origine( $id );
 	?>
 	<a class="bouton carte__bouton" href="<?php echo esc_url( $origine ? $origine : get_permalink( $id ) ); ?>"<?php echo $origine ? ' target="_blank" rel="noopener"' : ''; ?>>Consulter<span class="screen-reader-text"> : <?php echo esc_html( get_the_title( $id ) ); ?><?php echo $origine ? ' (nouvel onglet)' : ''; ?></span></a>
 	<?php
