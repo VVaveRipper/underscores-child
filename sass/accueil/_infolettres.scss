@@ -107,11 +107,11 @@
 
 }
 
-.accueil-infolettres article ul p {
-    text-align: left;
-    margin: 0 0 30px 0;
+// Points de suite : sans puce, alignés sur le texte des sujets.
+.accueil-infolettres article .accueil-infolettres__suite {
+    list-style: none;
+    margin-bottom: 30px;
     font-weight: bold;
-
 }
 
 .accueil-infolettres__date {
