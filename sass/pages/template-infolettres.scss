@@ -14,9 +14,9 @@
     
 }
 
-#template-infolettres .entete-page__titre {
-    position: relative;
-    top: -40px;
+// La section remonte de 70 px sur la photo : le texte de l'en-tête se place au-dessus de la pointe.
+#template-infolettres .entete-page {
+    --remontee-pointe: 70px;
 }
 
 // ARTICLE //
