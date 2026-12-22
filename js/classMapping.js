@@ -1,7 +1,7 @@
 import { Test } from './Test.js'; // Importe la classe Test.
-import { Navigation } from './Navigation.js'; // Importe la classe du menu de l'en-tête.
+import { Navigation } from './Navigation.js?v=2'; // Importe la classe du menu de l'en-tête.
 import { Carrousel } from './Carrousel.js'; // Importe la classe qui fait défiler les cartes d'actualités.
-import { Diaporama } from './Diaporama.js'; // Importe la classe qui fait défiler les photos du héro.
+import { Diaporama } from './Diaporama.js?v=2'; // Importe la classe qui fait défiler les photos du héro.
 import { RechercheInstantanee } from './RechercheInstantanee.js'; // Importe la classe qui affiche des suggestions pendant qu'on tape une recherche.
 import { AfficherPlus } from './AfficherPlus.js'; // Importe la classe qui déplie le mandat d'une carte de comité.
 

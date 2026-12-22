@@ -80,6 +80,21 @@ function underscores_child_retirer_id_menu_mobile( $id, $item, $args ) {
 }
 add_filter( 'nav_menu_item_id', 'underscores_child_retirer_id_menu_mobile', 10, 3 );
 
+
+/**
+ * Un élément du menu qui a un sous-menu n'est plus un lien : il sert seulement à ouvrir son sous-menu.
+ */
+function sppcm_retirer_lien_parent( $attributs, $element, $args ) {
+    if ( 'menu-1' === $args->theme_location && in_array( 'menu-item-has-children', $element->classes, true ) ) {
+        unset( $attributs['href'] );
+        if ( 'primary-menu' === $args->menu_id ) {
+            $attributs['tabindex'] = '0'; // Barre desktop : le sous-menu s'ouvre encore au clavier avec Tab.
+        }
+    }
+    return $attributs;
+}
+add_filter( 'nav_menu_link_attributes', 'sppcm_retirer_lien_parent', 10, 3 );
+
 require get_stylesheet_directory() . '/inc/filtres.php'; // Filtres des pages Actualités et Infolettres.
 
 
