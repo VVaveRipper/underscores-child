@@ -102,7 +102,7 @@ export class RechercheInstantanee {
         adresse.searchParams.set('rest_route', '/wp/v2/search');               // Point d'accès de recherche de l'API REST ; rest_route marche même sans les adresses simplifiées.
         adresse.searchParams.set('search', mots);                              // Mots cherchés.
         adresse.searchParams.set('per_page', this.nombreMaximum);              // Nombre de résultats demandés.
-        adresse.searchParams.set('_fields', 'title,url,subtype');              // Seulement les champs utiles : réponse plus légère.
+        adresse.searchParams.set('_fields', 'id,type,title,url,subtype,origine'); // Seulement les champs utiles : réponse plus légère.
 
         try {
             const reponse = await fetch(adresse, { signal: this.requeteEnCours.signal }); // Envoie la demande à WordPress.
@@ -212,6 +212,11 @@ export class RechercheInstantanee {
      */
     ouvrir(index) {
         const resultat = this.suggestions[index];                              // Suggestion de cette ligne (absente pour « Voir tous les résultats »).
+        if (resultat && resultat.origine) {                                    // Actualité importée ou infolettre : le contenu est sur un autre site.
+            window.open(resultat.origine, '_blank', 'noopener');               // On l'ouvre dans un nouvel onglet.
+            this.fermer();
+            return;
+        }
         if (resultat) {                                                        // C'est une suggestion.
             window.location.href = resultat.url;                               // On va à sa page.
             return;                                                            // Fin.
