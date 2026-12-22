@@ -2571,9 +2571,8 @@ img {
   display: none;
 }
 
-#template-infolettres .entete-page__titre {
-  position: relative;
-  top: -40px;
+#template-infolettres .entete-page {
+  --remontee-pointe: 70px;
 }
 
 #template-infolettres .accueil-infolettres article {
@@ -2610,9 +2609,8 @@ img {
   cursor: auto;
 }
 
-#template-actualites .entete-page__titre {
-  position: relative;
-  top: -40px;
+#template-actualites .entete-page {
+  --remontee-pointe: 70px;
 }
 
 #template-actualites .accueil-actualites__liste .carte {

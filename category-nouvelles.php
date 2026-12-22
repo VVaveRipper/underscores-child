@@ -17,14 +17,9 @@ $lien_actualites  = get_category_link( get_queried_object() ); // Adresse de bas
 ?>
 
 <main id="template-actualites" class="actualites"><?php // L'id garde les styles de sass/pages/template-actualites.scss. ?>
-	<?php get_template_part( 'template-parts/accueil/hero' ); // Héro de la page. ?>
+	<?php get_template_part( 'template-parts/page/entete', null, array( 'titre' => 'Actualités', 'introduction' => $intro_actualites ) ); // En-tête : photo, titre et texte d'intro. ?>
 
-	<section class="accueil-actualites" aria-labelledby="accueil-actualites-titre"><?php // La section ; les lecteurs d'écran l'annoncent avec le titre h2. ?>
-		<h2 id="accueil-actualites-titre" class="accueil-actualites__titre">Actualités</h2><?php // Titre de la section. ?>
-		<?php if ( $intro_actualites ) : // Vérifie que le texte d'intro a été rempli dans l'admin. ?>
-			<p><?php echo esc_html( $intro_actualites ); ?></p><?php // Texte d'intro ; esc_html() neutralise le HTML tapé. ?>
-		<?php endif; // Fin du « si le texte d'intro est rempli ». ?>
-
+	<section class="accueil-actualites" aria-label="Liste des actualités"><?php // Le titre de la page est dans l'en-tête. ?>
 		<?php get_template_part( 'template-parts/filtres/filtre-actualites' ); // Panneau du filtre : source, mot, année. ?>
 
 		<?php if ( have_posts() ) : // Il reste au moins une nouvelle après le filtre : on affiche les cartes. ?>

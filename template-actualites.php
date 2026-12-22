@@ -16,7 +16,8 @@ get_header();
 if ( ! $page_actualites ) {
 	$page_actualites = 1;
 }
- get_template_part( 'template-parts/page/entete' );
+$intro_actualites = sppcm_champs_accueil()['actualites_intro'] ?? ''; // Texte d'intro écrit dans l'admin (page d'accueil, champ actualites_intro) ; vide s'il n'est pas rempli.
+get_template_part( 'template-parts/page/entete', null, array( 'titre' => 'Actualités', 'introduction' => $intro_actualites ) );
     // while ( have_posts() ) :
     //     the_post();
     //     // the_title( '<h1 class="entry-title">', '</h1>' );
@@ -29,18 +30,11 @@ if ( ! $page_actualites ) {
         'paged'          => $page_actualites,      // Page de la pagination, pour que les boutons « Précédent » et « Suivant » fonctionnent.
     ], sppcm_arguments_du_filtre() ) ); // Ajoute les choix du filtre lus dans l'adresse (source, année, mot).
 
-$intro_actualites = sppcm_champs_accueil()['actualites_intro'] ?? ''; // Texte d'intro écrit dans l'admin (page d'accueil, champ actualites_intro) ; vide s'il n'est pas rempli.
-
 $categorie_actualites = get_category_by_slug( 'nouvelles' ); // Catégorie « Actualités », la même que l'item « Actualités » du menu ; trouvée par son slug, qui ne change pas d'une BD à l'autre.
 $lien_actualites      = $categorie_actualites ? get_category_link( $categorie_actualites ) : home_url( '/' ); // Adresse de la page des actualités ; l'accueil si la catégorie n'existe pas.
 ?>
 
-<section class="accueil-actualites" aria-labelledby="accueil-actualites-titre"><?php // La section ; les lecteurs d'écran l'annoncent avec le titre h2. ?>
-	<h2 id="accueil-actualites-titre" class="accueil-actualites__titre">Actualités</h2><?php // Titre de la section. ?>
-	<?php if ( $intro_actualites ) : // Vérifie que le texte d'intro a été rempli dans l'admin. ?>
-		<p><?php echo esc_html( $intro_actualites ); ?></p><?php // Texte d'intro ; esc_html() neutralise le HTML tapé. ?>
-	<?php endif; // Fin du « si le texte d'intro est rempli ». ?>
-
+<section class="accueil-actualites" aria-label="Liste des actualités"><?php // Le titre de la page est dans l'en-tête. ?>
 	<?php get_template_part( 'template-parts/filtres/filtre-actualites' ); // Panneau du filtre : source, mot, année. ?>
 
 	
