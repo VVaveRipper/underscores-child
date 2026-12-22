@@ -40,7 +40,7 @@ $lien_actualites  = get_category_link( get_queried_object() ); // Adresse de bas
 						<?php endif; // Fin du choix de l'image. ?>
 						<h3 class="carte__titre"><?php the_title(); ?></h3><?php // Titre de la nouvelle. ?>
 						<p class="carte__date"><?php echo esc_html( get_the_date( 'j / n / Y' ) ); ?></p><?php // Date au format de la maquette (ex. 9 / 9 / 2026). ?>
-						<a class="bouton carte__bouton" href="<?php the_permalink(); ?>">Consulter<span class="screen-reader-text"> : <?php the_title(); ?></span></a><?php // Lien vers la page complète ; le texte caché dit au lecteur d'écran quelle nouvelle il ouvre. ?>
+						<?php sppcm_bouton_consulter( get_the_ID() ); // Mène à l'article d'origine, ou à la page du site (inc/filtres.php). ?>
 					</article><?php // Fin de la carte. ?>
 				<?php endwhile; // Fin de la boucle. ?>
 			</div><?php // Fin de la rangée de cartes. ?>

@@ -52,7 +52,6 @@ $lien_actualites      = $categorie_actualites ? get_category_link( $categorie_ac
 				
 				<article class="carte" ><?php // Une carte = une nouvelle. ?>
 				<span class="carte__source"><?php echo esc_html( sppcm_source_de_l_actualite( get_the_ID() ) ); ?></span><?php // Filigrane : d'où vient l'actualité. ?>
-				<a href="<?php the_permalink(); ?>"><span class="screen-reader-text"> : <?php the_title(); ?></span>
 					<?php if ( has_post_thumbnail() ) : // Vérifie si la nouvelle a une image mise en avant. ?>
 						<?php the_post_thumbnail( 'medium', [ 'class' => 'carte__image' ] ); // Si oui, affiche son image en taille moyenne, en haut de la carte. ?>
 					<?php else : // Cas contraire : la nouvelle n'a pas d'image (c'est le cas des nouvelles importées de la FNEEQ). ?>
@@ -61,10 +60,8 @@ $lien_actualites      = $categorie_actualites ? get_category_link( $categorie_ac
 					<h3 class="carte__titre"><?php the_title(); ?></h3><?php // Titre de la nouvelle, sous l'image. ?> 
 					
 						<p class="carte__date"><?php echo esc_html( get_the_date( 'j / n / Y' ) ); ?></p><?php // Date de publication au format de la maquette (ex. 9 / 9 / 2026). ?>
-						<p id="voir-page">Consulter</p>
-						<a class="bouton carte__bouton" href="<?php the_permalink(); ?>">Consulter<span class="screen-reader-text"> : <?php the_title(); ?></span></a><?php // Lien vers la page complète ; le texte caché dit au lecteur d'écran quelle nouvelle il ouvre. ?>
+						<?php sppcm_bouton_consulter( get_the_ID() ); // Mène à l'article d'origine, ou à la page du site (inc/filtres.php). ?>
 				
-				</a>
 				</article><?php // Fin de la carte. ?>
 				
 				
