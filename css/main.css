@@ -531,6 +531,9 @@ img {
 .main-navigation a:focus-visible {
   color: var(--couleur-accent);
 }
+.main-navigation .menu-item-has-children > a {
+  cursor: pointer;
+}
 .main-navigation .sub-menu {
   display: none;
   position: static;
@@ -670,6 +673,9 @@ img {
   }
   .header-navigation-right > ul > li > a {
     padding: 1rem 0;
+  }
+  .header-navigation-right .menu-item-has-children > a {
+    cursor: default;
   }
   .header-navigation-right .menu-item-has-children > a::after {
     content: "";

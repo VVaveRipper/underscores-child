@@ -253,6 +253,10 @@ display: none;
         color: var(--couleur-accent);
     }
 
+    .menu-item-has-children > a {
+        cursor: pointer; // Sans adresse, mais toucher le texte ouvre le sous-menu.
+    }
+
     // Sous-menu fermé tant que sa flèche n'est pas aria-expanded="true".
     .sub-menu {
         display: none;
@@ -417,6 +421,10 @@ display: none;
 
         > ul > li > a {
             padding: 1rem 0;
+        }
+
+        .menu-item-has-children > a {
+            cursor: default; // Ce n'est pas un lien.
         }
 
         .menu-item-has-children > a::after {
