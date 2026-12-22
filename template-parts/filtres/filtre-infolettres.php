@@ -9,8 +9,9 @@ $adresse       = get_permalink();
 $annees        = sppcm_annees_des_articles( array( 'post_type' => 'infolettre' ) );
 $mot_choisi    = sppcm_choix_du_filtre( 'mot' );
 $annee_choisie = absint( sppcm_choix_du_filtre( 'annee' ) );
+$filtre_actif  = $mot_choisi || $annee_choisie; // Un choix est fait : on peut l'effacer.
 ?>
-<form class="filtre" method="get" action="<?php echo esc_url( $adresse ); ?>" role="search">
+<form class="filtre<?php echo $filtre_actif ? ' est-actif' : ''; ?>" method="get" action="<?php echo esc_url( $adresse ); ?>" role="search">
 	<label class="screen-reader-text" for="filtre-mot">Rechercher dans les sujets des infolettres</label>
 	<input class="filtre__mot" id="filtre-mot" type="search" name="mot" value="<?php echo esc_attr( $mot_choisi ); ?>" placeholder="Rechercher un sujet">
 

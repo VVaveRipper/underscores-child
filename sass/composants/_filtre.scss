@@ -3,30 +3,44 @@
 // Composants · Filtre des pages Actualités et Infolettres : mot et année.
 // Gabarits : template-parts/filtres/filtre-actualites.php et filtre-infolettres.php
 
-// Panneau blanc aux coins de carte. Mobile : les champs l'un sous l'autre.
+// Panneau blanc aux coins de carte.
+// Mobile : une grille de deux colonnes ; l'année et « Appliquer » partagent la même rangée.
 .filtre {
-    display: flex;
-    flex-direction: column;
-    gap: var(--espace-16);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 12px;
     width: min(100% - 2 * var(--espace-16), 60rem);
     margin: var(--espace-24) auto var(--espace-48);
-    padding: var(--espace-16) var(--espace-24);
+    padding: var(--espace-16);
     border-radius: 0 25px;
     background-color: var(--couleur-surface);
     box-shadow: 0 8px 24px color-mix(in srgb, var(--couleur-noir-texte) 15%, transparent);
 }
 
-.filtre__groupe {
-    display: none;
+.filtre .boutons-sources,
+.filtre .filtre__mot,
+.filtre .filtre__effacer {
+    grid-column: 1 / -1;
 }
 
 .filtre__groupe {
+    position: relative;
     display: flex;
     align-items: center;
     gap: var(--espace-8);
+    min-width: 0;
     margin: 0;
     color: var(--couleur-noir-texte);
     font-weight: 700;
+}
+
+// Mobile : le titre « Année » est lu par les lecteurs d'écran seulement, la liste dit déjà « Toutes les années ».
+.filtre__titre {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
 }
 
 // Le thème parent stylise input[type="search"] : « .filtre » devant la classe passe par-dessus.
@@ -59,6 +73,7 @@
 // Liste des années : la flèche du navigateur est remplacée par un chevron.
 .filtre .filtre__liste {
     flex: 1;
+    min-width: 0;
     padding: 0 calc(var(--espace-16) + 20px) 0 var(--espace-16);
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%231a1a1a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E");
     background-position: right var(--espace-16) center;
@@ -66,11 +81,9 @@
     cursor: pointer;
 }
 
+// Mobile : les deux boutons se placent directement dans la grille du panneau.
 .filtre__actions {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--espace-16);
+    display: contents;
 }
 
 .filtre__appliquer {
@@ -96,8 +109,9 @@
 
 // Même forme que « Appliquer », mais en contour : c'est l'action secondaire.
 .filtre .filtre__effacer {
-    display: inline-flex;
+    display: none; // Mobile : visible seulement quand un filtre est appliqué.
     align-items: center;
+    justify-content: center;
     min-height: var(--hauteur-bouton);
     padding: 0 var(--espace-16);
     border: 2px solid var(--couleur-fond-fonce);
@@ -119,11 +133,35 @@
     }
 }
 
+.filtre.est-actif .filtre__effacer {
+    display: flex;
+}
+
 // Tablette et plus : les champs sur une rangée ; le champ de recherche prend la place qui reste.
 @media (min-width: rupture.$tablette) {
     .filtre {
+        display: flex;
         flex-flow: row wrap;
         align-items: center;
+        gap: var(--espace-16);
+        padding: var(--espace-16) var(--espace-24);
+    }
+
+    .filtre__titre {
+        position: static;
+        width: auto;
+        height: auto;
+        clip-path: none;
+    }
+
+    .filtre__actions {
+        display: flex;
+        align-items: center;
+        gap: var(--espace-16);
+    }
+
+    .filtre .filtre__effacer {
+        display: flex;
     }
 
     .filtre .filtre__mot {
@@ -136,9 +174,9 @@
     }
 }
 
-// Desktop : avec les boutons de source, la tuile s'élargit pour que tout tienne sur une seule rangée.
+// Desktop : la tuile s'élargit pour que tout tienne sur une seule rangée, pareil sur les deux pages.
 @media (min-width: rupture.$desktop) {
-    .filtre:has(.boutons-sources) {
+    .filtre {
         width: min(100% - 2 * var(--espace-16), 78rem);
         font-size: var(--taille-bouton);
 

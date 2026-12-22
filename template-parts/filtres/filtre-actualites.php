@@ -10,8 +10,9 @@ $adresse        = sppcm_adresse_actualites();
 $annees         = sppcm_annees_des_articles( array( 'category_name' => sppcm_slug_actualites() ) );
 $source_choisie = sppcm_choix_du_filtre( 'source' );
 $annee_choisie  = absint( sppcm_choix_du_filtre( 'annee' ) );
+$filtre_actif   = $source_choisie || $annee_choisie || sppcm_choix_du_filtre( 'mot' ); // Un choix est fait : on peut l'effacer.
 ?>
-<form class="filtre" method="get" action="<?php echo esc_url( $adresse ); ?>" role="search">
+<form class="filtre<?php echo $filtre_actif ? ' est-actif' : ''; ?>" method="get" action="<?php echo esc_url( $adresse ); ?>" role="search">
 	<?php get_template_part( 'template-parts/filtres/boutons-sources' ); ?>
 
 	<?php if ( $source_choisie ) : // Garde la source choisie quand on applique le mot ou l'année. ?>
