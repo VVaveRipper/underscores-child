@@ -1,22 +1,22 @@
-// Composants · Boutons de source (SPPCM, FNEEQ, CSN) de la page Actualités.
+@use '../settings/points-de-rupture' as rupture;
+
+// Composants · Boutons de source (Tout, SPPCM, FNEEQ, CSN), dans le panneau du filtre des actualités.
 // Gabarit : template-parts/filtres/boutons-sources.php
 
-// Alignés à gauche, juste au-dessus du panneau du filtre (même largeur que lui).
+// Première rangée du panneau, sur toute sa largeur.
 .boutons-sources {
     display: flex;
     flex-wrap: wrap;
-    justify-content: flex-start;
-    gap: 12px;
-    width: min(100% - 2 * var(--espace-16), 60rem);
-    margin: 24px auto var(--espace-16);
+    gap: var(--espace-8);
+    width: 100%;
 }
 
 .boutons-sources__bouton {
     display: inline-block;
-    padding: 10px 24px;
-    border-radius: 999px;
-    background-color: var(--couleur-accent);
-    color: var(--couleur-texte-accent);
+    padding: 8px 12px; // Les quatre boutons tiennent sur une ligne en mobile.
+    border-radius: var(--rayon-pilule);
+    background-color: var(--couleur-creme);
+    color: var(--couleur-noir-texte);
     font-weight: 700;
     text-decoration: none;
 
@@ -37,5 +37,11 @@
     &.est-active {
         background-color: var(--couleur-fond-fonce);
         color: var(--couleur-contraste);
+    }
+}
+
+@media (min-width: rupture.$tablette) {
+    .boutons-sources__bouton {
+        padding: 8px 20px;
     }
 }

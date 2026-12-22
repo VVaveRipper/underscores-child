@@ -25,9 +25,7 @@ $lien_actualites  = get_category_link( get_queried_object() ); // Adresse de bas
 			<p><?php echo esc_html( $intro_actualites ); ?></p><?php // Texte d'intro ; esc_html() neutralise le HTML tapé. ?>
 		<?php endif; // Fin du « si le texte d'intro est rempli ». ?>
 
-		<?php get_template_part( 'template-parts/filtres/boutons-sources' ); // Trois boutons : SPPCM, FNEEQ, CSN. ?>
-
-		<?php get_template_part( 'template-parts/filtres/filtre-actualites' ); // Bouton « Filtrer » et panneau : mot, source, année. ?>
+		<?php get_template_part( 'template-parts/filtres/filtre-actualites' ); // Panneau du filtre : source, mot, année. ?>
 
 		<?php if ( have_posts() ) : // Il reste au moins une nouvelle après le filtre : on affiche les cartes. ?>
 			<div class="accueil-actualites__liste"><?php // Rangée de cartes. ?>
