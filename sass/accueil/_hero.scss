@@ -137,13 +137,24 @@
 }
 
 .dot {
-    height: 15px;                                          // Hauteur du point.
-    width: 15px;                                           // Largeur du point.
-    margin: 0 2px;                                         // 2 px d'espace à gauche et à droite de chaque point.
-    background-color: var(--couleur-blanc-fond-principal); // Point blanc.
-    border-radius: 50%;                                    // Arrondit le carré en cercle.
-    display: inline-block;                                 // Permet de donner une taille au <span> tout en le gardant sur la même ligne que les autres.
-    opacity: 0.5;                                          // Les points des photos cachées sont pâles.
+    box-sizing: content-box;
+    width: 15px;
+    height: 15px;
+    padding: 5px;                 // Zone cliquable de 25 px autour du point de 15 px.
+    border: 0;
+    border-radius: 50%;
+    background-color: var(--couleur-blanc-fond-principal);
+    background-clip: content-box; // Seul le point de 15 px est coloré.
+    opacity: 0.5;                 // Les points des photos cachées sont pâles.
+    cursor: pointer;
+}
+
+.dot:hover {
+    opacity: 0.8;
+}
+
+.dot:focus-visible {
+    outline: var(--epaisseur-focus) solid var(--couleur-blanc-fond-principal);
 }
 
 .dot.est-active { // Cible le point de la photo affichée (Diaporama.js lui donne la classe est-active).

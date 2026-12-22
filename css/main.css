@@ -1485,13 +1485,24 @@ img {
 }
 
 .dot {
-  height: 15px;
+  box-sizing: content-box;
   width: 15px;
-  margin: 0 2px;
-  background-color: var(--couleur-blanc-fond-principal);
+  height: 15px;
+  padding: 5px;
+  border: 0;
   border-radius: 50%;
-  display: inline-block;
+  background-color: var(--couleur-blanc-fond-principal);
+  background-clip: content-box;
   opacity: 0.5;
+  cursor: pointer;
+}
+
+.dot:hover {
+  opacity: 0.8;
+}
+
+.dot:focus-visible {
+  outline: var(--epaisseur-focus) solid var(--couleur-blanc-fond-principal);
 }
 
 .dot.est-active {
