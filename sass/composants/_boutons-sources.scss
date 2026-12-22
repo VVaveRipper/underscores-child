@@ -3,17 +3,21 @@
 // Composants · Boutons de source (Tout, SPPCM, FNEEQ, CSN), dans le panneau du filtre des actualités.
 // Gabarit : template-parts/filtres/boutons-sources.php
 
-// Première rangée du panneau, sur toute sa largeur.
+// Mobile : quatre boutons de même largeur dans une seule pilule, comme les champs du filtre.
 .boutons-sources {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--espace-8);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
     width: 100%;
+    padding: 4px;
+    border-radius: var(--rayon-pilule);
+    background-color: var(--couleur-creme);
 }
 
 .boutons-sources__bouton {
-    display: inline-block;
-    padding: 8px 12px; // Les quatre boutons tiennent sur une ligne en mobile.
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
     border-radius: var(--rayon-pilule);
     background-color: var(--couleur-creme);
     color: var(--couleur-noir-texte);
@@ -40,8 +44,17 @@
     }
 }
 
+// Tablette et plus : quatre pilules séparées.
 @media (min-width: rupture.$tablette) {
+    .boutons-sources {
+        display: flex;
+        gap: var(--espace-8);
+        padding: 0;
+        background-color: transparent;
+    }
+
     .boutons-sources__bouton {
+        min-height: 0;
         padding: 8px 20px;
     }
 }
