@@ -1826,9 +1826,9 @@ img {
   padding: 0 3px;
 }
 
-.accueil-infolettres article ul p {
-  text-align: left;
-  margin: 0 0 30px 0;
+.accueil-infolettres article .accueil-infolettres__suite {
+  list-style: none;
+  margin-bottom: 30px;
   font-weight: bold;
 }
 

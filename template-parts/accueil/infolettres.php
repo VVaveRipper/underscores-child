@@ -50,11 +50,13 @@ $intro_infolettres       = sppcm_champs_accueil()['infolettres_intro'] ?? ''; //
 					<?php foreach ( $sujets as $sujet ) : // Début de la boucle : une fois par case du tableau des sujets. ?>
 						<?php $sujet = trim( $sujet ); // Retire les espaces et le caractère invisible de fin de ligne (\r) au début et à la fin du sujet. ?>
 						<?php if ( '' === $sujet ) continue; // Ligne vide : on passe directement au sujet suivant, pour ne pas afficher de puce vide. ?>
-						<?php if ( $sujets_conte >= 3 ) break; ?>
+						<?php if ( $sujets_conte >= 3 ) : // Il reste des sujets : trois points, puis on arrête. ?>
+							<li class="accueil-infolettres__suite">…</li>
+							<?php break; ?>
+						<?php endif; ?>
 						<li><?php echo esc_html( $sujet ); ?></li><?php // Un sujet. ?>
 						<?php $sujets_conte++; ?>
 					<?php endforeach; // Fin de la boucle des sujets. ?>
-					<p>. . .</p>
 				</ul><?php // Fin de la liste des sujets. ?>
 				<p id="voir-page">Consulter</p>
 				<a class="bouton accueil-infolettres__bouton carte__bouton" href="<?php echo esc_url( $champs['infolettre_lien'] ); ?>" target="_blank" rel="noopener">Consulter
