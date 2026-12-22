@@ -1,7 +1,7 @@
 /**
  * Diaporama : les photos du héro se remplacent en fondu toutes les 6 secondes.
  * Les flèches changent de photo.
- * Les points montrent quelle photo est affichée.
+ * Les points montrent quelle photo est affichée ; un clic sur un point affiche sa photo.
  * Le défilement s'arrête quand la souris ou le clavier est dans le héro.
  * Reçoit l'élément HTML qui porte data-js-component="Diaporama".
  */
@@ -9,7 +9,7 @@ export class Diaporama { // « export » permet à classMapping.js d'importer ce
     constructor(element) { // S'exécute une fois, quand main.js trouve le héro dans la page.
         this.element = element; // Le héro (la <section>), reçu de main.js.
         this.diapositives = element.querySelectorAll('.accueil-hero__diapositive'); // Toutes les photos (les <li>).
-        this.points = element.querySelectorAll('.dot'); // Tous les points (les <span class="dot">).
+        this.points = element.querySelectorAll('.dot'); // Tous les points (les <button class="dot">).
         this.flechePrecedente = element.querySelector('.accueil-hero__fleche--precedente'); // La flèche gauche.
         this.flecheSuivante = element.querySelector('.accueil-hero__fleche--suivante'); // La flèche droite.
 
@@ -29,6 +29,7 @@ export class Diaporama { // « export » permet à classMapping.js d'importer ce
 
         this.flechePrecedente.addEventListener('click', () => this.precedente()); // Clic sur la flèche gauche : affiche la photo précédente.
         this.flecheSuivante.addEventListener('click', () => this.suivante()); // Clic sur la flèche droite : affiche la photo suivante.
+        this.points.forEach((point, index) => point.addEventListener('click', () => this.afficher(index))); // Clic sur un point : affiche sa photo.
 
         this.element.addEventListener('mouseenter', () => this.arreter()); // La souris entre dans le héro : on arrête.
         this.element.addEventListener('mouseleave', () => this.demarrer()); // La souris sort du héro : on relance.

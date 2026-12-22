@@ -71,7 +71,7 @@ $index_photo   = 0;                                  // Numéro de la photo en c
 		<?php if ( $nombre_photos > 1 ) : // Affiche les points et les flèches seulement s'il y a au moins 2 photos à faire défiler. ?>
 			<div class="slide-dots"><?php // Conteneur des points. ?>
 				<?php for ( $i = 0; $i < $nombre_photos; $i++ ) : // Répète la ligne suivante une fois par photo : $i vaut 0, puis 1, puis 2, et ainsi de suite. ?>
-					<span class="dot<?php echo 0 === $i ? ' est-active' : ''; ?>"></span><?php // Un point ; le premier reçoit « est-active », car la première photo est affichée au départ. ?>
+					<button type="button" class="dot<?php echo 0 === $i ? ' est-active' : ''; ?>" aria-label="Afficher la photo <?php echo $i + 1; ?>"></button><?php // Un point cliquable par photo ; le premier est actif au départ. ?>
 				<?php endfor; // Fin de la répétition des points. ?>
 			</div><?php // Fin du conteneur des points. ?>
 
