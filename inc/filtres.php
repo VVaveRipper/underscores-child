@@ -26,6 +26,11 @@ function sppcm_sources_actualites() {
 	);
 }
 
+// Adresse de la page d'actualités affichée, sans filtre : l'archive de la catégorie ou la page du gabarit Actualités.
+function sppcm_adresse_actualites() {
+	return is_category() ? get_category_link( get_queried_object() ) : get_permalink();
+}
+
 // Lit un choix du filtre dans l'adresse, nettoyé ; chaîne vide s'il n'y est pas.
 function sppcm_choix_du_filtre( $nom ) {
 	if ( ! isset( $_GET[ $nom ] ) ) {
