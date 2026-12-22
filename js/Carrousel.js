@@ -16,6 +16,7 @@ export class Carrousel {
         this.maxScroll = 0;
         this.rafId = null;
         this.dragging = false;
+        this.dernierDefilementPage = -1000; // Moment du dernier coup de molette qui a fait défiler la page.
 
         this.calculate = this.calculate.bind(this);
         this.onPointerDown = this.onPointerDown.bind(this);
@@ -34,6 +35,9 @@ export class Carrousel {
         element.addEventListener('pointerup', this.onPointerUp);
         element.addEventListener('pointercancel', this.onPointerUp);
         element.addEventListener('wheel', this.onWheel, { passive: false });
+        window.addEventListener('wheel', (event) => {
+            if (!event.defaultPrevented) this.dernierDefilementPage = event.timeStamp;
+        }, { passive: true });
         element.addEventListener('keydown', this.onKeyDown);
     }
 
@@ -71,12 +75,13 @@ export class Carrousel {
     }
 
     onWheel(event) {
-        if (this.maxScroll === 0) return;
+        if (this.maxScroll === 0 || event.ctrlKey) return; // Ctrl + molette : zoom du navigateur.
 
         const estHorizontal = Math.abs(event.deltaX) > Math.abs(event.deltaY); // Vrai pour un glissement de côté (pavé tactile) : le geste vise le carrousel.
-        if (!estHorizontal && !event.shiftKey) return; // Molette verticale seule : on laisse la page défiler normalement.
+        const pageDefile = event.timeStamp - this.dernierDefilementPage < 300; // Vrai si la page est déjà en train de défiler : on ne l'arrête pas en passant sur les cartes.
+        if (!estHorizontal && !event.shiftKey && pageDefile) return;
 
-        const delta = estHorizontal ? event.deltaX : event.deltaY; // Maj + molette : le défilement vertical sert à faire glisser les cartes.
+        const delta = estHorizontal ? event.deltaX : event.deltaY; // Molette verticale : elle fait glisser les cartes. Au bout, la page reprend son défilement.
         const nextProgress = Math.max(0, Math.min(this.progress + delta, this.maxScroll));
 
         if (nextProgress !== this.progress) {

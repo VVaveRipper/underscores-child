@@ -31,7 +31,7 @@ new Test();
  * IIFE (fonction auto-invoquée) : isole ce bloc de code dans son propre scope, pour éviter
  * de polluer le scope global avec les variables temporaires.
  */
-import { classesMapping } from './classMapping.js?v=3'; // ?v= : à augmenter quand un script change, sinon le navigateur garde l'ancien.
+import { classesMapping } from './classMapping.js?v=4'; // ?v= : à augmenter quand un script change, sinon le navigateur garde l'ancien.
 
 
 (function() {
